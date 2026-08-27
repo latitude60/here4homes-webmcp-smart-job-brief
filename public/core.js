@@ -16,7 +16,7 @@ const INFORMAL_EQUIVALENTS = new Map([
   ["plastr", "plaster"],
   ["poppin", "popping"], ["pvc", "upvc"], ["rad", "radiator"],
   ["rads", "radiators"], ["round", "around"], ["sayin", "saying"], ["slipt", "slipped"],
-  ["sockit", "socket"], ["whats", "what is"], ["wont", "will not"],
+  ["sockit", "socket"], ["squeek", "squeak"], ["whats", "what is"], ["wont", "will not"],
   ["wonky", "misaligned"],
 ]);
 
@@ -30,18 +30,35 @@ const ADVICE_ONLY_PATTERNS = [
   /\bwhat (?:payment schedule|contract terms|deposit)\b/,
   /\bcan you (?:tell|identify)\b.{0,100}\b(?:from (?:a )?(?:photo|photograph|description)|testing kit)\b/,
   /\b(?:removing|remove)\b.{0,40}\bmyself\b.{0,40}\bsafe\b/,
+  /\bwhat (?:kind|sort|type|size) of\b.{0,100}\b(?:should i|do i|can i)\b/,
+  /\bwhich\b.{0,80}\bis best\b.{0,80}\b(?:for me|myself|diy)\b/,
+  /\bdo i need\b.{0,100}\bbefore i (?:try|start|paint|plaster|tile|fit|install|wire)\w*\b/,
+  /\bcan i\b.{0,80}\b(?:myself|diy)\b/,
+  /\bwhat is the best way (?:for me )?to\b/,
 ];
 
+const ADVICE_QUESTION_START = /^(?:what|which|how|can i|do i|should i|is it)\b/;
+const DIY_INTENT = /\b(?:myself|diy|for me to|i (?:plan|intend|want) to)\b/;
+
 // A separator such as "plus" only denotes another job when both sides contain
-// their own requested action. This avoids treating related details such as
-// "clean the windows plus frames and sills" as separate services.
-const INDEPENDENT_WORK_ACTION = /\b(?:adjust|assess|board|box|build|change|clean|clear|coat|configure|connect|construct|convert|decorate|diagnose|dig|excavate|fit|fix|hang|inspect|install|investigate|lay|level|make|mount|paint|plaster|prepare|rebuild|refinish|remove|renew|repair|replace|repoint|restore|rewire|route|sand|secure|service|skim|strip|supply|tile|trace|treat|wire)\w*\b/;
+// their own predicate. Anchoring request verbs prevents component nouns such as
+// "boards" or "tiles" from being mistaken for a second trade.
+const INDEPENDENT_WORK_ACTION = /^(?:(?:please|then)\s+)?(?:(?:(?:we|i)\s+(?:need|want|would like)\s+(?:someone\s+)?to|(?:can|could|would) you)\s+)?(?:adjust|assess|board|box|brick|build|change|clean|clear|close|coat|commission|configure|connect|construct|convert|core|cut|decorate|diagnose|dig|dismantle|drill|excavate|fit|fix|hang|inspect|install|investigate|lay|level|lift|make|mount|move|paint|patch|plaster|prepare|rebuild|recoat|recommission|reconfigure|reduce|refinish|refit|relay|remove|renew|repair|repaint|replace|repoint|reprogram|reseal|resecure|reshape|restore|rewire|route|sand|secure|service|skim|strip|supply|take|tile|trace|treat|unblock|wire)\w*\b/;
+const INDEPENDENT_WORK_STATE = /(?:\b(?:is|are|has|have|keeps?|stays?|will not|cannot)\b.{0,70}\b(?:block|break|broken|cold|collapse|crack|damage|dead|drain|drip|fail|heat|jam|leak|light|lock|loose|missing|open|close|rot|stick|trip|work)\w*\b)|(?:\bneed(?:s)?\b.{0,50}\b(?:cut|new|fit|fix|install|plaster|rebuild|recommission|refit|relay|renew|repair|repaint|replac|reprogram|skim)\w*\b)|(?:\bno longer\b.{0,50}\b(?:call|drain|heat|light|lock|open|turn|work)\w*\b)|^(?:the\s+)?(?:[a-z0-9]+\s+){0,6}(?:blew down|collapsed|drips|leaks|overflows|trips)\b/;
 
 const EXPLICIT_UNCERTAINTY = /\b(?:cannot tell whether|do not know whether|do not know what|have not decided whether|not decided whether|not sure whether|unsure whether|need help deciding|cannot work out whether)\b|\b(?:may|might|could) be\b.{0,100}\bor\b/;
 
 const EXPLICIT_AMBIGUITY_GROUPS = [
   {
-    signals: [/\b(?:crack|marks?)\b/, /\b(?:window|patio door|door opening)\b/],
+    signals: [/\b(?:wet|damp|crack)\w*\b/, /\bwindow\w*\b/, /\b(?:render|roof|plaster|frame)\w*\b/],
+    ids: ["windows-conservatories", "external-rendering", "roofer", "internal-rendering", "damp-proofing", "surveyor"],
+  },
+  {
+    signals: [/\bfloor\w*\b/, /\b(?:crack|dip|settle|screed|foundation|damp)\w*\b/],
+    ids: ["flooring", "screeding", "underpinning-and-foundation", "damp-proofing", "builder", "surveyor"],
+  },
+  {
+    signals: [/\b(?:crack\w*|marks?)\b/, /\b(?:window|patio door|door opening)\b/],
     ids: ["internal-rendering", "external-rendering", "windows-conservatories", "builder", "surveyor"],
   },
   {
@@ -71,6 +88,10 @@ const EXPLICIT_AMBIGUITY_GROUPS = [
   {
     signals: [/\b(?:roof|roof edge|roofline)\b/, /\b(?:tile|gutter|fascia|verge|trim)\w*\b/],
     ids: ["roofer", "slate-and-tiled-roof", "guttering-and-rainwater-pipe", "fascias-and-soffits-and-cladding"],
+  },
+  {
+    signals: [/\b(?:roof lantern|roof light|skylight)\b/, /\b(?:crack|glaz|leak|plaster|structure|extension)\w*\b/],
+    ids: ["velux-and-skylight-window", "windows-conservatories", "internal-rendering", "builder", "surveyor"],
   },
 ];
 
@@ -222,7 +243,8 @@ export function normaliseText(value = "") {
 
 function isAdviceOnlyRequest(query) {
   const normal = normaliseText(query);
-  return ADVICE_ONLY_PATTERNS.some((pattern) => pattern.test(normal));
+  return ADVICE_ONLY_PATTERNS.some((pattern) => pattern.test(normal))
+    || (ADVICE_QUESTION_START.test(normal) && DIY_INTENT.test(normal));
 }
 
 function explicitAmbiguityFor(query) {
@@ -230,6 +252,20 @@ function explicitAmbiguityFor(query) {
   if (!EXPLICIT_UNCERTAINTY.test(normal)) return { detected: false, ids: [] };
   const group = EXPLICIT_AMBIGUITY_GROUPS.find(({ signals }) => signals.every((pattern) => pattern.test(normal)));
   return { detected: true, ids: group?.ids || [] };
+}
+
+export function requestGuardFor(query, services = []) {
+  const trimmed = String(query || "").trim();
+  const normal = normaliseText(trimmed);
+  const { segments: workSegments, multipleJobs } = multipleJobsFor(trimmed, services);
+  if (isAdviceOnlyRequest(trimmed)) return { blocked: true, reason: "advice", multipleJobs: false, workSegments: [] };
+  if (multipleJobs) return { blocked: true, reason: "multiple_jobs", multipleJobs: true, workSegments };
+  if (explicitAmbiguityFor(trimmed).detected) return { blocked: true, reason: "explicit_ambiguity", multipleJobs: false, workSegments };
+  const importantWords = meaningfulTokens(trimmed);
+  const generic = GENERIC_AMBIGUITIES.has(normal)
+    || (importantWords.length === 1 && GENERIC_AMBIGUITIES.has(importantWords[0]));
+  if (generic) return { blocked: true, reason: "generic", multipleJobs: false, workSegments };
+  return { blocked: false, reason: null, multipleJobs: false, workSegments };
 }
 
 function meaningfulTokens(value) {
@@ -254,6 +290,7 @@ function scoreService(query, service) {
   const id = normaliseText(service.id.replaceAll("-", " "));
   const taxonomy = normaliseText(service.taxonomy.replaceAll("-", " "));
   const aliases = (service.aliases || []).map(normaliseText).filter(Boolean);
+  const signals = (service.signals || []).map(normaliseText).filter(Boolean);
   const haystackTokens = new Set(meaningfulTokens([label, id, taxonomy, ...aliases].join(" ")).map(stem));
 
   let score = 0;
@@ -281,6 +318,33 @@ function scoreService(query, service) {
     if (aliasScore > bestAliasScore) {
       bestAliasScore = aliasScore;
       bestAliasReason = aliasReason;
+    }
+  }
+  for (const signal of signals) {
+    let signalScore = 0;
+    let signalReason = "";
+    const signalStems = [...new Set(meaningfulTokens(signal).map(stem))];
+    const overlap = signalStems.filter((token) => queryStems.has(token)).length;
+    const ratio = overlap / Math.max(signalStems.length, 1);
+    if (normalQuery === signal) {
+      signalScore = 380;
+      signalReason = `exactly means “${signal}”`;
+    } else if (signal.length >= 5 && normalQuery.includes(signal)) {
+      signalScore = 340 + Math.min(signal.length, 40);
+      signalReason = `clearly describes “${signal}”`;
+    } else if (signalStems.length >= 2 && overlap === signalStems.length) {
+      signalScore = 300 + signalStems.length * 10;
+      signalReason = `means “${signal}”`;
+    } else if (overlap >= 3 && ratio >= 2 / 3) {
+      // Signals are deliberately narrow phrases and, unlike broad aliases,
+      // never feed the loose-token pool. A partial match can therefore be
+      // useful without contaminating unrelated services.
+      signalScore = 34 + overlap * 17 + Math.round(ratio * 26);
+      signalReason = `closely resembles “${signal}”`;
+    }
+    if (signalScore > bestAliasScore) {
+      bestAliasScore = signalScore;
+      bestAliasReason = signalReason;
     }
   }
   score += bestAliasScore;
@@ -314,17 +378,49 @@ function scoreService(query, service) {
   return { service, score, reason: reasons[0] || "closest catalogue wording" };
 }
 
-function distinctTopMatchesForSegments(query, services) {
-  const segments = String(query)
-    .split(/(?:\s+(?:and also|also|plus)\s+|[;\n]+)/i)
+function independentWorkStructure(query) {
+  const text = String(query);
+  let separator = "explicit";
+  let parts = text.split(/(?:\s+(?:and also|also|plus|as well as)\s+|[;\n]+)/i);
+  if (parts.length < 2) {
+    separator = "plain_and";
+    // A bare "and" is only treated as a possible job boundary when the next
+    // clause introduces its own subject. This catches natural wording such as
+    // "the washer will not drain and the hedge needs cutting" without
+    // splitting ordinary component lists such as "fit the sink and connect
+    // the waste" or "paint the walls and ceiling".
+    parts = text.split(/\s+and\s+(?=(?:the|our|my|your|a|an|another|one|two|three|four|five|six|several)\b)/i);
+  }
+  const segments = parts
     .map((part) => part.trim())
-    .filter((part) => meaningfulTokens(part).length > 0 && INDEPENDENT_WORK_ACTION.test(normaliseText(part)));
+    .filter((part) => {
+      const normal = normaliseText(part);
+      return meaningfulTokens(part).length > 0
+        && (INDEPENDENT_WORK_ACTION.test(normal) || INDEPENDENT_WORK_STATE.test(normal));
+    });
+  return { segments, separator: parts.length > 1 ? separator : "none" };
+}
+
+function distinctTopMatchesForSegments(segments, services) {
   if (segments.length < 2) return [];
   const matches = segments
     .map((part) => ({ part, match: scoreAndSort(part, services)[0] }))
-    .filter(({ match }) => match?.score >= 70);
+    .filter(({ match }) => match?.score >= 55);
   const unique = new Map(matches.map(({ part, match }) => [match.service.id, { requestPart: part, ...presentMatch(match) }]));
   return unique.size > 1 ? [...unique.values()] : [];
+}
+
+function multipleJobsFor(query, services = []) {
+  const { segments, separator } = independentWorkStructure(query);
+  const distinctMatches = services.length ? distinctTopMatchesForSegments(segments, services) : [];
+  const distinctTaxonomies = new Set(distinctMatches.map(({ taxonomy }) => taxonomy));
+  const multipleJobs = segments.length > 1
+    && (separator === "explicit" || distinctTaxonomies.size > 1);
+  return {
+    segments,
+    multipleJobs,
+    multiJobMatches: multipleJobs ? distinctMatches : [],
+  };
 }
 
 function scoreAndSort(query, services) {
@@ -349,7 +445,17 @@ export function findServices(query, services, limit = 4) {
   const trimmed = String(query || "").trim();
   const importantWords = meaningfulTokens(trimmed);
   if (importantWords.length === 0) {
-    return { query: trimmed, candidates: [], needsClarification: true, clarification: "Tell me what you want changed, repaired or installed." };
+    return {
+      query: trimmed,
+      candidates: [],
+      suggestedServiceId: null,
+      needsClarification: true,
+      clarificationReason: "weak",
+      clarification: "Tell me what you want changed, repaired or installed.",
+      multiJobMatches: [],
+      multipleJobs: false,
+      workSegments: [],
+    };
   }
 
   if (isAdviceOnlyRequest(trimmed)) {
@@ -358,8 +464,11 @@ export function findServices(query, services, limit = 4) {
       candidates: [],
       suggestedServiceId: null,
       needsClarification: true,
+      clarificationReason: "advice",
       clarification: "This sounds like an advice or product question rather than a request for a home service.",
       multiJobMatches: [],
+      multipleJobs: false,
+      workSegments: [],
     };
   }
 
@@ -384,24 +493,32 @@ export function findServices(query, services, limit = 4) {
   const weak = !top || top.score < 48;
   const close = Boolean(top && second && top.score - second.score < 14 && top.score < 130);
   const generic = Boolean(genericIds);
-  const multiJobMatches = distinctTopMatchesForSegments(trimmed, services);
-  const multipleJobs = multiJobMatches.length > 1;
+  const { segments: workSegments, multiJobMatches, multipleJobs } = multipleJobsFor(trimmed, services);
   const needsClarification = weak || close || generic || explicitAmbiguity.detected || multipleJobs;
 
   let clarification = "";
+  let clarificationReason = null;
   if (multipleJobs) clarification = "This looks like more than one job. Choose which job to brief first, then create a separate brief for the other work.";
-  else if (weak) clarification = "I need one more clue about the trade or the result you want.";
-  else if (generic) clarification = `“${trimmed}” can mean several different jobs. Which result is closest?`;
   else if (explicitAmbiguity.detected) clarification = "Your description names more than one plausible cause or scope. Choose the closest route before we build the brief.";
+  else if (generic) clarification = `“${trimmed}” can mean several different jobs. Which result is closest?`;
+  else if (weak) clarification = "I need one more clue about the trade or the result you want.";
   else if (close) clarification = "Two services look plausible. Choose the closest one before we build the brief.";
+  if (multipleJobs) clarificationReason = "multiple_jobs";
+  else if (explicitAmbiguity.detected) clarificationReason = "explicit_ambiguity";
+  else if (generic) clarificationReason = "generic";
+  else if (weak) clarificationReason = "weak";
+  else if (close) clarificationReason = "close";
 
   return {
     query: trimmed,
     candidates,
     suggestedServiceId: needsClarification ? null : candidates[0]?.id || null,
     needsClarification,
+    clarificationReason,
     clarification,
     multiJobMatches,
+    multipleJobs,
+    workSegments,
   };
 }
 
@@ -462,7 +579,7 @@ export function containsContactDetails(value) {
   return CONTACT_IN_TEXT.test(String(value || ""));
 }
 
-export function calculateReadiness(state) {
+export function calculateReadiness(state, services = []) {
   const service = state.selectedService;
   const description = String(state.details?.description || "").trim();
   const answers = state.details?.answers || {};
@@ -473,6 +590,14 @@ export function calculateReadiness(state) {
   const combinedWords = combined ? combined.split(/\s+/).length : 0;
   const descriptionDetailed = description.length >= 35 && combined.length >= 55 && combinedWords >= 10;
   const noContactInBrief = !containsContactDetails(combined);
+  const requestGuard = requestGuardFor(description, services);
+  if (!requestGuard.multipleJobs && state.routeDecision?.multipleJobs === true) {
+    requestGuard.blocked = true;
+    requestGuard.reason = "multiple_jobs";
+    requestGuard.multipleJobs = true;
+  }
+  const oneJobOnly = !requestGuard.multipleJobs;
+  const requestIsClearJob = !["advice", "explicit_ambiguity", "generic"].includes(requestGuard.reason);
   const postcodeStatus = state.postcodeCheck?.status || "unchecked";
   const postcodeReady = ["provider_available", "local_demo_valid"].includes(postcodeStatus)
     && Boolean(state.postcodeCheck?.proof);
@@ -483,7 +608,21 @@ export function calculateReadiness(state) {
 
   const gates = [
     gate("service", "Correct service chosen", Boolean(service), service ? service.label : "Choose one matching service"),
-    gate("description", "Clear, detailed instructions", descriptionDetailed && noContactInBrief, !noContactInBrief ? "Remove contact details from the job brief" : "Add a little more detail so the brief has at least 10 useful words"),
+    gate("one_job", "One job per brief", oneJobOnly, "Separate the requests and build one brief at a time"),
+    gate(
+      "description",
+      "Clear, detailed instructions",
+      descriptionDetailed && noContactInBrief && requestIsClearJob,
+      !noContactInBrief
+        ? "Remove contact details from the job brief"
+        : requestGuard.reason === "advice"
+          ? "Describe work you want a tradesperson to carry out, rather than a DIY or shopping question"
+          : requestGuard.reason === "explicit_ambiguity"
+            ? "Resolve the uncertain cause or choose the scope before continuing"
+            : requestGuard.reason === "generic"
+              ? "Add the result you want so the service is no longer ambiguous"
+              : "Add a little more detail so the brief has at least 10 useful words",
+    ),
     gate("postcode", "Postcode checked", postcodeReady, postcodeStatus === "format_valid" ? "Format is valid; run the availability check" : "Check a full UK postcode"),
     gate("timing", "Timing selected", timeframeReady, "Choose when you want the work to start"),
     gate("budget", "Budget selected", budgetReady, "Choose a range or ‘not sure’"),

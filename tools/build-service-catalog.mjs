@@ -14,6 +14,9 @@ const overridesPath = resolve(projectRoot, "public", "data", "service-overrides.
 const expandedOverridesPath = resolve(projectRoot, "public", "data", "service-overrides-expanded.json");
 const secondOverridesPath = resolve(projectRoot, "public", "data", "service-overrides-second.json");
 const hardeningOverridesPath = resolve(projectRoot, "public", "data", "service-overrides-hardening.json");
+const roundTwoHardeningOverridesPath = resolve(projectRoot, "public", "data", "service-overrides-round2-hardening.json");
+const roundThreeHardeningOverridesPath = resolve(projectRoot, "public", "data", "service-overrides-round3-hardening.json");
+const roundFourHardeningOverridesPath = resolve(projectRoot, "public", "data", "service-overrides-round4-hardening.json");
 const outputPath = resolve(projectRoot, "public", "data", "services.json");
 
 const [sourceText, ...overrideTexts] = await Promise.all([
@@ -22,6 +25,9 @@ const [sourceText, ...overrideTexts] = await Promise.all([
   readFile(expandedOverridesPath, "utf8"),
   readFile(secondOverridesPath, "utf8"),
   readFile(hardeningOverridesPath, "utf8"),
+  readFile(roundTwoHardeningOverridesPath, "utf8"),
+  readFile(roundThreeHardeningOverridesPath, "utf8"),
+  readFile(roundFourHardeningOverridesPath, "utf8"),
 ]);
 
 const source = JSON.parse(sourceText);
@@ -33,6 +39,7 @@ const overrides = Object.fromEntries(
       ...merged,
       ...entry,
       aliases: [...new Set([...(merged.aliases || []), ...(entry.aliases || [])])],
+      signals: [...new Set([...(merged.signals || []), ...(entry.signals || [])])],
       questions: entry.questions || merged.questions || [],
     }), {})];
   }),
@@ -56,7 +63,7 @@ function cleanLabel(row) {
 const services = source
   .map((row) => {
     const override = overrides[row.job_slug] || {};
-    const label = cleanLabel(row);
+    const label = override.label || cleanLabel(row);
     return {
       id: row.job_slug,
       taxonomy: row.taxonomy_slug,
@@ -65,6 +72,7 @@ const services = source
       url: row.url,
       summary: cleanHtml(row.excerpt),
       aliases: override.aliases || [],
+      signals: override.signals || [],
       questions: override.questions || [],
     };
   })

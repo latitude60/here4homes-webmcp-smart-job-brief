@@ -1,4 +1,4 @@
-import { calculateReadiness, permissionVersion } from "./core.js?v=20260827o";
+import { calculateReadiness, permissionVersion } from "./core.js?v=20260827x";
 
 const objectSchema = (properties, required = []) => ({
   type: "object",
@@ -43,6 +43,8 @@ export async function installWebMCP({ documentRef = document, controller }) {
   let lifecycle = null;
   let refreshQueued = false;
   let refreshTimer = null;
+  let offeredServiceIds = new Set();
+  let offeredForDescription = "";
 
   const refresh = async () => {
     if (refreshQueued) return;
@@ -66,21 +68,65 @@ export async function installWebMCP({ documentRef = document, controller }) {
           query: request,
           candidates: match.candidates,
           needs_clarification: match.needsClarification,
+          clarification_reason: match.clarificationReason,
           clarification: match.clarification,
           possible_multiple_jobs: match.multiJobMatches,
+          multiple_jobs_detected: match.multipleJobs,
+          work_segments: match.workSegments,
         });
       },
       { readOnlyHint: false },
     ));
 
+    tools.push(tool(
+      "search_home_service_catalog",
+      "Search all published Here4Homes service pages using a concise trade or outcome phrase that you derive from the homeowner's unchanged description. Use this as a semantic second pass when the first match is weak or close. Do not use it to override an advice-only request, explicit uncertainty, a generic unresolved request or multiple jobs.",
+      objectSchema({ service_query: { type: "string", minLength: 3, maxLength: 180 } }, ["service_query"]),
+      async ({ service_query }) => {
+        const current = controller.getState();
+        const description = String(current.details?.description || "").trim();
+        if (!description) throw new Error("Use find_home_service with the homeowner's wording first.");
+        const match = controller.searchServices(service_query);
+        offeredServiceIds = new Set(match.candidates.map(({ id }) => id));
+        offeredForDescription = description;
+        const blockedReasons = new Set(["advice", "explicit_ambiguity", "generic", "multiple_jobs"]);
+        const blocker = blockedReasons.has(current.routeDecision?.reason) ? current.routeDecision.reason : null;
+        return result(current, {
+          original_request: description,
+          service_query,
+          candidates: match.candidates,
+          selection_allowed: !blocker,
+          selection_blocker: blocker,
+        });
+      },
+      { readOnlyHint: true },
+    ));
+
     if (state.candidates.length > 0) {
       tools.push(tool(
         "choose_home_service",
-        "Choose one service only from the current candidate IDs. This changes the visible shared brief and reveals only optional details that are not already covered. Do not choose when the user has not resolved an ambiguity.",
-        objectSchema({ service_id: { type: "string", minLength: 1, maxLength: 120 } }, ["service_id"]),
-        async ({ service_id }) => {
-          controller.chooseService(service_id, "inferred");
-          return result(controller.getState(), { questions: controller.getVisibleQuestions(), choice_options: controller.getChoiceOptions() });
+        "Choose one service returned by either find_home_service or the latest search_home_service_catalog call. This changes the visible shared brief and reveals only optional details not already covered. Never choose through an unresolved generic request, explicit uncertainty, advice-only intent or multiple jobs.",
+        objectSchema({
+          service_id: { type: "string", minLength: 1, maxLength: 120 },
+          selection_reason: { type: "string", minLength: 8, maxLength: 240 },
+        }, ["service_id", "selection_reason"]),
+        async ({ service_id, selection_reason }) => {
+          const current = controller.getState();
+          const blockedReasons = new Set(["advice", "explicit_ambiguity", "generic", "multiple_jobs"]);
+          if (blockedReasons.has(current.routeDecision?.reason)) {
+            throw new Error("The original request must be clarified or separated before a service can be chosen.");
+          }
+          const fromCurrent = current.candidates.some(({ id }) => id === service_id);
+          const fromSearch = offeredForDescription === String(current.details?.description || "").trim()
+            && offeredServiceIds.has(service_id);
+          if (!fromCurrent && !fromSearch) throw new Error("Choose only a service returned by the current match or latest catalogue search.");
+          controller.chooseService(service_id, "inferred", { allowCatalog: fromSearch, selectionReason: selection_reason });
+          return result(controller.getState(), {
+            selection_reason,
+            selection_source: fromSearch ? "semantic_catalog_search" : "initial_match",
+            questions: controller.getVisibleQuestions(),
+            choice_options: controller.getChoiceOptions(),
+          });
         },
       ));
     }

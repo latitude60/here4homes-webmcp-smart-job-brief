@@ -113,6 +113,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 .route-icon { width: 40px; height: 40px; display: grid; place-items: center; flex: 0 0 auto; border-radius: 12px; background: var(--forest); color: white; }
 .route-icon svg { width: 21px; }
 .selected-route div { min-width: 0; flex: 1; }.selected-route small { display: block; color: var(--forest); font-size: 10px; font-weight: 850; letter-spacing: .1em; text-transform: uppercase; }.selected-route strong { display: block; font-size: 16px; }.selected-route a { display: block; overflow: hidden; color: var(--ink-soft); font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+.selected-route .route-selection-reason { margin: 7px 0 0; color: var(--ink-soft); font-size: 11px; line-height: 1.35; }
 .change-route { border: 0; background: transparent; color: var(--forest); font-size: 11px; font-weight: 800; cursor: pointer; }
 .captured-details { margin: -4px 0 20px; padding: 16px 18px; border: 1px solid #d7e7df; border-radius: 15px; background: #f7fbf9; }
 .captured-details > strong { display: block; font-family: Georgia, serif; font-size: 17px; }

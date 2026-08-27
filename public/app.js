@@ -6,16 +6,17 @@ import {
   normalisePostcode,
   permissionVersion,
   questionsFor,
+  requestGuardFor,
   suggestedQuestionsFor,
-} from "./core.js?v=20260827o";
-import { installWebMCP } from "./webmcp.js?v=20260827o";
+} from "./core.js?v=20260827x";
+import { installWebMCP } from "./webmcp.js?v=20260827x";
 
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
 const escapeHtml = (value = "") => String(value).replace(/[&<>'"]/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" }[char]));
 
 const [catalogResponse, bootstrapResponse] = await Promise.all([
-  fetch("/data/services.json?v=20260827o"),
+  fetch("/data/services.json?v=20260827x"),
   fetch("/api/bootstrap", { credentials: "same-origin" }),
 ]);
 if (!catalogResponse.ok || !bootstrapResponse.ok) {
@@ -31,6 +32,8 @@ const state = {
   query: "",
   candidates: [],
   selectedService: null,
+  routeSelectionReason: "",
+  routeDecision: { needsClarification: true, reason: "weak", multipleJobs: false },
   details: { description: "", postcode: "", startDate: "", budget: "", answers: {} },
   provenance: {},
   postcodeCheck: { status: "unchecked", proof: "", message: "" },
@@ -64,6 +67,15 @@ function setOrigin(field, origin, value) {
   state.provenance[field] = value ? origin : "missing";
 }
 
+function syncRouteGuard(description) {
+  const guard = requestGuardFor(description, services);
+  state.routeDecision = {
+    needsClarification: guard.blocked,
+    reason: guard.reason,
+    multipleJobs: guard.multipleJobs,
+  };
+}
+
 function syncDescription(value, origin = "provided") {
   const description = String(value || "").slice(0, 1200);
   state.query = description.trim();
@@ -79,6 +91,11 @@ function findServiceMatches(request, origin = "provided") {
   const match = matchServices(request, services);
   syncDescription(match.query, origin);
   state.candidates = match.candidates;
+  state.routeDecision = {
+    needsClarification: match.needsClarification,
+    reason: match.clarificationReason,
+    multipleJobs: match.multipleJobs,
+  };
   state.stage = "route";
   addActivity(match.candidates.length ? `Matched the request to ${match.candidates.length} possible service${match.candidates.length === 1 ? "" : "s"}` : "The request needs another clue");
   renderCandidates(match);
@@ -99,13 +116,28 @@ function detectServiceFromDescription(request, { scroll = false } = {}) {
   return match;
 }
 
-function chooseService(serviceId, origin = "provided", { scroll = true } = {}) {
-  const allowed = state.candidates.some(({ id }) => id === serviceId) || state.selectedService?.id === serviceId;
+function searchServiceCatalog(query) {
+  return matchServices(query, services, 8);
+}
+
+function chooseService(serviceId, origin = "provided", { scroll = true, allowCatalog = false, selectionReason = "" } = {}) {
+  const allowed = allowCatalog || state.candidates.some(({ id }) => id === serviceId) || state.selectedService?.id === serviceId;
   if (!allowed) throw new Error("Choose a service from the current matches.");
   const service = services.find(({ id }) => id === serviceId);
   if (!service) throw new Error("That service is not available.");
+  if (allowCatalog && !state.candidates.some(({ id }) => id === service.id)) {
+    state.candidates = [{
+      id: service.id,
+      label: service.label,
+      url: service.url,
+      taxonomy: service.taxonomy,
+      score: 0,
+      reason: "returned by the agent’s catalogue search",
+    }, ...state.candidates].slice(0, 4);
+  }
   const changed = state.selectedService?.id !== service.id;
   state.selectedService = service;
+  state.routeSelectionReason = origin === "inferred" ? String(selectionReason || "").trim().slice(0, 240) : "";
   state.stage = "shape";
   setOrigin("service", origin, service.id);
   if (changed) {
@@ -120,6 +152,7 @@ function chooseService(serviceId, origin = "provided", { scroll = true } = {}) {
 
 function changeService() {
   state.selectedService = null;
+  state.routeSelectionReason = "";
   state.stage = "route";
   state.details.answers = {};
   for (const key of Object.keys(state.provenance)) if (key === "service" || key.startsWith("answer:")) delete state.provenance[key];
@@ -138,6 +171,7 @@ function updateDetails(input, origin = "provided") {
   if (!state.selectedService) throw new Error("Choose a service first.");
   if (Object.hasOwn(input, "description")) {
     syncDescription(String(input.description || "").trim(), origin);
+    syncRouteGuard(state.details.description);
   }
   if (Object.hasOwn(input, "postcode")) {
     const next = normalisePostcode(input.postcode).slice(0, 10);
@@ -273,7 +307,7 @@ function setPermission(confirmed, origin = "provided", version = permissionVersi
 }
 
 async function submitTest() {
-  const readiness = calculateReadiness(state);
+  const readiness = calculateReadiness(state, services);
   if (!readiness.ready) throw new Error("Every readiness gate must pass first.");
   if (state.submission?.sending) throw new Error("The test is already running.");
   state.submission = { sending: true, accepted: false };
@@ -325,8 +359,9 @@ function renderCandidates(match) {
   const message = $("#match-message");
   message.hidden = !match.clarification;
   message.textContent = match.clarification || "";
-  const multiple = match.multiJobMatches?.length > 1
-    ? `<div class="multi-job"><strong>This may be more than one job.</strong> I found ${match.multiJobMatches.map(({ label }) => escapeHtml(label)).join(" and ")}. For the clearest quotes, build one brief at a time.</div>`
+  const matchedJobLabels = match.multiJobMatches?.map(({ label }) => escapeHtml(label)) || [];
+  const multiple = match.multipleJobs || matchedJobLabels.length > 1
+    ? `<div class="multi-job"><strong>This is more than one job.</strong> ${matchedJobLabels.length > 1 ? `I found ${matchedJobLabels.join(" and ")}. ` : ""}For the clearest quotes, build one brief at a time.</div>`
     : "";
   const selectedIsCandidate = state.candidates.some(({ id }) => id === state.selectedService?.id);
   const shownCandidates = state.selectedService && selectedIsCandidate
@@ -347,7 +382,7 @@ function renderSelectedService({ scroll = true } = {}) {
   $("#review-panel").hidden = false;
   $("#selected-route").innerHTML = `
     <span class="route-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9l8-6 8 6v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M9 21v-7h6v7"/></svg></span>
-    <div><small>${state.provenance.service === "inferred" ? "Suggested Here4Homes route" : "Chosen Here4Homes route"}</small><strong>${escapeHtml(selected.label)}</strong><a href="${escapeHtml(selected.url)}" target="_blank" rel="noopener">${escapeHtml(selected.url)}</a></div>
+    <div><small>${state.provenance.service === "inferred" ? "Suggested Here4Homes route" : "Chosen Here4Homes route"}</small><strong>${escapeHtml(selected.label)}</strong><a href="${escapeHtml(selected.url)}" target="_blank" rel="noopener">${escapeHtml(selected.url)}</a>${state.routeSelectionReason ? `<p class="route-selection-reason"><b>Why this route:</b> ${escapeHtml(state.routeSelectionReason)}</p>` : ""}</div>
     <button class="change-route" id="change-route" type="button">Change</button>`;
   $("#change-route").addEventListener("click", changeService);
   renderCandidates({ candidates: state.candidates, clarification: "", multiJobMatches: [] });
@@ -384,7 +419,7 @@ function renderQuestions() {
     <strong>We’re already using your description</strong>
     <p>${captured.length ? "These useful details will not be asked for again." : "Nothing has been guessed or added. Keep editing the description above whenever you like."}</p>
     ${captured.length ? `<div class="captured-chips">${captured.map((item) => `<span class="captured-chip"><i>✓</i>${escapeHtml(capturedFactLabels[item.id] || item.label.replace(/\?$/, ""))}</span>`).join("")}</div>` : ""}`;
-  const descriptionReady = calculateReadiness(state).gates.find(({ id }) => id === "description")?.passed;
+  const descriptionReady = calculateReadiness(state, services).gates.find(({ id }) => id === "description")?.passed;
   if (questions.length) {
     $("#question-guidance").innerHTML = `<strong>${descriptionReady ? "Optional details that could help" : "A few details could strengthen the brief"}</strong><p>${descriptionReady ? "Your description is already clear enough to continue. Add any of these only if you know the answer." : "Answering one or two of these, or adding the facts to your description above, may help make the job clearer."}</p>`;
   } else {
@@ -417,7 +452,8 @@ function originLabel(origin) {
 
 const friendlyReadiness = {
   service: { label: "Choose the kind of work", selector: "#start-panel" },
-  description: { label: "Add a little more detail to your description", selector: "#request-input" },
+  one_job: { label: "Keep this brief to one job", selector: "#request-input" },
+  description: { label: "Make this a clear, job-ready description", selector: "#request-input" },
   postcode: { label: "Add and check your postcode", selector: "#postcode-input" },
   timing: { label: "Tell us when you’d like the work to start", selector: "#start-input" },
   budget: { label: "Choose a budget, or say you’re not sure", selector: "#budget-input" },
@@ -452,7 +488,7 @@ function renderReview() {
     return `<div class="provenance-item"><i class="origin-${origin}"></i><div><small>${escapeHtml(label)}</small><strong>${escapeHtml(value || "Still needed")}</strong></div><span>${originLabel(origin)}</span></div>`;
   }).join("");
 
-  const readiness = calculateReadiness(state);
+  const readiness = calculateReadiness(state, services);
   const passed = readiness.gates.filter(({ passed: ok }) => ok).length;
   const total = readiness.gates.length;
   const nonPermissionMissing = readiness.missing.filter(({ id }) => id !== "permission");
@@ -536,6 +572,7 @@ const controller = {
   getState: () => state,
   subscribe(callback) { subscribers.add(callback); return () => subscribers.delete(callback); },
   findServices: findServiceMatches,
+  searchServices: searchServiceCatalog,
   chooseService,
   updateDetails,
   getVisibleQuestions: () => suggestedQuestionsFor(state.selectedService, state.details.description, state.details.answers, 3)
@@ -565,6 +602,7 @@ $("#request-input").addEventListener("input", (event) => {
   clearTimeout(routeDetectionTimer);
   const description = syncDescription(event.target.value, "provided");
   if (state.selectedService) {
+    syncRouteGuard(description);
     $("#detect-status").textContent = `Matched to ${state.selectedService.label} · changeable below`;
     renderQuestions();
     emit();

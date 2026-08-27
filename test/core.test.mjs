@@ -83,6 +83,78 @@ test("a clear description can satisfy the brief without forcing optional answers
   assert.equal(calculateReadiness(state).ready, true);
 });
 
+test("a detailed brief containing two independently requested jobs fails the one-job gate", () => {
+  const service = services.find(({ id }) => id === "appliance-installation");
+  const description = "Repair the washing machine because it will not spin with clothes inside; also reduce and reshape the overgrown boundary hedge and remove the cuttings.";
+  const match = findServices(description, services);
+  const readiness = calculateReadiness({
+    selectedService: service,
+    details: { description, answers: {}, postcode: "SW1A 1AA", startDate: "flexible", budget: "not-sure" },
+    postcodeCheck: { status: "local_demo_valid", proof: "signed-proof" },
+    permission: { confirmed: true, version: permissionVersion },
+  });
+  assert.equal(match.multipleJobs, true);
+  assert.equal(match.clarificationReason, "multiple_jobs");
+  assert.equal(readiness.gates.find(({ id }) => id === "one_job").passed, false);
+  assert.equal(readiness.ready, false);
+});
+
+test("two unrelated fault clauses joined by a plain and fail the one-job gate", () => {
+  const description = "Our washing machine will not drain and the overgrown boundary hedge needs cutting back and all the waste removed.";
+  const match = findServices(description, services);
+  assert.equal(match.multipleJobs, true);
+  assert.equal(match.clarificationReason, "multiple_jobs");
+  assert.ok(match.multiJobMatches.some(({ id }) => id === "appliance-installation"));
+  assert.ok(match.multiJobMatches.some(({ id }) => ["garden-maintenance", "gardener", "garden-clearance"].includes(id)));
+
+  const readiness = calculateReadiness({
+    selectedService: services.find(({ id }) => id === "appliance-installation"),
+    details: { description, answers: {}, postcode: "SW1A 1AA", startDate: "flexible", budget: "not-sure" },
+    postcodeCheck: { status: "local_demo_valid", proof: "signed-proof" },
+    permission: { confirmed: true, version: permissionVersion },
+  }, services);
+  assert.equal(readiness.gates.find(({ id }) => id === "one_job").passed, false);
+  assert.equal(readiness.ready, false);
+});
+
+test("related roof repairs joined by a plain and remain one job", () => {
+  const result = findServices("Our roof is leaking and the lead flashing around the same chimney needs replacing.", services);
+  assert.equal(result.multipleJobs, false);
+  assert.deepEqual(result.multiJobMatches, []);
+});
+
+test("a compound list of components for one plumbing job passes the one-job gate", () => {
+  const service = services.find(({ id }) => id === "plumbing-repair-and-maintenance");
+  const readiness = calculateReadiness({
+    selectedService: service,
+    details: {
+      description: "Replace both bath taps plus the waste, overflow and trap beneath the same bath, checking all the new plumbing for leaks.",
+      answers: {}, postcode: "SW1A 1AA", startDate: "flexible", budget: "not-sure",
+    },
+    postcodeCheck: { status: "local_demo_valid", proof: "signed-proof" },
+    permission: { confirmed: true, version: permissionVersion },
+  });
+  assert.equal(readiness.gates.find(({ id }) => id === "one_job").passed, true);
+});
+
+test("a previously selected service cannot make advice or unresolved uncertainty submission-ready", () => {
+  const service = services.find(({ id }) => id === "internal-painting-and-decorating");
+  const descriptions = [
+    "What kind of paint should I buy myself for these previously varnished walls, and which primer would give the smoothest DIY finish?",
+    "A long crack crosses the wall beside our window, but we cannot tell whether the plaster, outside render, window frame or structure has failed.",
+  ];
+  for (const description of descriptions) {
+    const readiness = calculateReadiness({
+      selectedService: service,
+      details: { description, answers: {}, postcode: "SW1A 1AA", startDate: "flexible", budget: "not-sure" },
+      postcodeCheck: { status: "local_demo_valid", proof: "signed-proof" },
+      permission: { confirmed: true, version: permissionVersion },
+    });
+    assert.equal(readiness.gates.find(({ id }) => id === "description").passed, false);
+    assert.equal(readiness.ready, false);
+  }
+});
+
 test("a detailed gate request gets fencing prompts and recognises facts already supplied", () => {
   const service = services.find(({ id }) => id === "fencing-and-gates");
   const description = "We need two timber side gates replaced, one on each side of the house. Remove the old gates, move the openings slightly and make good beside the low wall.";
@@ -148,6 +220,26 @@ test("explicit uncertainty produces choices instead of an autonomous route", () 
   assert.ok(result.candidates.some(({ id }) => id === "windows-conservatories"));
 });
 
+test("explicit alternatives around a wet window are reflected in the choices", () => {
+  const result = findServices("A wet cracked patch has appeared around one bedroom window, but we cannot tell whether the source is the frame, outside render, roof water or internal plaster.", services);
+  assert.deepEqual(
+    result.candidates.map(({ id }) => id),
+    ["windows-conservatories", "external-rendering", "roofer", "internal-rendering"],
+  );
+  assert.equal(result.needsClarification, true);
+  assert.equal(result.suggestedServiceId, null);
+});
+
+test("uncertain cracked floors offer surface, screed, foundation and damp routes", () => {
+  const result = findServices("The concrete floor near our extension has cracked and dipped, and we are unsure whether the issue is settlement, a failed screed, damp or the foundation below.", services);
+  assert.deepEqual(
+    result.candidates.map(({ id }) => id),
+    ["flooring", "screeding", "underpinning-and-foundation", "damp-proofing"],
+  );
+  assert.equal(result.needsClarification, true);
+  assert.equal(result.suggestedServiceId, null);
+});
+
 test("consumer advice and payment questions are not treated as quote requests", () => {
   const result = findServices("Is it fair for a roofer to demand a 40 percent deposit, and what should my contract say?", services);
   assert.equal(result.needsClarification, true);
@@ -161,4 +253,49 @@ test("two confidently described unrelated jobs remain separate", () => {
   assert.ok(result.multiJobMatches.some(({ id }) => id === "bespoke-kitchen-furniture"));
   assert.equal(result.needsClarification, true);
   assert.equal(result.suggestedServiceId, null);
+});
+
+test("separate fault clauses count as multiple jobs even without imperative verbs", () => {
+  const result = findServices("The kitchen tap is leaking under the sink and also three timber fence panels at the back of the garden need replacing after the wind.", services);
+  assert.ok(result.multiJobMatches.some(({ id }) => ["bathroom-kitchen-and-wc-plumbing", "plumbing-repair-and-maintenance", "plumber"].includes(id)));
+  assert.ok(result.multiJobMatches.some(({ id }) => id === "fencing-and-gates"));
+  assert.equal(result.needsClarification, true);
+  assert.equal(result.suggestedServiceId, null);
+});
+
+test("related decorating components after plus remain one job", () => {
+  const result = findServices("Prepare and repaint the lounge walls plus its skirting boards, window frame and two internal doors in coordinating finishes.", services);
+  assert.equal(result.candidates[0].id, "internal-painting-and-decorating");
+  assert.equal(result.suggestedServiceId, "internal-painting-and-decorating");
+  assert.deepEqual(result.multiJobMatches, []);
+});
+
+test("DIY material questions do not autonomously select a trade", () => {
+  const result = findServices("What sort of paint should I use myself on a previously varnished interior windowsill, and do I need an oil-based primer before the topcoat?", services);
+  assert.equal(result.needsClarification, true);
+  assert.equal(result.suggestedServiceId, null);
+  assert.deepEqual(result.candidates, []);
+});
+
+test("independent reprogramming and relaying verbs expose two jobs", () => {
+  const result = findServices("Reprogram our Pyronix house alarm after its engineer code was lost; also lift and relay the sunken sandstone patio beside the rear lawn.", services);
+  assert.ok(result.multiJobMatches.some(({ id }) => ["burglar-security-and-intruder-alarm", "security"].includes(id)));
+  assert.ok(result.multiJobMatches.some(({ id }) => ["paving", "hard-landscaping"].includes(id)));
+  assert.equal(result.needsClarification, true);
+  assert.equal(result.suggestedServiceId, null);
+});
+
+test("state clauses needing reprogramming and relaying expose two jobs", () => {
+  const result = findServices("The house alarm has lost its installer settings and needs reprogramming; also the rear patio has sunk and needs relaying on a sound base.", services);
+  assert.ok(result.multiJobMatches.some(({ id }) => ["burglar-security-and-intruder-alarm", "security"].includes(id)));
+  assert.ok(result.multiJobMatches.some(({ id }) => ["paving", "hard-landscaping"].includes(id)));
+  assert.equal(result.needsClarification, true);
+  assert.equal(result.suggestedServiceId, null);
+});
+
+test("a carport and its roof, posts, flashing and gutter remain one structure", () => {
+  const result = findServices("Restore the timber carport plus its translucent roof sheets, supporting posts, wall flashing and rainwater gutter as one structure.", services);
+  assert.equal(result.candidates[0].id, "garage-and-outbuilding-construction");
+  assert.equal(result.suggestedServiceId, "garage-and-outbuilding-construction");
+  assert.deepEqual(result.multiJobMatches, []);
 });

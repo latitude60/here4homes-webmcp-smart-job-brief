@@ -10,7 +10,13 @@
     "audit:second": "node tools/audit-expanded-prompts.mjs --file=test/second-expansion-prompts.jsonl --summary",
     "audit:blind": "node tools/evaluate-blind-set.mjs",
     "audit:blind:round2": "node tools/evaluate-blind-set.mjs --file=test/blind-evaluation-round-2.jsonl",
+    "audit:blind:round3": "node tools/evaluate-blind-set.mjs --file=test/blind-evaluation-round-3.jsonl",
+    "audit:blind:round4": "node tools/evaluate-blind-set.mjs --file=test/blind-evaluation-round-4.jsonl",
+    "audit:blind:round5": "node tools/evaluate-blind-set.mjs --file=test/blind-evaluation-round-5.jsonl",
     "audit:hardening": "node tools/evaluate-blind-set.mjs --file=test/hardening-prompts.jsonl",
+    "audit:hardening:round2": "node tools/evaluate-blind-set.mjs --file=test/round-2-hardening-prompts.jsonl",
+    "audit:hardening:round3": "node tools/evaluate-blind-set.mjs --file=test/round-3-hardening-prompts.jsonl",
+    "audit:hardening:round4": "node tools/evaluate-blind-set.mjs --file=test/round-4-hardening-prompts.jsonl",
     "start": "node server/index.mjs",
     "test": "node --test",
     "check": "node --check server/index.mjs && node --check public/app.js && node --check public/webmcp.js"

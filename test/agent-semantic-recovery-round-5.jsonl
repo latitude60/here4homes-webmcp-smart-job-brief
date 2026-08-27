@@ -1,0 +1,20 @@
+{"id":"ASR01","sourceCase":"R5B11","serviceQuery":"garden maintenance hedge trimming","acceptable":["garden-maintenance","gardener","garden-clearance"]}
+{"id":"ASR02","sourceCase":"R5B13","serviceQuery":"builder core drilling external wall extractor opening","acceptable":["builder","handyman","general-maintenance"]}
+{"id":"ASR03","sourceCase":"R5B14","serviceQuery":"damp proofing bay window brickwork","acceptable":["damp-proofing","bricklayer","builder","windows-conservatories"]}
+{"id":"ASR04","sourceCase":"R5B26","serviceQuery":"internal painting and decorating flaking paint walls","acceptable":["internal-painting-and-decorating","painters-decorators"]}
+{"id":"ASR05","sourceCase":"R5B28","serviceQuery":"uPVC windows and door draught seal adjustment","acceptable":["upvc-windows-and-door","windows-conservatories"]}
+{"id":"ASR06","sourceCase":"R5B29","serviceQuery":"drainage outside drain camera unblocking","acceptable":["drainage","drains-and-sewerage"]}
+{"id":"ASR07","sourceCase":"R5B30","serviceQuery":"internal rendering plasterboard ceiling level reboard skim","acceptable":["internal-rendering","plaster-skimming"]}
+{"id":"ASR08","sourceCase":"R5B31","serviceQuery":"wooden door fitters repair glazed external door","acceptable":["wooden-doors","windows-conservatories","decorative-glazing"]}
+{"id":"ASR09","sourceCase":"R5B32","serviceQuery":"electrician sockets fittings hidden power socket","acceptable":["electrician-sockets-fittings","electrician","lighting-and-power"]}
+{"id":"ASR10","sourceCase":"R5B33","serviceQuery":"hard landscaping raised beds gravel base","acceptable":["hard-landscaping","gardener","garden-design"]}
+{"id":"ASR11","sourceCase":"R5B34","serviceQuery":"bathroom repair bath re enamelling","acceptable":["bathroom-repair","bathroom","painters-decorators"]}
+{"id":"ASR12","sourceCase":"R5B35","serviceQuery":"access control door entry remote workshop lock","acceptable":["access-control-and-door-entry","lock-fitting","digital-home-network","security"]}
+{"id":"ASR13","sourceCase":"R5B42-a","serviceQuery":"washing machine appliance repair","acceptable":["appliance-installation"]}
+{"id":"ASR14","sourceCase":"R5B42-b","serviceQuery":"garden maintenance hedge trimming","acceptable":["garden-maintenance","gardener","garden-clearance"]}
+{"id":"ASR15","sourceCase":"R5B43-a","serviceQuery":"move radiator heating pipework","acceptable":["radiator","heating-engineer","central-heating-installation"]}
+{"id":"ASR16","sourceCase":"R5B43-b","serviceQuery":"slate and tiled roofers replace ridge tiles","acceptable":["slate-and-tiled-roof","roofer"]}
+{"id":"ASR17","sourceCase":"R5B44-a","serviceQuery":"fencing gate post and gate rehanging","acceptable":["fencing-and-gates","carpenter-and-joiner"]}
+{"id":"ASR18","sourceCase":"R5B44-b","serviceQuery":"bathroom repair bath re enamelling","acceptable":["bathroom-repair","bathroom","painters-decorators"]}
+{"id":"ASR19","sourceCase":"R5B45-a","serviceQuery":"reseal Velux roof window flashing","acceptable":["velux-and-skylight-window","windows-conservatories","roofer","leadwork"]}
+{"id":"ASR20","sourceCase":"R5B45-b","serviceQuery":"builder core drilling external wall extractor opening","acceptable":["builder","handyman","general-maintenance"]}

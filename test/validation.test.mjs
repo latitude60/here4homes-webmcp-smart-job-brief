@@ -55,6 +55,19 @@ test("a stale or postcode-mismatched proof cannot pass", () => {
   assert.ok(result.errors.some((error) => /postcode again/i.test(error)));
 });
 
+test("server rejects two natural-language jobs even if the client selected one service", () => {
+  const state = validState();
+  state.selectedService = { id: "appliance-installation" };
+  state.details.description = "Our washing machine will not drain and the overgrown boundary hedge needs cutting back and all the waste removed.";
+  const result = validateSubmission({ state }, {
+    services,
+    options: FALLBACK_OPTIONS,
+    verifyPostcodeProof: () => ({ ok: true, status: "local_demo_valid" }),
+  });
+  assert.equal(result.ok, false);
+  assert.ok(result.errors.some((error) => /one job per brief/i.test(error)));
+});
+
 test("client-supplied service URLs and unknown options are rejected or ignored", () => {
   const state = validState();
   state.details.budget = "browser-invented-budget";

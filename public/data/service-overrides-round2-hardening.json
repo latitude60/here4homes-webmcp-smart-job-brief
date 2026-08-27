@@ -1,0 +1,183 @@
+{
+  "stud-walls": {
+    "aliases": [
+      "timber stud partition",
+      "stud partition wall",
+      "loft stud walls",
+      "partition wall in loft",
+      "attic partition",
+      "frame and plasterboard partition"
+    ],
+    "questions": [
+      {"id":"location","label":"Where should the partition be built?","placeholder":"Mention the room or loft area and anything it must work around","minimum":5,"optional":true,"evidence":["\\b(?:loft|attic|bedroom|bathroom|kitchen|landing|room|truss|eaves)\\w*\\b"]},
+      {"id":"layout","label":"What layout, doorway or finished surfaces are needed?","placeholder":"Include any door opening, plasterboard, insulation or finish not already described","minimum":5,"optional":true,"evidence":["\\b(?:door|opening|plasterboard|board|skim|finish|insulat|partition|wall)\\w*\\b"]},
+      {"id":"services","label":"Could wiring, pipes or structural timbers affect the work?","placeholder":"Mention known cables, pipework, joists, trusses or no known obstruction","minimum":5,"optional":true,"evidence":["\\b(?:wire|cable|pipe|joist|truss|rafter|structur|load.?bearing|service)\\w*\\b"]}
+    ]
+  },
+  "timber-preservation-woodworm-and-rot": {
+    "aliases": [
+      "dry rot treatment",
+      "treat dry rot",
+      "dry rot timber",
+      "fungal decay timber",
+      "wet rot timber treatment",
+      "rot in floor joists"
+    ],
+    "questions": [
+      {"id":"location","label":"Where is the affected timber?","placeholder":"For example, joist ends, floorboards, roof timbers or a party wall","minimum":5,"optional":true,"evidence":["\\b(?:joist|floor|floorboard|roof|rafter|wall|party wall|cellar|basement|timber)\\w*\\b"]},
+      {"id":"signs","label":"What signs of decay or insect damage have you noticed?","placeholder":"Mention fungal growth, cracking, softness, dust, holes or visible insects","minimum":5,"optional":true,"evidence":["\\b(?:fung|rot|decay|crack|soft|dust|frass|hole|beetle|woodworm|mushroom)\\w*\\b"]},
+      {"id":"moisture","label":"Is there a known leak or damp source?","placeholder":"Include any plumbing leak, roof defect, condensation or unknown source","minimum":5,"optional":true,"evidence":["\\b(?:leak|damp|water|moisture|condensation|roof|pipe|source)\\w*\\b"]}
+    ]
+  },
+  "bricklayer": {
+    "aliases": [
+      "brick up opening",
+      "brick up window opening",
+      "brick up door opening",
+      "close opening with brickwork",
+      "block up garage window",
+      "matching masonry close opening"
+    ],
+    "questions": [
+      {"id":"work","label":"What brickwork should be built, altered or repaired?","placeholder":"Describe the wall, opening, pier, steps or other masonry","minimum":5,"optional":true,"evidence":["\\b(?:brick|block|masonry|wall|opening|pier|step|lintel)\\w*\\b"]},
+      {"id":"finish","label":"Does the new work need to match anything existing?","placeholder":"Mention brick type, pointing, insulation or the internal finish","minimum":5,"optional":true,"evidence":["\\b(?:match|brick type|point|mortar|insulat|plaster|render|finish|facing)\\w*\\b"]},
+      {"id":"structure","label":"Are a lintel, drawings or structural checks involved?","placeholder":"Add anything known about support above the opening or approvals","minimum":5,"optional":true,"evidence":["\\b(?:lintel|support|structur|drawing|building control|approval|load)\\w*\\b"]}
+    ]
+  },
+  "external-painting-windows-and-door": {
+    "label": "External Window & Door Painting",
+    "aliases": [
+      "repaint aluminium door",
+      "paint aluminium door",
+      "paint metal front door",
+      "repaint external door and frame",
+      "paint upvc door",
+      "recoat upvc door",
+      "spray paint upvc door",
+      "exterior door painting"
+    ]
+  },
+  "decorative-ironmongery-and-metalwork": {
+    "aliases": [
+      "cast iron bench welded",
+      "weld and recoat cast iron bench"
+    ]
+  },
+  "internal-painting-and-decorating": {
+    "label": "Internal Painters & Decorators",
+    "aliases": [
+      "paint walls skirting and doors",
+      "paint lounge walls skirting doors",
+      "repaint lounge walls skirting doors",
+      "repaint room walls and woodwork",
+      "decorate room walls and woodwork"
+    ]
+  },
+  "solid-timber-flooring": {
+    "aliases": [
+      "refix loose floorboards",
+      "repair loose floorboards",
+      "squeaking pine floorboards",
+      "wooden floorboards move and squeak",
+      "refix old wooden boards",
+      "existing timber floorboards",
+      "secure floorboards to joists",
+      "replace damaged solid floorboards"
+    ]
+  },
+  "ground-and-air-source-heating": {
+    "label": "Ground & Air Source Heating",
+    "aliases": [
+      "air source heat pump",
+      "ground source heat pump",
+      "air to water heat pump",
+      "replace oil boiler with heat pump",
+      "replace gas boiler with heat pump",
+      "heat pump installation"
+    ],
+    "questions": [
+      {"id":"current","label":"What heating and hot-water system is there now?","placeholder":"Mention an oil or gas boiler, cylinder, radiators or underfloor heating","minimum":5,"optional":true,"evidence":["\\b(?:oil|gas|boiler|cylinder|radiator|underfloor|hot water|heating)\\w*\\b"]},
+      {"id":"property","label":"What property and heated area should the system serve?","placeholder":"For example, a three-bedroom semi, its age and any insulation upgrades","minimum":5,"optional":true,"evidence":["\\b(?:bedroom|bungalow|flat|terrace|semi|detached|cottage|storey|insulat|heat loss)\\w*\\b"]},
+      {"id":"outside","label":"Is there a possible outdoor location or collector area?","placeholder":"Mention space beside the house, a garden or land available for loops","minimum":5,"optional":true,"evidence":["\\b(?:outside|outdoor|garden|field|land|collector|borehole|unit location|space)\\w*\\b"]}
+    ]
+  },
+  "gas-boiler": {
+    "aliases": [
+      "boiler pressure relief valve",
+      "boiler prv",
+      "boiler pressure relief pipe",
+      "boiler discharges water outside",
+      "combi boiler loses pressure",
+      "outside boiler discharge pipe"
+    ]
+  },
+  "roofer": {
+    "aliases": [
+      "eaves support tray",
+      "eaves protector",
+      "felt support tray",
+      "roof felt drains into gutter",
+      "repair felt at eaves"
+    ]
+  },
+  "leadwork": {
+    "aliases": [
+      "lead flashing behind chimney",
+      "renew tiles and lead flashing",
+      "chimney soakers and back gutter"
+    ]
+  },
+  "plumbing-repair-and-maintenance": {
+    "aliases": [
+      "slow kitchen sink waste",
+      "blocked kitchen sink waste",
+      "black sludge in sink waste",
+      "repair 40mm sink waste",
+      "sink waste bad fall",
+      "recurring kitchen sink blockage",
+      "renew kitchen sink waste pipe",
+      "utility sink backs up"
+    ]
+  },
+  "burglar-security-and-intruder-alarm": {
+    "aliases": [
+      "gardtec alarm fuse",
+      "alarm fuse pops",
+      "alarm panel fuse fails",
+      "security alarm short circuit"
+    ]
+  },
+  "bathroom-repair": {
+    "aliases": [
+      "replace tiled shower floor with tray",
+      "replace shower floor with tray",
+      "tiled shower floor low tray",
+      "remove tiled shower floor install tray",
+      "remove shower base install tray",
+      "leaking tiled shower base",
+      "wet room floor to shower tray",
+      "shower former to tray"
+    ]
+  },
+  "lock-fitting": {
+    "aliases": [
+      "euro cylinder lock",
+      "patio door lock jammed",
+      "garage side door lock"
+    ]
+  },
+  "carpet-laying": {
+    "aliases": [
+      "loose stair carpet",
+      "carpet has come loose",
+      "refit loose carpet"
+    ]
+  },
+  "appliance-installation": {
+    "aliases": [
+      "washing machine will not drain",
+      "washing machine leaves water in drum",
+      "washer not draining"
+    ]
+  }
+}

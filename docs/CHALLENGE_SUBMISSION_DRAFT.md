@@ -21,17 +21,20 @@ forms expect the homeowner to translate that problem into the site’s taxonomy,
 find the right page, and know what information a tradesperson needs.
 
 Smart Job Brief starts with one ordinary-language description. From that one
-field, the homeowner or agent can match any of 222 published services, show the
+field, the homeowner or agent can search all 222 published services, show the
 exact destination page, recognise details already supplied, and reveal only
 optional follow-ups that could improve the quote. The user can inspect and edit
 the same visible state at every step.
 
 WebMCP is important here because it gives the agent a small set of semantic,
 page-owned actions instead of asking it to guess at buttons or reverse-engineer
-a form. The tools appear progressively: the final test tool is not discoverable
-until the route, detailed brief, timing, budget, postcode check and explicit
-permission have all passed. Optional prompts can improve a brief but do not
-become artificial blockers when the homeowner has already explained the job.
+a form. When a literal match is weak, the agent can interpret the homeowner's
+meaning and perform a read-only catalogue search using a concise service-intent
+phrase while the original description remains unchanged. The website then
+allows only a returned service and still blocks advice questions, unresolved
+uncertainty and multiple jobs. The final test tool is not discoverable until
+the route, one-job rule, detailed brief, timing, budget, postcode check and
+explicit permission have all passed.
 
 ## Better consumer experience
 
@@ -40,6 +43,7 @@ become artificial blockers when the homeowner has already explained the job.
 - Avoid repeating facts already present in the homeowner’s description.
 - See optional follow-ups only when they could genuinely improve the brief.
 - See which facts were Provided, Inferred or are still Missing.
+- See why an agent selected a route and change it at any time.
 - Understand every gate before anything can be submitted.
 - Use the journey normally or collaborate with an AI agent on the same page.
 - Keep the final permission separate and explicit.
@@ -54,34 +58,26 @@ fixed form. An agent could attempt to click and type, but it had no reliable
 contract for choosing a route, knowing which details mattered or recognising
 when the request was safe to finalise.
 
-With Smart Job Brief, the agent receives the site’s own candidate routes,
-currently useful question IDs, allowed timing and budget values, and a
+With Smart Job Brief, the agent receives the site’s own candidate routes, can
+search the complete published catalogue semantically, sees currently useful
+question IDs and allowed timing and budget values, and receives a
 machine-readable list of readiness gates. The person sees the exact same brief
 and retains control of permission. This makes the collaboration both more
 capable and more legible.
 
-The matcher is exercised against a 400-case development regression corpus made
-from independently written, traceable real-world themes across 17 public
-DIYnot sections. It covers security, appliances, audio visual, planning, home
-networking, carpentry, fencing, gardens, plastering, plumbing, roofs, windows,
-building, tiling, electrics, decorating, floors and lofts. The first 150-case
-expansion began at 79 acceptable routes and now reaches 150; the new 200-case
-expansion began at 98 and now reaches 200. Both also check route confidence,
-canonical URLs, description readiness and optional follow-ups.
+The repository contains 635 passing routing regressions made from independently
+written, traceable real-world themes and adversarial variants across 17 public
+DIYnot sections. A separate 20-case suite shows that concise agent service
+searches recover the final evaluation's revealed misses and job clauses.
 
-To avoid presenting tuned regression performance as unseen performance, the
-first separate 50-case blind set was frozen only after that work finished. Its
-first run scored 28/50. Once revealed, those failures became a transparent
-64-case hardening programme with new adversarial variants; that development set
-moved from 11/64 to 64/64.
-
-A second untouched 50-case set was then sourced, checked for zero overlap,
-hashed and run once without post-result tuning. It scored 37/50 overall: 18/25
-unseen routes, 6/10 messy routes, 5/5 ambiguous requests, 4/5 multi-job requests
-and 4/5 out-of-scope questions. The public repository preserves both rounds,
-their hashes and every failure. This is useful evidence of genuine progress—
-especially the perfect ambiguity sample—without pretending that 74% is already
-enough for unrestricted production autonomy.
+We also preserve five genuinely sealed 50-case evaluations, including their
+hashes and every first-run failure. The untouched overall scores were 28, 37,
+37, 36 and 34 out of 50. The fifth round reached 22/25 on clear unseen jobs and
+again achieved 5/5 for uncertainty and 5/5 for advice controls, but it exposed
+weaknesses in fresh messy wording and multi-job classification. We did not hide
+that result or manufacture a perfect headline. It changed the design: WebMCP
+now provides the controlled semantic recovery step, while the website keeps
+deterministic authority over ambiguity, one-job separation and permission.
 
 ## How WebMCP was implemented
 
@@ -90,16 +86,24 @@ The page registers narrow tools with
 properties and descriptions state their side effects and limits. Tools update
 the ordinary page state rather than maintaining a separate agent-only form.
 
+`find_home_service` preserves the homeowner's wording and returns structured
+route, uncertainty and multi-job information. `search_home_service_catalog` is
+a read-only second pass over all published routes using the agent's concise
+interpretation. `choose_home_service` accepts only an ID returned by the
+initial match or the latest search, records the selection reason, and rejects
+agent choice when the original request is advice-only, explicitly uncertain,
+generic and unresolved, or contains multiple independent jobs.
+
 An `AbortController` refreshes the registered tool set as the journey changes.
 For example, `check_home_postcode` appears only when a postcode exists, the
 permission tool appears only after every other gate passes, and
 `submit_test_quote` appears only when the complete brief is ready.
 
 The server reconstructs canonical service data, validates allowed options,
-checks a short-lived signed postcode proof, rejects contact details hidden in
-the brief and re-runs every gate. The optional MyJobQuote adapter has a fixed
-API origin, a server-authored synthetic contact identity and an immutable
-`is_test=1` flag.
+re-detects independent job clauses, checks a short-lived signed postcode proof,
+rejects contact details hidden in the brief and re-runs every gate. The
+optional MyJobQuote adapter has a fixed API origin, a server-authored synthetic
+contact identity and an immutable `is_test=1` flag.
 
 ## Safety and test mode
 
@@ -120,40 +124,48 @@ Open with: “People know what is wrong with their home, but they do not always
 know the trade name, the right page or what details matter.” Show the ordinary
 language box and permanent test banner.
 
-**0:18–0:42 — Route without jargon**
+**0:18–0:55 — Let the agent understand the outcome**
 
-Ask the agent: “Our lawn turns muddy and we want something safe for the dog.”
-Call `find_home_service`, then show Artificial Grass as the top match and the
-exact Here4Homes URL. Briefly enter “I need plastering” to show that ambiguity
-produces choices rather than a guess.
+Enter: “Core-drill a neat 162-millimetre opening through our external kitchen
+wall for a new extractor duct, fit the sleeve and outside grille and
+weather-seal the penetration.” Show that the literal matcher is distracted by
+“kitchen” and proposes Kitchen Installers. Ask the agent to use
+`search_home_service_catalog` with “builder core drilling external wall
+extractor opening”, then select Builders with a visible reason. The
+homeowner's original words do not change. This is the moment WebMCP materially
+improves the experience rather than merely filling fields.
 
-**0:42–1:28 — Build together without repetition**
+**0:55–1:20 — Show the guardrail**
 
-Paste a natural description asking for two old side gates to be removed and
-new gates fitted in different positions beside a low wall. Show the route
-appear automatically as Fencing Companies. Point out that removal, location
-and the nearby wall are recognised from the description, while dimensions and
-material remain clearly optional. No generic lawn or garden-maintenance
-questions appear.
+Enter a washing-machine repair plus separate hedge work. The page displays
+“This is more than one job.” Even if one route is chosen manually, the visible
+“One job per brief” check fails and permission remains disabled. Briefly enter
+“I need plastering” to show that unresolved ambiguity also produces choices
+rather than an agent guess.
 
-**1:28–1:55 — Gates and permission**
+**1:20–1:52 — Build together without repetition**
 
-Enter a test postcode and call `check_home_postcode`. Point to the six core
+Use a clear artificial-lawn description. Show the exact Here4Homes page and
+that drainage, existing ground and dog suitability are already recognised,
+while only genuinely missing details remain optional.
+
+**1:52–2:18 — Gates and permission**
+
+Enter an invalid postcode and leave the field to show immediate correction,
+then use a valid test postcode. Point to the seven
 checks. Explain that permission is never inferred and the final tool is still
 absent. Give explicit test permission and show the final tool appear.
 
-**1:55–2:25 — Safe result**
+**2:18–2:40 — Safe result**
 
 Run the test and show the receipt: selected service, page, masked postcode,
 timestamp and mode. Highlight “No live lead · No tracking row · No tradesperson
 contact”.
 
-**2:25–2:48 — Why WebMCP**
+**2:40–2:57 — Why WebMCP**
 
-Show the tools changing by stage. Finish with: “The agent does more than fill a
-form. It helps a person find the right path and create a brief a tradesperson
-can actually understand—while the website keeps the rules and the person keeps
-the final say.”
+Show the tools changing by stage. Finish with: “The agent handles meaning. The
+website handles rules. The homeowner sees both and keeps the final say.”
 
 ## After the competition
 

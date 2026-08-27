@@ -1,0 +1,168 @@
+{
+  "aerial-and-satellite-dish": {
+    "aliases": [
+      "missing Freeview channels",
+      "Freeview picture breaks up",
+      "replace rooftop television aerial",
+      "replacement rooftop television aerial",
+      "renew aerial coax downlead",
+      "restore terrestrial television signal"
+    ]
+  },
+  "appliance-installation": {
+    "aliases": [
+      "repair fridge door shelf support",
+      "replace fridge bottle shelf support",
+      "broken refrigerator door shelf component"
+    ]
+  },
+  "carpenter-and-joiner": {
+    "aliases": [
+      "water damaged timber subfloor and joists",
+      "replace damaged subfloor and joists",
+      "softened plywood deck and joist ends",
+      "rebuild structural timber floor base"
+    ]
+  },
+  "internal-painting-and-decorating": {
+    "aliases": [
+      "paint timber staircase and handrail",
+      "paint wooden stairs spindles and newel posts",
+      "repaint internal staircase spindles and handrail",
+      "strip varnish from banister and repaint",
+      "paint staircase woodwork"
+    ]
+  },
+  "garden-wall": {
+    "aliases": [
+      "construct retaining wall in garden",
+      "build block retaining wall",
+      "block retaining wall foundations and drainage",
+      "garden masonry retaining wall",
+      "rebuild brick gate pillar",
+      "repair garden brick pillar",
+      "brick retaining wall foundations and drainage",
+      "rebuild frost damaged brick pillar"
+    ]
+  },
+  "bricklayer": {
+    "aliases": [
+      "rebuild garden brick pillar",
+      "repair brick gate pillar",
+      "replace spalled bricks in pillar",
+      "reset pillar coping stone"
+    ]
+  },
+  "chimney-building-and-repair": {
+    "aliases": [
+      "remove disused chimney stack",
+      "dismantle chimney stack to roof level",
+      "remove masonry chimney above roof",
+      "chimney stack removal and make good roof"
+    ]
+  },
+  "leadwork": {
+    "aliases": [
+      "replace felt with lead flashing",
+      "pitched roof wall lead flashing",
+      "temporary felt chimney abutment lead flashing",
+      "stepped soakers and cover flashing",
+      "relay failed lead flashing"
+    ]
+  },
+  "slate-and-tiled-roof": {
+    "aliases": [
+      "concrete roof tiles cracked corners",
+      "inspect worn concrete roof tiles",
+      "replace failed concrete roof tiles",
+      "pitched roof concrete tile repair"
+    ]
+  },
+  "garage-and-outbuilding-construction": {
+    "aliases": [
+      "build lean to carport",
+      "timber lean to carport",
+      "restore timber carport",
+      "carport roof posts flashing and gutter",
+      "freestanding single car shelter",
+      "single car port shelter",
+      "open front carport"
+    ]
+  },
+  "wooden-doors": {
+    "aliases": [
+      "make and hang timber outbuilding door",
+      "timber door for brick outbuilding",
+      "treated wooden outbuilding door"
+    ]
+  },
+  "electrician": {
+    "aliases": [
+      "reroute incoming electricity cable",
+      "protect incoming electrical cable before foundation",
+      "move electricity cable before groundwork"
+    ]
+  },
+  "lighting-and-power": {
+    "aliases": [
+      "two way lighting circuit",
+      "hall light two way switches",
+      "two way hall lighting",
+      "motion sensor outside lights",
+      "repair PIR floodlight",
+      "garden security lights trip circuit",
+      "weatherproof path lights"
+    ]
+  },
+  "internal-rendering": {
+    "aliases": [
+      "blown plaster around sockets",
+      "repair plaster around socket",
+      "plaster holes around wall sockets",
+      "patch plaster beside sockets"
+    ]
+  },
+  "power-showers-and-pump": {
+    "aliases": [
+      "exposed thermostatic shower set",
+      "thermostatic shower valve and riser rail",
+      "exposed shower mixer leaks",
+      "replacement power shower",
+      "fit power shower"
+    ]
+  },
+  "roofer": {
+    "aliases": [
+      "replace corrugated workshop roof",
+      "renew leaking sheet roof garage",
+      "leaking sheet roof detached garage"
+    ]
+  },
+  "flat-roof": {
+    "aliases": [
+      "replace garage roof sheets",
+      "renew garage roof sheets",
+      "replace workshop roof sheets"
+    ]
+  },
+  "paving": {
+    "aliases": [
+      "lift and relay front path",
+      "lift and relay sunken patio",
+      "sunken patio needs relaying",
+      "patio has sunk and needs relaying",
+      "relay sandstone patio",
+      "renew loose sandstone paving",
+      "relay cracked paving slabs"
+    ]
+  },
+  "burglar-security-and-intruder-alarm": {
+    "aliases": [
+      "reprogram house alarm",
+      "alarm lost installer settings",
+      "configure alarm communicator",
+      "recommission intruder alarm",
+      "recommission burglar alarm"
+    ]
+  }
+}

@@ -82,7 +82,7 @@ export function validateSubmission(input, { services, options, verifyPostcodePro
     postcodeCheck: proofResult.ok ? { status: proofResult.status, proof: state.postcodeCheck.proof } : { status: "unchecked", proof: "" },
     permission: { confirmed: state.permission?.confirmed === true, version: state.permission?.version || "" },
   };
-  const readiness = calculateReadiness(serverState);
+  const readiness = calculateReadiness(serverState, services);
   if (!readiness.ready) errors.push(...readiness.missing.map(({ label }) => `${label} is incomplete.`));
 
   const providerDescription = service ? composeProviderDescription(service, description, answers) : "";

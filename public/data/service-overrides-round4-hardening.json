@@ -1,0 +1,125 @@
+{
+  "garden-maintenance": {
+    "signals": [
+      "hedge needs cutting back",
+      "overgrown hedge cutting",
+      "trim and reshape hedge",
+      "reduce hedge height"
+    ]
+  },
+  "carpenter-and-joiner": {
+    "signals": [
+      "garage timber storage mezzanine",
+      "timber mezzanine floor and joists",
+      "mezzanine joists and boarded deck",
+      "build timber mezzanine inside garage"
+    ]
+  },
+  "flooring": {
+    "signals": [
+      "replace P5 tongue and groove chipboard floor",
+      "renew tongue and groove chipboard floor panels",
+      "replace swollen chipboard floor panels",
+      "chipboard floor panels with supported joints"
+    ]
+  },
+  "internal-rendering": {
+    "signals": [
+      "rebuild metal framed plasterboard ceiling",
+      "rebuild plasterboard ceiling",
+      "remove and replace lath and plaster ceiling",
+      "reboard lath and plaster ceiling",
+      "replace period lath plaster ceiling"
+    ]
+  },
+  "lighting-and-power": {
+    "signals": [
+      "bathroom wall lights and pull cord switch",
+      "bathroom pull cord lighting circuit",
+      "zone rated bathroom lights",
+      "replace bathroom light fittings and switch"
+    ]
+  },
+  "screeding": {
+    "signals": [
+      "self levelling compound over quarry tiles",
+      "prime quarry tiles and pour self levelling screed",
+      "level quarry tiled floor before new flooring",
+      "self levelling screed over existing tiles"
+    ]
+  },
+  "bathroom-repair": {
+    "signals": [
+      "replace P shaped bath panel",
+      "fit curved P shaped bath front panel",
+      "make moisture resistant curved bath panel",
+      "bath panel with removable plumbing access"
+    ]
+  },
+  "fascias-and-soffits-and-cladding": {
+    "signals": [
+      "replace rotten timber fascia board",
+      "repair timber fascia and rafter ends",
+      "renew wooden fascia and refit gutter",
+      "timber fascia supporting ends and gutter"
+    ]
+  },
+  "velux-and-skylight-window": {
+    "signals": [
+      "repair leaking roof lantern",
+      "roof lantern seals and flashing",
+      "glazed roof lantern leak",
+      "extension roof light leak",
+      "rain entering around roof lantern"
+    ]
+  },
+  "heating-engineer": {
+    "signals": [
+      "repair damaged gas supply pipe",
+      "Gas Safe pipe repair and tightness test",
+      "nicked gas pipe repair",
+      "wired heating controller and gas boiler",
+      "replace programmable thermostat beside gas boiler"
+    ]
+  },
+  "burglar-security-and-intruder-alarm": {
+    "signals": [
+      "reconfigure Texecom alarm zones",
+      "reprogram intruder alarm part set",
+      "commission alarm keypad and rename zones"
+    ]
+  },
+  "plumbing-repair-and-maintenance": {
+    "signals": [
+      "replace leaking isolation valve",
+      "toilet inlet isolator leaks",
+      "renew dripping service valve",
+      "replace seized stop valve beneath sink"
+    ]
+  },
+  "electric-cooker-installation": {
+    "signals": [
+      "install induction hob on dedicated circuit",
+      "connect new induction hob to cooker circuit",
+      "electric hob dedicated supply",
+      "connect replacement ceramic hob"
+    ]
+  },
+  "flat-roof": {
+    "signals": [
+      "replace storm damaged felt shingles",
+      "shed roof shingles",
+      "repair shed roof shingles",
+      "garden room shingle roof repair",
+      "patch summerhouse shingle roof covering"
+    ]
+  },
+  "paving": {
+    "signals": [
+      "relay block paved driveway entrance",
+      "repair rutted block paving",
+      "driveway blocks need relaying",
+      "lift and relay sunken driveway blocks"
+    ]
+  }
+}
