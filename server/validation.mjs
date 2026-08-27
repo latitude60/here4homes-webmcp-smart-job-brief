@@ -43,7 +43,10 @@ export function composeProviderDescription(service, description, answers) {
   const lines = [
     "[WebMCP Challenge TEST — do not fulfil or contact tradespeople]",
     String(description || "").trim(),
-    ...questions.map((item) => `${item.label} ${String(answers[item.id] || "").trim()}`),
+    ...questions.flatMap((item) => {
+      const answer = String(answers[item.id] || "").trim();
+      return answer ? [`${item.label} ${answer}`] : [];
+    }),
   ];
   return lines.filter(Boolean).join("\n");
 }

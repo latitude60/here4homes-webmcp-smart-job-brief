@@ -76,32 +76,49 @@
         "synthetic turf",
         "synthetic grass",
         "astroturf",
-        "astro turf"
+        "astro turf",
+        "replace muddy lawn"
       ],
       "questions": [
         {
           "id": "area",
-          "label": "Roughly how large is the area?",
+          "label": "Do you know roughly how large the area is?",
           "placeholder": "For example, 6m x 4m or about 25 square metres",
-          "minimum": 3
+          "minimum": 3,
+          "optional": true,
+          "evidence": [
+            "\\b\\d+(?:[.,]\\d+)?\\s*(?:m|cm|metres?|meters?|square metres?|m2|m²)\\b"
+          ]
         },
         {
           "id": "ground",
           "label": "What is there now, and should it be removed?",
           "placeholder": "For example, patchy lawn to be lifted and taken away",
-          "minimum": 8
+          "minimum": 8,
+          "optional": true,
+          "evidence": [
+            "\\b(?:muddy|patchy|lawn|soil|concrete|paving|old|existing|remove|lift|take up)\\b"
+          ]
         },
         {
           "id": "access",
-          "label": "How can the installer reach the garden?",
-          "placeholder": "For example, side gate about 80cm wide",
-          "minimum": 5
+          "label": "Could access affect the installation?",
+          "placeholder": "For example, a side gate about 80cm wide or no known issue",
+          "minimum": 5,
+          "optional": true,
+          "evidence": [
+            "\\b(?:access|side gate|parking|steps?|narrow|through the house)\\b"
+          ]
         },
         {
           "id": "drainage",
-          "label": "Are there any drainage or levelling concerns?",
-          "placeholder": "Say what you know, or write ‘none known’",
-          "minimum": 4
+          "label": "Are there drainage or levelling concerns?",
+          "placeholder": "Say what you know, or leave this blank if you are unsure",
+          "minimum": 4,
+          "optional": true,
+          "evidence": [
+            "\\b(?:drain|waterlog|puddle|slope|level|uneven|muddy)\\w*\\b"
+          ]
         }
       ]
     },
@@ -148,7 +165,13 @@
       "title": "Bathroom Refurbishment Quotes",
       "url": "https://here4homes.uk/trades/bathroom/complete-bathroom-refurbishment/",
       "summary": "Compare quotes for bathroom refurbishment and read practical tips on what to check before choosing a provider for bathroom repairs, fitting, plumbing, tiling and design.",
-      "aliases": [],
+      "aliases": [
+        "complete bathroom refurb",
+        "full bathroom refurbishment",
+        "completely refurbish bathroom",
+        "renew bathroom suite tiles and floor",
+        "replace bath with walk in shower"
+      ],
       "questions": []
     },
     {
@@ -174,7 +197,10 @@
         "plumb in sink",
         "move bathroom pipes",
         "wc plumbing",
-        "bathroom plumbing"
+        "bathroom plumbing",
+        "washing machine waste",
+        "washing machine drain",
+        "concealed shower valve"
       ],
       "questions": []
     },
@@ -215,7 +241,12 @@
       "title": "Brick & Block Paving Quotes",
       "url": "https://here4homes.uk/trades/gardeners/paving/",
       "summary": "Compare quotes for brick & block paving and read practical tips on what to check before choosing a provider for garden maintenance, planting, landscaping and outdoor jobs.",
-      "aliases": [],
+      "aliases": [
+        "block paving",
+        "relay block paving",
+        "sunken paving",
+        "paved patio"
+      ],
       "questions": []
     },
     {
@@ -265,7 +296,12 @@
       "title": "Burglar, Security & Intruder Alarm Quotes",
       "url": "https://here4homes.uk/trades/security/burglar-security-and-intruder-alarm/",
       "summary": "Compare quotes for burglar, security & intruder alarm and read practical tips on what to check before choosing a provider for alarms, CCTV, gates, locks and access control.",
-      "aliases": [],
+      "aliases": [
+        "burglar alarm",
+        "wireless alarm",
+        "intruder alarm",
+        "door sensors and motion detectors"
+      ],
       "questions": []
     },
     {
@@ -295,7 +331,13 @@
       "title": "Carpet Fitters Quotes",
       "url": "https://here4homes.uk/trades/flooring/carpet-laying/",
       "summary": "Compare quotes for carpet fitters and read practical tips on what to check before choosing a provider for floor fitting, repair, sanding and finishing.",
-      "aliases": [],
+      "aliases": [
+        "fit carpet",
+        "new carpet and underlay",
+        "carpet fitter",
+        "lay carpet",
+        "carpet stairs and landing"
+      ],
       "questions": []
     },
     {
@@ -305,7 +347,13 @@
       "title": "CCTV Specialists Quotes",
       "url": "https://here4homes.uk/trades/security/cctv/",
       "summary": "Compare quotes for cctv specialists and read practical tips on what to check before choosing a provider for alarms, CCTV, gates, locks and access control.",
-      "aliases": [],
+      "aliases": [
+        "outdoor cctv",
+        "cctv cameras",
+        "security cameras",
+        "home cctv",
+        "camera system with phone viewing"
+      ],
       "questions": []
     },
     {
@@ -335,7 +383,12 @@
       "title": "Chimney Builders & Repairers Quotes",
       "url": "https://here4homes.uk/trades/builders/chimney-building-and-repair/",
       "summary": "Compare quotes for chimney builders & repairers and read practical tips on what to check before choosing a provider for building, renovation, repair and improvement work.",
-      "aliases": [],
+      "aliases": [
+        "chimney repair",
+        "chimney stack",
+        "repoint chimney",
+        "repair chimney"
+      ],
       "questions": []
     },
     {
@@ -435,7 +488,13 @@
       "title": "Decorative Cornicing & Plasterworkers Quotes",
       "url": "https://here4homes.uk/trades/plasterers-and-renderers/decorative-cornicing-and-plasterwork/",
       "summary": "Compare quotes for decorative cornicing & plasterworkers and read practical tips on what to check before choosing a provider for plastering, skimming, rendering and finishing.",
-      "aliases": [],
+      "aliases": [
+        "decorative coving",
+        "ornate coving",
+        "ceiling rose",
+        "decorative cornice",
+        "decorative plasterwork"
+      ],
       "questions": []
     },
     {
@@ -495,7 +554,14 @@
       "title": "Domestic House Cleaners Quotes",
       "url": "https://here4homes.uk/trades/cleaners/domestic-house-cleaning/",
       "summary": "Compare quotes for domestic house cleaners and read practical tips on what to check before choosing a provider for domestic, specialist and end-of-tenancy cleaning.",
-      "aliases": [],
+      "aliases": [
+        "house cleaner",
+        "home cleaner",
+        "clean my house",
+        "regular cleaner",
+        "deep clean",
+        "domestic cleaner"
+      ],
       "questions": []
     },
     {
@@ -525,7 +591,13 @@
       "title": "Drainage Quotes",
       "url": "https://here4homes.uk/trades/drainage/drainage/",
       "summary": "Compare quotes for drainage and read practical tips on what to check before choosing a provider for drain clearing, investigation and repair work.",
-      "aliases": [],
+      "aliases": [
+        "outside drain",
+        "cracked drain",
+        "overflowing drain",
+        "blocked drain",
+        "drainage problem"
+      ],
       "questions": []
     },
     {
@@ -535,7 +607,12 @@
       "title": "Drains & Sewerage Quotes",
       "url": "https://here4homes.uk/trades/drainage/drains-and-sewerage/",
       "summary": "Compare quotes for drains & sewerage and read practical tips on what to check before choosing a provider for drain clearing, investigation and repair work.",
-      "aliases": [],
+      "aliases": [
+        "sewer pipe",
+        "drain repair",
+        "underground drain",
+        "sewerage"
+      ],
       "questions": []
     },
     {
@@ -575,7 +652,12 @@
       "title": "Electric Car Charging Quotes",
       "url": "https://here4homes.uk/trades/electricians/electric-car-charging/",
       "summary": "Compare quotes for electric car charging and read practical tips on what to check before choosing a provider for electrical installation, testing, repair and safety work.",
-      "aliases": [],
+      "aliases": [
+        "ev charger",
+        "electric car charger",
+        "home charging point",
+        "car charging point"
+      ],
       "questions": []
     },
     {
@@ -662,7 +744,13 @@
       "title": "External Painters Quotes",
       "url": "https://here4homes.uk/trades/painters-and-decorators/external-painting-wall/",
       "summary": "Compare quotes for external painters and read practical tips on what to check before choosing a provider for interior and exterior painting, decorating and finishes.",
-      "aliases": [],
+      "aliases": [
+        "paint outside walls",
+        "paint exterior walls",
+        "external wall painting",
+        "repaint rendered walls",
+        "paint house exterior"
+      ],
       "questions": []
     },
     {
@@ -677,32 +765,51 @@
         "render exterior",
         "outside rendering",
         "render house exterior",
-        "external render"
+        "external render",
+        "cracked outside render",
+        "blown render"
       ],
       "questions": [
         {
           "id": "elevations",
-          "label": "Which walls or elevations need rendering?",
+          "label": "Which outside walls need rendering?",
           "placeholder": "For example, the rear and one side wall",
-          "minimum": 5
+          "minimum": 5,
+          "optional": true,
+          "evidence": [
+            "\\b(?:front|rear|back|side|outside|external|exterior|elevation)s?\\b"
+          ]
         },
         {
           "id": "area",
-          "label": "What is the approximate area or property size?",
-          "placeholder": "For example, two-storey semi-detached house",
-          "minimum": 5
+          "label": "Do you know the approximate area or property size?",
+          "placeholder": "For example, a two-storey semi-detached house",
+          "minimum": 5,
+          "optional": true,
+          "evidence": [
+            "\\b\\d+(?:[.,]\\d+)?\\s*(?:m|metres?|square metres?|m2|m²)\\b",
+            "\\b(?:single|two|three)[- ]storey\\b"
+          ]
         },
         {
           "id": "condition",
           "label": "What is the present surface and condition?",
           "placeholder": "For example, painted brick with some cracking",
-          "minimum": 8
+          "minimum": 8,
+          "optional": true,
+          "evidence": [
+            "\\b(?:brick|painted|crack|blown|loose|damp|render)\\w*\\b"
+          ]
         },
         {
           "id": "access",
-          "label": "Is access or scaffolding likely to be difficult?",
-          "placeholder": "Say what you know, or write ‘no known issues’",
-          "minimum": 4
+          "label": "Could access or scaffolding be difficult?",
+          "placeholder": "Say what you know, or leave this blank if you are unsure",
+          "minimum": 4,
+          "optional": true,
+          "evidence": [
+            "\\b(?:access|scaffold|narrow|conservatory|extension|parking)\\w*\\b"
+          ]
         }
       ]
     },
@@ -713,7 +820,13 @@
       "title": "External Tilers Quotes",
       "url": "https://here4homes.uk/trades/tilers/external-tiling/",
       "summary": "Compare quotes for external tilers and read practical tips on what to check before choosing a provider for wall and floor tiling, preparation and finishing.",
-      "aliases": [],
+      "aliases": [
+        "exterior tiles",
+        "external tiles",
+        "tile a patio",
+        "outdoor tiling",
+        "frost resistant tiles"
+      ],
       "questions": []
     },
     {
@@ -723,7 +836,13 @@
       "title": "External Windows & Doors Quotes",
       "url": "https://here4homes.uk/trades/painters-and-decorators/external-painting-windows-and-door/",
       "summary": "Compare quotes for external windows & doors and read practical tips on what to check before choosing a provider for interior and exterior painting, decorating and finishes.",
-      "aliases": [],
+      "aliases": [
+        "paint external windows",
+        "paint sash windows",
+        "paint front door",
+        "paint outside windows and doors",
+        "external woodwork painting"
+      ],
       "questions": []
     },
     {
@@ -743,7 +862,12 @@
       "title": "Fascias, Soffits & Cladding – uPVC Quotes",
       "url": "https://here4homes.uk/trades/roofers/fascias-and-soffits-and-cladding-upvc/",
       "summary": "Compare quotes for fascias, soffits & cladding – upvc and read practical tips on what to check before choosing a provider for roof repairs, gutters, flashing and roof coverings.",
-      "aliases": [],
+      "aliases": [
+        "upvc fascias",
+        "upvc soffits",
+        "replace fascias and soffits",
+        "plastic fascia"
+      ],
       "questions": []
     },
     {
@@ -753,8 +877,61 @@
       "title": "Fencing Companies Quotes",
       "url": "https://here4homes.uk/trades/gardeners/fencing-and-gates/",
       "summary": "Compare quotes for fencing companies and read practical tips on what to check before choosing a provider for garden maintenance, planting, landscaping and outdoor jobs.",
-      "aliases": [],
-      "questions": []
+      "aliases": [
+        "garden gate",
+        "side gate",
+        "timber gate",
+        "wooden gate",
+        "replace gate",
+        "fit gates",
+        "fence panels",
+        "fence posts",
+        "garden fence",
+        "boundary fence",
+        "fencing"
+      ],
+      "questions": [
+        {
+          "id": "dimensions",
+          "label": "Do you know the approximate gate or fence dimensions?",
+          "placeholder": "A rough height and width is helpful, but it is fine if these need measuring",
+          "minimum": 4,
+          "optional": true,
+          "evidence": [
+            "\\b\\d+(?:[.,]\\d+)?\\s*(?:m|cm|mm|metres?|meters?|feet|ft)\\b"
+          ]
+        },
+        {
+          "id": "material",
+          "label": "Is there a material or style you prefer?",
+          "placeholder": "For example, close-board timber, metal or something matching the existing fence",
+          "minimum": 4,
+          "optional": true,
+          "evidence": [
+            "\\b(?:timber|wooden?|metal|steel|composite|close[- ]board|picket|slatted|match(?:ing)?)\\b"
+          ]
+        },
+        {
+          "id": "existing",
+          "label": "Should anything existing be removed or moved?",
+          "placeholder": "Mention old gates, posts, panels or a change of position",
+          "minimum": 5,
+          "optional": true,
+          "evidence": [
+            "\\b(?:old|existing|remove|take away|replace|relocat|move|new position|rotten|damaged)\\w*\\b"
+          ]
+        },
+        {
+          "id": "access",
+          "label": "Could access or nearby walls affect the work?",
+          "placeholder": "For example, a narrow path, low wall, parking issue or no known restriction",
+          "minimum": 4,
+          "optional": true,
+          "evidence": [
+            "\\b(?:access|path|parking|steps?|narrow|wall|both sides?|one on each side|side of (?:the|our) house)\\b"
+          ]
+        }
+      ]
     },
     {
       "id": "fire-alarm-system",
@@ -823,7 +1000,13 @@
       "title": "Flat Roofers Quotes",
       "url": "https://here4homes.uk/trades/roofers/flat-roof/",
       "summary": "Compare quotes for flat roofers and read practical tips on what to check before choosing a provider for roof repairs, gutters, flashing and roof coverings.",
-      "aliases": [],
+      "aliases": [
+        "felt roof",
+        "garage roof leak",
+        "flat roof leak",
+        "repair flat roof",
+        "renew roof felt"
+      ],
       "questions": []
     },
     {
@@ -843,7 +1026,12 @@
       "title": "Floor Sanding & Finishing Quotes",
       "url": "https://here4homes.uk/trades/flooring/floor-sanding-and-finishing/",
       "summary": "Compare quotes for floor sanding & finishing and read practical tips on what to check before choosing a provider for floor fitting, repair, sanding and finishing.",
-      "aliases": [],
+      "aliases": [
+        "sand and refinish floor",
+        "refinish floorboards",
+        "sand wooden floor",
+        "restore wood floor"
+      ],
       "questions": []
     },
     {
@@ -853,7 +1041,12 @@
       "title": "Floor Tilers Quotes",
       "url": "https://here4homes.uk/trades/flooring/floor-tiling/",
       "summary": "Compare quotes for floor tilers and read practical tips on what to check before choosing a provider for floor fitting, repair, sanding and finishing.",
-      "aliases": [],
+      "aliases": [
+        "tile kitchen floor",
+        "tile bathroom floor",
+        "floor tiles",
+        "porcelain floor tiles"
+      ],
       "questions": []
     },
     {
@@ -883,7 +1076,13 @@
       "title": "Garage & Outbuilding Quotes",
       "url": "https://here4homes.uk/trades/builders/garage-and-outbuilding-construction/",
       "summary": "Compare quotes for garage & outbuilding and read practical tips on what to check before choosing a provider for building, renovation, repair and improvement work.",
-      "aliases": [],
+      "aliases": [
+        "brick garden store",
+        "brick outbuilding",
+        "build an outbuilding",
+        "garden store building",
+        "garage construction"
+      ],
       "questions": []
     },
     {
@@ -960,7 +1159,14 @@
       "title": "Garden Shed & Playhouse Builders Quotes",
       "url": "https://here4homes.uk/trades/gardeners/garden-shed-and-playhouse/",
       "summary": "Compare quotes for garden shed & playhouse builders and read practical tips on what to check before choosing a provider for garden maintenance, planting, landscaping and outdoor jobs.",
-      "aliases": [],
+      "aliases": [
+        "garden shed",
+        "timber shed",
+        "build a shed",
+        "shed base",
+        "shed installation",
+        "playhouse"
+      ],
       "questions": []
     },
     {
@@ -1030,7 +1236,13 @@
       "title": "Glazing – Double & Single Fitters Quotes",
       "url": "https://here4homes.uk/trades/windows-and-conservatories/glazing-double-and-single/",
       "summary": "Compare quotes for glazing – double & single fitters and read practical tips on what to check before choosing a provider for windows, doors, glazing and conservatory work.",
-      "aliases": [],
+      "aliases": [
+        "replacement double glazing",
+        "misted double glazing",
+        "double glazed units",
+        "replace window glass",
+        "misted window panes"
+      ],
       "questions": []
     },
     {
@@ -1070,7 +1282,14 @@
       "title": "Guttering & Rainwater Pipe Quotes",
       "url": "https://here4homes.uk/trades/roofers/guttering-and-rainwater-pipe/",
       "summary": "Compare quotes for guttering & rainwater pipe and read practical tips on what to check before choosing a provider for roof repairs, gutters, flashing and roof coverings.",
-      "aliases": [],
+      "aliases": [
+        "blocked gutters",
+        "clean gutters",
+        "gutter repair",
+        "leaking gutter",
+        "rainwater pipe",
+        "downpipe"
+      ],
       "questions": []
     },
     {
@@ -1150,7 +1369,14 @@
       "title": "Internal Painters & Decoraters Quotes",
       "url": "https://here4homes.uk/trades/painters-and-decorators/internal-painting-and-decorating/",
       "summary": "Compare quotes for internal painters & decoraters and read practical tips on what to check before choosing a provider for interior and exterior painting, decorating and finishes.",
-      "aliases": [],
+      "aliases": [
+        "paint bedroom",
+        "paint inside",
+        "internal decorating",
+        "paint walls and ceiling",
+        "repaint room",
+        "paint interior"
+      ],
       "questions": []
     },
     {
@@ -1160,7 +1386,14 @@
       "title": "Internal Renderers Quotes",
       "url": "https://here4homes.uk/trades/plasterers-and-renderers/internal-rendering/",
       "summary": "Compare quotes for internal renderers and read practical tips on what to check before choosing a provider for plastering, skimming, rendering and finishing.",
-      "aliases": [],
+      "aliases": [
+        "dry line wall",
+        "dry-line wall",
+        "dry lining",
+        "internal rendering",
+        "render inside wall",
+        "internal brick wall"
+      ],
       "questions": []
     },
     {
@@ -1210,7 +1443,13 @@
       "title": "Kitchen Installers Quotes",
       "url": "https://here4homes.uk/trades/kitchen/kitchen-installation/",
       "summary": "Compare quotes for kitchen installers and read practical tips on what to check before choosing a provider for kitchen fitting, repairs, worktops and related trades.",
-      "aliases": [],
+      "aliases": [
+        "install new kitchen",
+        "fit new kitchen",
+        "remove old kitchen",
+        "fit kitchen cabinets",
+        "kitchen installation"
+      ],
       "questions": []
     },
     {
@@ -1220,7 +1459,11 @@
       "title": "Kitchen Refurbishment Quotes",
       "url": "https://here4homes.uk/trades/kitchen/complete-kitchen-refurbishment/",
       "summary": "Compare quotes for kitchen refurbishment and read practical tips on what to check before choosing a provider for kitchen fitting, repairs, worktops and related trades.",
-      "aliases": [],
+      "aliases": [
+        "complete kitchen refurb",
+        "full kitchen refurbishment",
+        "renew the whole kitchen"
+      ],
       "questions": []
     },
     {
@@ -1260,7 +1503,12 @@
       "title": "Laminate Flooring Quotes",
       "url": "https://here4homes.uk/trades/flooring/laminate-flooring/",
       "summary": "Compare quotes for laminate flooring and read practical tips on what to check before choosing a provider for floor fitting, repair, sanding and finishing.",
-      "aliases": [],
+      "aliases": [
+        "lay laminate",
+        "laminate floor",
+        "fit laminate flooring",
+        "oak effect laminate"
+      ],
       "questions": []
     },
     {
@@ -1280,7 +1528,15 @@
       "title": "Lawn Services Quotes",
       "url": "https://here4homes.uk/trades/gardeners/lawns-turfing-and-seeding/",
       "summary": "Compare quotes for lawn services and read practical tips on what to check before choosing a provider for garden maintenance, planting, landscaping and outdoor jobs.",
-      "aliases": [],
+      "aliases": [
+        "lay fresh turf",
+        "new turf",
+        "returf lawn",
+        "re-turf lawn",
+        "turf the garden",
+        "lawn seeding",
+        "seed a lawn"
+      ],
       "questions": []
     },
     {
@@ -1300,7 +1556,14 @@
       "title": "Lighting & Power Electricians Quotes",
       "url": "https://here4homes.uk/trades/electricians/lighting-and-power/",
       "summary": "Compare quotes for lighting & power electricians and read practical tips on what to check before choosing a provider for electrical installation, testing, repair and safety work.",
-      "aliases": [],
+      "aliases": [
+        "garden light",
+        "outdoor light",
+        "pir light",
+        "security light",
+        "led lighting",
+        "new lights"
+      ],
       "questions": []
     },
     {
@@ -1340,7 +1603,12 @@
       "title": "Loft boarding and Insulation Quotes",
       "url": "https://here4homes.uk/trades/loft-conversion/loft-boarding-insulation/",
       "summary": "Compare quotes for loft boarding and insulation and read practical tips on what to check before choosing a provider for loft conversion, insulation and roof space work.",
-      "aliases": [],
+      "aliases": [
+        "board the loft",
+        "loft boarding",
+        "loft insulation",
+        "insulate and board loft"
+      ],
       "questions": []
     },
     {
@@ -1360,7 +1628,13 @@
       "title": "Loft Hatches and ladders Quotes",
       "url": "https://here4homes.uk/trades/loft-conversion/loft-hatches-ladders/",
       "summary": "Compare quotes for loft hatches and ladders and read practical tips on what to check before choosing a provider for loft conversion, insulation and roof space work.",
-      "aliases": [],
+      "aliases": [
+        "loft hatch",
+        "loft ladder",
+        "enlarge loft opening",
+        "folding loft ladder",
+        "insulated loft hatch"
+      ],
       "questions": []
     },
     {
@@ -1400,7 +1674,12 @@
       "title": "Paint Effects & Mural Quotes",
       "url": "https://here4homes.uk/trades/painters-and-decorators/paint-effects-and-mural/",
       "summary": "Compare quotes for paint effects & mural and read practical tips on what to check before choosing a provider for interior and exterior painting, decorating and finishes.",
-      "aliases": [],
+      "aliases": [
+        "paint a mural",
+        "wall mural",
+        "feature wall mural",
+        "paint effect"
+      ],
       "questions": []
     },
     {
@@ -1468,32 +1747,50 @@
         "re-skim",
         "plaster over artex",
         "smooth walls",
-        "plastering walls"
+        "plastering walls",
+        "plasterboard patch",
+        "plasterboard repair"
       ],
       "questions": [
         {
           "id": "surfaces",
           "label": "Which rooms and surfaces need skimming?",
           "placeholder": "For example, four walls and ceiling in one bedroom",
-          "minimum": 8
+          "minimum": 8,
+          "optional": true,
+          "evidence": [
+            "\\b(?:bedroom|bathroom|kitchen|lounge|hall|room|wall|ceiling|plasterboard)\\w*\\b"
+          ]
         },
         {
           "id": "condition",
           "label": "What condition are the existing surfaces in?",
-          "placeholder": "For example, old plaster with hairline cracks; no loose sections",
-          "minimum": 8
+          "placeholder": "For example, old plaster with hairline cracks and no loose sections",
+          "minimum": 8,
+          "optional": true,
+          "evidence": [
+            "\\b(?:crack|loose|blown|artex|damp|uneven|damage|hole|patch)\\w*\\b"
+          ]
         },
         {
           "id": "dimensions",
-          "label": "What are the approximate room or surface dimensions?",
-          "placeholder": "For example, bedroom is about 3m x 3.5m",
-          "minimum": 5
+          "label": "Do you know the approximate room or surface dimensions?",
+          "placeholder": "For example, the bedroom is about 3m x 3.5m",
+          "minimum": 5,
+          "optional": true,
+          "evidence": [
+            "\\b\\d+(?:[.,]\\d+)?\\s*(?:m|cm|mm|metres?|meters?|feet|ft)\\b"
+          ]
         },
         {
           "id": "finish",
-          "label": "What finish or preparation do you expect?",
+          "label": "What finish do you expect?",
           "placeholder": "For example, smooth and ready for painting",
-          "minimum": 5
+          "minimum": 5,
+          "optional": true,
+          "evidence": [
+            "\\b(?:smooth|ready (?:to|for) paint|paint-ready)\\b"
+          ]
         }
       ]
     },
@@ -1546,7 +1843,9 @@
         "water leak",
         "fix toilet",
         "toilet not flushing",
-        "repair plumbing"
+        "repair plumbing",
+        "repair shower valve",
+        "shower valve repair"
       ],
       "questions": []
     },
@@ -1777,7 +2076,13 @@
       "title": "Slate & Tiled Roofers Quotes",
       "url": "https://here4homes.uk/trades/roofers/slate-and-tiled-roof/",
       "summary": "Compare quotes for slate & tiled roofers and read practical tips on what to check before choosing a provider for roof repairs, gutters, flashing and roof coverings.",
-      "aliases": [],
+      "aliases": [
+        "missing slate",
+        "replace slates",
+        "slate roof repair",
+        "broken roof tiles",
+        "tiled roof repair"
+      ],
       "questions": []
     },
     {
@@ -1797,7 +2102,13 @@
       "title": "Sockets switches and fittings Quotes",
       "url": "https://here4homes.uk/trades/electricians/electrician-sockets-fittings/",
       "summary": "Compare quotes for sockets switches and fittings and read practical tips on what to check before choosing a provider for electrical installation, testing, repair and safety work.",
-      "aliases": [],
+      "aliases": [
+        "add sockets",
+        "new double sockets",
+        "fit sockets",
+        "replace light switches",
+        "socket installation"
+      ],
       "questions": []
     },
     {
@@ -1927,7 +2238,12 @@
       "title": "Standard Coving Quotes",
       "url": "https://here4homes.uk/trades/plasterers-and-renderers/standard-coving/",
       "summary": "Compare quotes for standard coving and read practical tips on what to check before choosing a provider for plastering, skimming, rendering and finishing.",
-      "aliases": [],
+      "aliases": [
+        "fit coving",
+        "plain coving",
+        "replace coving",
+        "new coving"
+      ],
       "questions": []
     },
     {
@@ -1987,7 +2303,12 @@
       "title": "Structural Steelwork Quotes",
       "url": "https://here4homes.uk/trades/builders/structural-steelwork/",
       "summary": "Compare quotes for structural steelwork and read practical tips on what to check before choosing a provider for building, renovation, repair and improvement work.",
-      "aliases": [],
+      "aliases": [
+        "steel beam",
+        "structural beam",
+        "rsj",
+        "repair beam support"
+      ],
       "questions": []
     },
     {
@@ -2087,7 +2408,13 @@
       "title": "Tile & Grout cleaning Quotes",
       "url": "https://here4homes.uk/trades/tilers/tile-grout-cleaning/",
       "summary": "Compare quotes for tile & grout cleaning and read practical tips on what to check before choosing a provider for wall and floor tiling, preparation and finishing.",
-      "aliases": [],
+      "aliases": [
+        "clean tile grout",
+        "grout cleaning",
+        "mouldy grout",
+        "clean shower grout",
+        "reseal shower tiles"
+      ],
       "questions": []
     },
     {
@@ -2217,7 +2544,12 @@
       "title": "uPVC Windows & Door Quotes",
       "url": "https://here4homes.uk/trades/windows-and-conservatories/upvc-windows-and-door/",
       "summary": "Compare quotes for upvc windows & door and read practical tips on what to check before choosing a provider for windows, doors, glazing and conservatory work.",
-      "aliases": [],
+      "aliases": [
+        "upvc door",
+        "upvc door adjustment",
+        "upvc door lock",
+        "upvc windows"
+      ],
       "questions": []
     },
     {
@@ -2237,7 +2569,12 @@
       "title": "Wall Tilers Quotes",
       "url": "https://here4homes.uk/trades/tilers/wall-tiling/",
       "summary": "Compare quotes for wall tilers and read practical tips on what to check before choosing a provider for wall and floor tiling, preparation and finishing.",
-      "aliases": [],
+      "aliases": [
+        "tile bathroom walls",
+        "bathroom wall tiles",
+        "retile bathroom walls",
+        "kitchen wall tiles"
+      ],
       "questions": []
     },
     {
@@ -2257,7 +2594,12 @@
       "title": "Water Tanks & Immersion Heater Quotes",
       "url": "https://here4homes.uk/trades/plumbers/water-tanks-and-immersion-heater/",
       "summary": "Compare quotes for water tanks & immersion heater and read practical tips on what to check before choosing a provider for plumbing repairs, installations and maintenance.",
-      "aliases": [],
+      "aliases": [
+        "immersion heater",
+        "immersion element",
+        "hot water cylinder",
+        "water tank heater"
+      ],
       "questions": []
     },
     {
@@ -2307,7 +2649,11 @@
       "title": "Wooden Casement Window Quotes",
       "url": "https://here4homes.uk/trades/windows-and-conservatories/wooden-casement-window/",
       "summary": "Compare quotes for wooden casement window and read practical tips on what to check before choosing a provider for windows, doors, glazing and conservatory work.",
-      "aliases": [],
+      "aliases": [
+        "wooden casement windows",
+        "timber casement window",
+        "glaze wooden windows"
+      ],
       "questions": []
     },
     {
@@ -2317,7 +2663,13 @@
       "title": "Wooden Decking Quotes",
       "url": "https://here4homes.uk/trades/gardeners/wooden-decking/",
       "summary": "Compare quotes for wooden decking and read practical tips on what to check before choosing a provider for garden maintenance, planting, landscaping and outdoor jobs.",
-      "aliases": [],
+      "aliases": [
+        "wooden decking",
+        "timber decking",
+        "decking repair",
+        "rotten deck",
+        "decking steps"
+      ],
       "questions": []
     },
     {
@@ -2327,7 +2679,13 @@
       "title": "Wooden Door Fitters Quotes",
       "url": "https://here4homes.uk/trades/carpenters-and-joiners/wooden-doors/",
       "summary": "Compare quotes for wooden door fitters and read practical tips on what to check before choosing a provider for woodwork, fitting, repairs and bespoke joinery.",
-      "aliases": [],
+      "aliases": [
+        "wooden internal doors",
+        "timber internal doors",
+        "hang internal doors",
+        "fit internal doors",
+        "solid timber door"
+      ],
       "questions": []
     },
     {

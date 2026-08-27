@@ -1,8 +1,9 @@
 # Here4Homes.uk Smart Job Brief
 
-Tell the site what needs doing in ordinary words. The site finds the closest
-Here4Homes service, asks only the useful follow-up questions, and builds a
-clear quote request that the homeowner can inspect and edit.
+Tell the site what needs doing in ordinary words. That one description becomes
+the shared brief: the site finds the closest Here4Homes service, recognises
+useful facts already supplied, and asks only optional follow-ups that could
+improve the quote.
 
 This repository is the WebMCP Challenge edition. It is deliberately test-only:
 
@@ -10,8 +11,8 @@ This repository is the WebMCP Challenge edition. It is deliberately test-only:
 - it never writes a Netvision tracking/conversion row;
 - it never sends a click reference;
 - it displays its mode on every screen;
-- it requires a full UK postcode, a sufficiently detailed brief, all
-  job-specific answers, and explicit permission before test submission;
+- it requires a full UK postcode, a sufficiently detailed brief, timing,
+  budget and explicit permission before test submission;
 - it uses server-controlled synthetic contact details when the optional real
   MyJobQuote test endpoint is enabled.
 
@@ -38,7 +39,7 @@ The page progressively exposes narrow tools through
    Here4Homes service routes.
 2. `choose_home_service` confirms one of the returned routes.
 3. `draft_home_job` and `update_home_job_details` fill the visible shared
-   brief while retaining field provenance.
+   brief while retaining field provenance and avoiding repeated questions.
 4. `check_quote_readiness` explains every satisfied and missing gate.
 5. `record_quote_permission` records an explicit, versioned test permission.
 6. `submit_test_quote` has no form parameters and can appear only after the
@@ -47,6 +48,18 @@ The page progressively exposes narrow tools through
 Tools update the same visible state as the normal interface. Registration is
 refreshed by lifecycle stage using `AbortController`, so a finalisation tool is
 not discoverable before it is safe to use.
+
+## Real-world routing regression suite
+
+`test/real-world-prompts.json` contains 50 paraphrased homeowner scenarios
+sampled across public DIYnot forum categories, including fencing, plastering,
+plumbing, roofing, windows, building, tiling, electrics, decorating, flooring,
+bathrooms, kitchens and security. Each case keeps its source URL and expected
+Here4Homes route. The suite prevents routing improvements for one trade from
+quietly breaking another.
+
+See [`docs/REAL_WORLD_PROMPT_TESTING.md`](docs/REAL_WORLD_PROMPT_TESTING.md)
+for the methodology, baseline and browser verification results.
 
 ## Optional MyJobQuote test connection
 

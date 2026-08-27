@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import {
+  analyseJobQuestions,
   calculateReadiness,
   findServices,
   isUkPostcode,
@@ -57,14 +58,13 @@ test("UK postcode formatting and validation match the production rules", () => {
   assert.equal(isUkPostcode("12345"), false);
 });
 
-test("readiness needs every detail and explicit versioned permission", () => {
+test("a clear description can satisfy the brief without forcing optional answers", () => {
   const service = services.find(({ id }) => id === "artificial-grass");
-  const answers = Object.fromEntries(questionsFor(service).map(({ id }) => [id, "A clear homeowner-provided answer"]));
   const state = {
     selectedService: service,
     details: {
-      description: "Replace our patchy and muddy back lawn with durable artificial grass suitable for a dog.",
-      answers,
+      description: "Replace our patchy and muddy back lawn with durable artificial grass that drains well and is suitable for our dog to use throughout the year.",
+      answers: {},
       postcode: "SW1A 1AA",
       startDate: "flexible",
       budget: "not-sure",
@@ -75,8 +75,20 @@ test("readiness needs every detail and explicit versioned permission", () => {
   const before = calculateReadiness(state);
   assert.equal(before.ready, false);
   assert.deepEqual(before.missing.map(({ id }) => id), ["permission"]);
+  assert.equal(before.gates.some(({ id }) => id === "questions"), false);
   state.permission = { confirmed: true, version: permissionVersion };
   assert.equal(calculateReadiness(state).ready, true);
+});
+
+test("a detailed gate request gets fencing prompts and recognises facts already supplied", () => {
+  const service = services.find(({ id }) => id === "fencing-and-gates");
+  const description = "We need two timber side gates replaced, one on each side of the house. Remove the old gates, move the openings slightly and make good beside the low wall.";
+  const analysis = analyseJobQuestions(service, description, {});
+  assert.equal(questionsFor(service).some(({ label }) => /garden work|garden or work area|current condition/i.test(label)), false);
+  assert.equal(analysis.find(({ id }) => id === "material").coveredInDescription, true);
+  assert.equal(analysis.find(({ id }) => id === "existing").coveredInDescription, true);
+  assert.equal(analysis.find(({ id }) => id === "access").coveredInDescription, true);
+  assert.equal(analysis.find(({ id }) => id === "dimensions").resolved, false);
 });
 
 test("contact details hidden in the brief fail the clarity gate", () => {

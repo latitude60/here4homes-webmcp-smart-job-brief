@@ -1,50 +1,87 @@
 {
   "artificial-grass": {
-    "aliases": ["artificial lawn", "fake grass", "fake lawn", "synthetic turf", "synthetic grass", "astroturf", "astro turf"],
+    "aliases": ["artificial lawn", "fake grass", "fake lawn", "synthetic turf", "synthetic grass", "astroturf", "astro turf", "replace muddy lawn"],
     "questions": [
-      {"id": "area", "label": "Roughly how large is the area?", "placeholder": "For example, 6m x 4m or about 25 square metres", "minimum": 3},
-      {"id": "ground", "label": "What is there now, and should it be removed?", "placeholder": "For example, patchy lawn to be lifted and taken away", "minimum": 8},
-      {"id": "access", "label": "How can the installer reach the garden?", "placeholder": "For example, side gate about 80cm wide", "minimum": 5},
-      {"id": "drainage", "label": "Are there any drainage or levelling concerns?", "placeholder": "Say what you know, or write ‘none known’", "minimum": 4}
+      {"id": "area", "label": "Do you know roughly how large the area is?", "placeholder": "For example, 6m x 4m or about 25 square metres", "minimum": 3, "optional": true, "evidence": ["\\b\\d+(?:[.,]\\d+)?\\s*(?:m|cm|metres?|meters?|square metres?|m2|m²)\\b"]},
+      {"id": "ground", "label": "What is there now, and should it be removed?", "placeholder": "For example, patchy lawn to be lifted and taken away", "minimum": 8, "optional": true, "evidence": ["\\b(?:muddy|patchy|lawn|soil|concrete|paving|old|existing|remove|lift|take up)\\b"]},
+      {"id": "access", "label": "Could access affect the installation?", "placeholder": "For example, a side gate about 80cm wide or no known issue", "minimum": 5, "optional": true, "evidence": ["\\b(?:access|side gate|parking|steps?|narrow|through the house)\\b"]},
+      {"id": "drainage", "label": "Are there drainage or levelling concerns?", "placeholder": "Say what you know, or leave this blank if you are unsure", "minimum": 4, "optional": true, "evidence": ["\\b(?:drain|waterlog|puddle|slope|level|uneven|muddy)\\w*\\b"]}
     ]
   },
+  "fencing-and-gates": {
+    "aliases": ["garden gate", "side gate", "timber gate", "wooden gate", "replace gate", "fit gates", "fence panels", "fence posts", "garden fence", "boundary fence", "fencing"],
+    "questions": [
+      {"id": "dimensions", "label": "Do you know the approximate gate or fence dimensions?", "placeholder": "A rough height and width is helpful, but it is fine if these need measuring", "minimum": 4, "optional": true, "evidence": ["\\b\\d+(?:[.,]\\d+)?\\s*(?:m|cm|mm|metres?|meters?|feet|ft)\\b"]},
+      {"id": "material", "label": "Is there a material or style you prefer?", "placeholder": "For example, close-board timber, metal or something matching the existing fence", "minimum": 4, "optional": true, "evidence": ["\\b(?:timber|wooden?|metal|steel|composite|close[- ]board|picket|slatted|match(?:ing)?)\\b"]},
+      {"id": "existing", "label": "Should anything existing be removed or moved?", "placeholder": "Mention old gates, posts, panels or a change of position", "minimum": 5, "optional": true, "evidence": ["\\b(?:old|existing|remove|take away|replace|relocat|move|new position|rotten|damaged)\\w*\\b"]},
+      {"id": "access", "label": "Could access or nearby walls affect the work?", "placeholder": "For example, a narrow path, low wall, parking issue or no known restriction", "minimum": 4, "optional": true, "evidence": ["\\b(?:access|path|parking|steps?|narrow|wall|both sides?|one on each side|side of (?:the|our) house)\\b"]}
+    ]
+  },
+  "lawns-turfing-and-seeding": {"aliases": ["lay fresh turf", "new turf", "returf lawn", "re-turf lawn", "turf the garden", "lawn seeding", "seed a lawn"]},
+  "garden-shed-and-playhouse": {"aliases": ["garden shed", "timber shed", "build a shed", "shed base", "shed installation", "playhouse"]},
+  "wooden-decking": {"aliases": ["wooden decking", "timber decking", "decking repair", "rotten deck", "decking steps"]},
   "plaster-skimming": {
-    "aliases": ["skim walls", "skim ceiling", "skim my ceiling", "reskim", "re-skim", "plaster over artex", "smooth walls", "plastering walls"],
+    "aliases": ["skim walls", "skim ceiling", "skim my ceiling", "reskim", "re-skim", "plaster over artex", "smooth walls", "plastering walls", "plasterboard patch", "plasterboard repair"],
     "questions": [
-      {"id": "surfaces", "label": "Which rooms and surfaces need skimming?", "placeholder": "For example, four walls and ceiling in one bedroom", "minimum": 8},
-      {"id": "condition", "label": "What condition are the existing surfaces in?", "placeholder": "For example, old plaster with hairline cracks; no loose sections", "minimum": 8},
-      {"id": "dimensions", "label": "What are the approximate room or surface dimensions?", "placeholder": "For example, bedroom is about 3m x 3.5m", "minimum": 5},
-      {"id": "finish", "label": "What finish or preparation do you expect?", "placeholder": "For example, smooth and ready for painting", "minimum": 5}
+      {"id": "surfaces", "label": "Which rooms and surfaces need skimming?", "placeholder": "For example, four walls and ceiling in one bedroom", "minimum": 8, "optional": true, "evidence": ["\\b(?:bedroom|bathroom|kitchen|lounge|hall|room|wall|ceiling|plasterboard)\\w*\\b"]},
+      {"id": "condition", "label": "What condition are the existing surfaces in?", "placeholder": "For example, old plaster with hairline cracks and no loose sections", "minimum": 8, "optional": true, "evidence": ["\\b(?:crack|loose|blown|artex|damp|uneven|damage|hole|patch)\\w*\\b"]},
+      {"id": "dimensions", "label": "Do you know the approximate room or surface dimensions?", "placeholder": "For example, the bedroom is about 3m x 3.5m", "minimum": 5, "optional": true, "evidence": ["\\b\\d+(?:[.,]\\d+)?\\s*(?:m|cm|mm|metres?|meters?|feet|ft)\\b"]},
+      {"id": "finish", "label": "What finish do you expect?", "placeholder": "For example, smooth and ready for painting", "minimum": 5, "optional": true, "evidence": ["\\b(?:smooth|ready (?:to|for) paint|paint-ready)\\b"]}
     ]
   },
+  "internal-rendering": {"aliases": ["dry line wall", "dry-line wall", "dry lining", "internal rendering", "render inside wall", "internal brick wall"]},
   "external-rendering": {
-    "aliases": ["render outside", "render exterior", "outside rendering", "render house exterior", "external render"],
+    "aliases": ["render outside", "render exterior", "outside rendering", "render house exterior", "external render", "cracked outside render", "blown render"],
     "questions": [
-      {"id": "elevations", "label": "Which walls or elevations need rendering?", "placeholder": "For example, the rear and one side wall", "minimum": 5},
-      {"id": "area", "label": "What is the approximate area or property size?", "placeholder": "For example, two-storey semi-detached house", "minimum": 5},
-      {"id": "condition", "label": "What is the present surface and condition?", "placeholder": "For example, painted brick with some cracking", "minimum": 8},
-      {"id": "access", "label": "Is access or scaffolding likely to be difficult?", "placeholder": "Say what you know, or write ‘no known issues’", "minimum": 4}
+      {"id": "elevations", "label": "Which outside walls need rendering?", "placeholder": "For example, the rear and one side wall", "minimum": 5, "optional": true, "evidence": ["\\b(?:front|rear|back|side|outside|external|exterior|elevation)s?\\b"]},
+      {"id": "area", "label": "Do you know the approximate area or property size?", "placeholder": "For example, a two-storey semi-detached house", "minimum": 5, "optional": true, "evidence": ["\\b\\d+(?:[.,]\\d+)?\\s*(?:m|metres?|square metres?|m2|m²)\\b", "\\b(?:single|two|three)[- ]storey\\b"]},
+      {"id": "condition", "label": "What is the present surface and condition?", "placeholder": "For example, painted brick with some cracking", "minimum": 8, "optional": true, "evidence": ["\\b(?:brick|painted|crack|blown|loose|damp|render)\\w*\\b"]},
+      {"id": "access", "label": "Could access or scaffolding be difficult?", "placeholder": "Say what you know, or leave this blank if you are unsure", "minimum": 4, "optional": true, "evidence": ["\\b(?:access|scaffold|narrow|conservatory|extension|parking)\\w*\\b"]}
     ]
   },
-  "domestic-cleaning": {
-    "aliases": ["house cleaner", "home cleaner", "clean my house", "regular cleaner", "deep clean", "domestic cleaner"]
-  },
-  "garden-maintenance": {
-    "aliases": ["tidy my garden", "garden tidy", "regular gardener", "cut hedge", "weeding", "lawn mowing"]
-  },
-  "bathroom-installation": {
-    "aliases": ["new bathroom", "fit a bathroom", "bathroom refit", "replace bathroom suite", "bathroom renovation"]
-  },
-  "plumber": {
-    "aliases": ["plumber", "general plumbing", "plumbing job"]
-  },
-  "plumbing-repair-and-maintenance": {
-    "aliases": ["leaking tap", "dripping tap", "leaking pipe", "burst pipe", "water leak", "fix toilet", "toilet not flushing", "repair plumbing"]
-  },
-  "bathroom-kitchen-and-wc-plumbing": {
-    "aliases": ["install kitchen tap", "replace kitchen tap", "plumb in sink", "move bathroom pipes", "wc plumbing", "bathroom plumbing"]
-  },
-  "electrician": {
-    "aliases": ["electrician", "electrical work", "new sockets", "replace fuse box", "consumer unit", "rewire"]
-  }
+  "standard-coving": {"aliases": ["fit coving", "plain coving", "replace coving", "new coving"]},
+  "decorative-cornicing-and-plasterwork": {"aliases": ["decorative coving", "ornate coving", "ceiling rose", "decorative cornice", "decorative plasterwork"]},
+  "domestic-house-cleaning": {"aliases": ["house cleaner", "home cleaner", "clean my house", "regular cleaner", "deep clean", "domestic cleaner"]},
+  "garden-maintenance": {"aliases": ["tidy my garden", "garden tidy", "regular gardener", "cut hedge", "weeding", "lawn mowing"]},
+  "bathroom-installation": {"aliases": ["new bathroom", "fit a bathroom", "bathroom refit", "replace bathroom suite", "bathroom renovation"]},
+  "complete-bathroom-refurbishment": {"aliases": ["complete bathroom refurb", "full bathroom refurbishment", "completely refurbish bathroom", "renew bathroom suite tiles and floor", "replace bath with walk in shower"]},
+  "kitchen-installation": {"aliases": ["install new kitchen", "fit new kitchen", "remove old kitchen", "fit kitchen cabinets", "kitchen installation"]},
+  "complete-kitchen-refurbishment": {"aliases": ["complete kitchen refurb", "full kitchen refurbishment", "renew the whole kitchen"]},
+  "plumber": {"aliases": ["plumber", "general plumbing", "plumbing job"]},
+  "plumbing-repair-and-maintenance": {"aliases": ["leaking tap", "dripping tap", "leaking pipe", "burst pipe", "water leak", "fix toilet", "toilet not flushing", "repair plumbing", "repair shower valve", "shower valve repair"]},
+  "bathroom-kitchen-and-wc-plumbing": {"aliases": ["install kitchen tap", "replace kitchen tap", "plumb in sink", "move bathroom pipes", "wc plumbing", "bathroom plumbing", "washing machine waste", "washing machine drain", "concealed shower valve"]},
+  "water-tanks-and-immersion-heater": {"aliases": ["immersion heater", "immersion element", "hot water cylinder", "water tank heater"]},
+  "drainage": {"aliases": ["outside drain", "cracked drain", "overflowing drain", "blocked drain", "drainage problem"]},
+  "drains-and-sewerage": {"aliases": ["sewer pipe", "drain repair", "underground drain", "sewerage"]},
+  "flat-roof": {"aliases": ["felt roof", "garage roof leak", "flat roof leak", "repair flat roof", "renew roof felt"]},
+  "guttering-and-rainwater-pipe": {"aliases": ["blocked gutters", "clean gutters", "gutter repair", "leaking gutter", "rainwater pipe", "downpipe"]},
+  "chimney-building-and-repair": {"aliases": ["chimney repair", "chimney stack", "repoint chimney", "repair chimney"]},
+  "slate-and-tiled-roof": {"aliases": ["missing slate", "replace slates", "slate roof repair", "broken roof tiles", "tiled roof repair"]},
+  "fascias-and-soffits-and-cladding-upvc": {"aliases": ["upvc fascias", "upvc soffits", "replace fascias and soffits", "plastic fascia"]},
+  "glazing-double-and-single": {"aliases": ["replacement double glazing", "misted double glazing", "double glazed units", "replace window glass", "misted window panes"]},
+  "upvc-windows-and-door": {"aliases": ["upvc door", "upvc door adjustment", "upvc door lock", "upvc windows"]},
+  "wooden-casement-window": {"aliases": ["wooden casement windows", "timber casement window", "glaze wooden windows"]},
+  "wooden-doors": {"aliases": ["wooden internal doors", "timber internal doors", "hang internal doors", "fit internal doors", "solid timber door"]},
+  "garage-and-outbuilding-construction": {"aliases": ["brick garden store", "brick outbuilding", "build an outbuilding", "garden store building", "garage construction"]},
+  "structural-steelwork": {"aliases": ["steel beam", "structural beam", "rsj", "repair beam support"]},
+  "paving": {"aliases": ["block paving", "relay block paving", "sunken paving", "paved patio"]},
+  "wall-tiling": {"aliases": ["tile bathroom walls", "bathroom wall tiles", "retile bathroom walls", "kitchen wall tiles"]},
+  "floor-tiling": {"aliases": ["tile kitchen floor", "tile bathroom floor", "floor tiles", "porcelain floor tiles"]},
+  "external-tiling": {"aliases": ["exterior tiles", "external tiles", "tile a patio", "outdoor tiling", "frost resistant tiles"]},
+  "tile-grout-cleaning": {"aliases": ["clean tile grout", "grout cleaning", "mouldy grout", "clean shower grout", "reseal shower tiles"]},
+  "electrician": {"aliases": ["electrician", "electrical work", "new sockets", "replace fuse box", "consumer unit", "rewire"]},
+  "electrician-sockets-fittings": {"aliases": ["add sockets", "new double sockets", "fit sockets", "replace light switches", "socket installation"]},
+  "lighting-and-power": {"aliases": ["garden light", "outdoor light", "pir light", "security light", "led lighting", "new lights"]},
+  "electric-car-charging": {"aliases": ["ev charger", "electric car charger", "home charging point", "car charging point"]},
+  "internal-painting-and-decorating": {"aliases": ["paint bedroom", "paint inside", "internal decorating", "paint walls and ceiling", "repaint room", "paint interior"]},
+  "external-painting-wall": {"aliases": ["paint outside walls", "paint exterior walls", "external wall painting", "repaint rendered walls", "paint house exterior"]},
+  "external-painting-windows-and-door": {"aliases": ["paint external windows", "paint sash windows", "paint front door", "paint outside windows and doors", "external woodwork painting"]},
+  "paint-effects-and-mural": {"aliases": ["paint a mural", "wall mural", "feature wall mural", "paint effect"]},
+  "laminate-flooring": {"aliases": ["lay laminate", "laminate floor", "fit laminate flooring", "oak effect laminate"]},
+  "floor-sanding-and-finishing": {"aliases": ["sand and refinish floor", "refinish floorboards", "sand wooden floor", "restore wood floor"]},
+  "carpet-laying": {"aliases": ["fit carpet", "new carpet and underlay", "carpet fitter", "lay carpet", "carpet stairs and landing"]},
+  "loft-boarding-insulation": {"aliases": ["board the loft", "loft boarding", "loft insulation", "insulate and board loft"]},
+  "loft-hatches-ladders": {"aliases": ["loft hatch", "loft ladder", "enlarge loft opening", "folding loft ladder", "insulated loft hatch"]},
+  "cctv": {"aliases": ["outdoor cctv", "cctv cameras", "security cameras", "home cctv", "camera system with phone viewing"]},
+  "burglar-security-and-intruder-alarm": {"aliases": ["burglar alarm", "wireless alarm", "intruder alarm", "door sensors and motion detectors"]}
 }

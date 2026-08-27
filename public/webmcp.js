@@ -1,4 +1,4 @@
-import { calculateReadiness, permissionVersion } from "./core.js";
+import { calculateReadiness, permissionVersion } from "./core.js?v=20260827i";
 
 const objectSchema = (properties, required = []) => ({
   type: "object",
@@ -59,7 +59,7 @@ export async function installWebMCP({ documentRef = document, controller }) {
     tools.push(tool(
       "find_home_service",
       "Match a homeowner's plain-language request to the most relevant published Here4Homes service pages. Use this before choosing a page. If the result says clarification is needed, show the choices rather than guessing.",
-      objectSchema({ request: { type: "string", minLength: 3, maxLength: 800 } }, ["request"]),
+      objectSchema({ request: { type: "string", minLength: 3, maxLength: 1200 } }, ["request"]),
       async ({ request }) => {
         const match = controller.findServices(request, "provided");
         return result(controller.getState(), {
@@ -76,7 +76,7 @@ export async function installWebMCP({ documentRef = document, controller }) {
     if (state.candidates.length > 0) {
       tools.push(tool(
         "choose_home_service",
-        "Choose one service only from the current candidate IDs. This changes the visible shared brief and reveals the questions for that job. Do not choose when the user has not resolved an ambiguity.",
+        "Choose one service only from the current candidate IDs. This changes the visible shared brief and reveals only optional details that are not already covered. Do not choose when the user has not resolved an ambiguity.",
         objectSchema({ service_id: { type: "string", minLength: 1, maxLength: 120 } }, ["service_id"]),
         async ({ service_id }) => {
           controller.chooseService(service_id, "inferred");

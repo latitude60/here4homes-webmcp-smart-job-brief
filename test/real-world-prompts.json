@@ -1,0 +1,302 @@
+[
+  {
+    "category": "Garden and fencing",
+    "sourceUrl": "https://www.diynot.com/diy/threads/how-to-build-install-a-side-gate-what-materials.515945/",
+    "prompt": "We need two timber side gates replaced, one on each side of the house. Remove the old gates, move the openings slightly and make good beside the low wall.",
+    "expectedAny": ["fencing-and-gates"]
+  },
+  {
+    "category": "Garden and fencing",
+    "sourceUrl": "https://www.diynot.com/diy/forums/garden/",
+    "prompt": "Several fence panels and two rotten timber posts blew down and need replacing along the rear boundary.",
+    "expectedAny": ["fencing-and-gates"]
+  },
+  {
+    "category": "Garden and fencing",
+    "sourceUrl": "https://www.diynot.com/diy/forums/garden/",
+    "prompt": "Our muddy back lawn needs taking up and replacing with artificial grass that will drain properly and cope with a dog.",
+    "expectedAny": ["artificial-grass"]
+  },
+  {
+    "category": "Garden and fencing",
+    "sourceUrl": "https://www.diynot.com/diy/forums/garden/",
+    "prompt": "The small rear lawn was ruined by heavy rain. Please prepare the ground and lay fresh turf over about 30 square metres.",
+    "expectedAny": ["lawns-turfing-and-seeding"]
+  },
+  {
+    "category": "Garden and fencing",
+    "sourceUrl": "https://www.diynot.com/diy/forums/garden/",
+    "prompt": "We want a level concrete base and a new timber shed built in the back garden, with side-gate access.",
+    "expectedAny": ["garden-shed-and-playhouse"]
+  },
+  {
+    "category": "Garden and fencing",
+    "sourceUrl": "https://www.diynot.com/diy/forums/garden/",
+    "prompt": "A section of the wooden step from our patio has rotted and needs replacing to match the existing decking.",
+    "expectedAny": ["wooden-decking", "step-installation"]
+  },
+  {
+    "category": "Plastering and rendering",
+    "sourceUrl": "https://www.diynot.com/diy/forums/plastering-rendering/",
+    "prompt": "Repair a damaged plasterboard patch roughly 80 by 60 centimetres, then skim it level with the surrounding bedroom wall.",
+    "expectedAny": ["plaster-skimming", "plasterers-renderers"]
+  },
+  {
+    "category": "Plastering and rendering",
+    "sourceUrl": "https://www.diynot.com/diy/forums/plastering-rendering/",
+    "prompt": "Dry-line and finish one cold internal brick wall in the spare room so it is smooth and ready to decorate.",
+    "expectedAny": ["internal-rendering", "plasterers-renderers"]
+  },
+  {
+    "category": "Plastering and rendering",
+    "sourceUrl": "https://www.diynot.com/diy/forums/plastering-rendering/",
+    "prompt": "The render on the rear outside wall is cracked and blown in places. Remove the loose areas and apply a new weatherproof finish.",
+    "expectedAny": ["external-rendering"]
+  },
+  {
+    "category": "Plastering and rendering",
+    "sourceUrl": "https://www.diynot.com/diy/forums/plastering-rendering/",
+    "prompt": "Skim the cracked walls and artex ceiling in a three metre square bedroom, leaving everything smooth for painting.",
+    "expectedAny": ["plaster-skimming"]
+  },
+  {
+    "category": "Plastering and rendering",
+    "sourceUrl": "https://www.diynot.com/diy/forums/plastering-rendering/",
+    "prompt": "Supply and fit plain coving around our lounge and replace two short damaged sections above the bay window.",
+    "expectedAny": ["standard-coving", "decorative-cornicing-and-plasterwork"]
+  },
+  {
+    "category": "Plumbing and heating",
+    "sourceUrl": "https://www.diynot.com/diy/forums/plumbing/",
+    "prompt": "The kitchen mixer tap drips constantly and the pipe below the sink is damp. Find the leak and repair both issues.",
+    "expectedAny": ["plumbing-repair-and-maintenance"]
+  },
+  {
+    "category": "Plumbing and heating",
+    "sourceUrl": "https://www.diynot.com/diy/forums/plumbing/",
+    "prompt": "Our concealed shower valve has stopped controlling the temperature and will need access through the tiled wall for repair or replacement.",
+    "expectedAny": ["bathroom-kitchen-and-wc-plumbing", "plumbing-repair-and-maintenance"]
+  },
+  {
+    "category": "Plumbing and heating",
+    "sourceUrl": "https://www.diynot.com/diy/forums/plumbing/",
+    "prompt": "Replace both failed immersion heater elements in our hot-water cylinder and check the tank is working safely afterwards.",
+    "expectedAny": ["water-tanks-and-immersion-heater"]
+  },
+  {
+    "category": "Plumbing and heating",
+    "sourceUrl": "https://www.diynot.com/diy/forums/plumbing/",
+    "prompt": "Install a proper waste connection for a new washing machine beside the kitchen sink and test it for leaks.",
+    "expectedAny": ["bathroom-kitchen-and-wc-plumbing", "plumber"]
+  },
+  {
+    "category": "Plumbing and heating",
+    "sourceUrl": "https://www.diynot.com/diy/forums/plumbing/",
+    "prompt": "The outside drain beside the kitchen is cracked and overflowing in heavy rain. Inspect it and repair the damaged section.",
+    "expectedAny": ["drainage", "drains-and-sewerage"]
+  },
+  {
+    "category": "Roofing and guttering",
+    "sourceUrl": "https://www.diynot.com/diy/forums/roofing-guttering/",
+    "prompt": "Our garage felt roof leaks around the old boiler flue opening. Patch the opening and renew any damaged felt.",
+    "expectedAny": ["flat-roof"]
+  },
+  {
+    "category": "Roofing and guttering",
+    "sourceUrl": "https://www.diynot.com/diy/forums/roofing-guttering/",
+    "prompt": "Clear the blocked gutters on a two-storey semi and repair the leaking joint above the back door.",
+    "expectedAny": ["guttering-and-rainwater-pipe"]
+  },
+  {
+    "category": "Roofing and guttering",
+    "sourceUrl": "https://www.diynot.com/diy/forums/roofing-guttering/",
+    "prompt": "The mortar joints on our chimney stack are crumbling. Repoint the stack and check the flashing while access is in place.",
+    "expectedAny": ["chimney-building-and-repair", "repointing", "leadwork"]
+  },
+  {
+    "category": "Roofing and guttering",
+    "sourceUrl": "https://www.diynot.com/diy/forums/roofing-guttering/",
+    "prompt": "A storm has dislodged several slate tiles on the front roof and rain is getting into the loft. Replace the missing slates.",
+    "expectedAny": ["slate-and-tiled-roof", "roofer"]
+  },
+  {
+    "category": "Roofing and guttering",
+    "sourceUrl": "https://www.diynot.com/diy/forums/roofing-guttering/",
+    "prompt": "Replace the rotten timber fascias and old soffits around the house with white uPVC and reconnect the existing gutters.",
+    "expectedAny": ["fascias-and-soffits-and-cladding-upvc", "fascias-and-soffits-and-cladding"]
+  },
+  {
+    "category": "Windows and doors",
+    "sourceUrl": "https://www.diynot.com/diy/forums/windows-doors/",
+    "prompt": "Supply and fit four replacement double-glazed window units because the existing panes have misted between the glass.",
+    "expectedAny": ["glazing-double-and-single"]
+  },
+  {
+    "category": "Windows and doors",
+    "sourceUrl": "https://www.diynot.com/diy/forums/windows-doors/",
+    "prompt": "Our uPVC back door will not lock unless it is lifted. Adjust the door and repair or replace the multipoint lock mechanism.",
+    "expectedAny": ["upvc-windows-and-door", "lock-fitting", "door-replacement"]
+  },
+  {
+    "category": "Windows and doors",
+    "sourceUrl": "https://www.diynot.com/diy/forums/windows-doors/",
+    "prompt": "Fit slim double-glazed units into three existing wooden casement windows and replace any rotten glazing beads.",
+    "expectedAny": ["wooden-casement-window", "glazing-double-and-single"]
+  },
+  {
+    "category": "Windows and doors",
+    "sourceUrl": "https://www.diynot.com/diy/forums/windows-doors/",
+    "prompt": "Hang two new solid timber internal doors, trim them to size and fit the handles and latches.",
+    "expectedAny": ["wooden-doors", "door-replacement"]
+  },
+  {
+    "category": "Building",
+    "sourceUrl": "https://www.diynot.com/diy/forums/building/",
+    "prompt": "Build a small single-storey brick garden store on new concrete footings, including the roof and doorway.",
+    "expectedAny": ["garage-and-outbuilding-construction", "builder"]
+  },
+  {
+    "category": "Building",
+    "sourceUrl": "https://www.diynot.com/diy/forums/building/",
+    "prompt": "Cracks have appeared below the steel beam over our opened-up kitchen. Inspect the support and carry out the necessary structural repair.",
+    "expectedAny": ["structural-steelwork", "builder"]
+  },
+  {
+    "category": "Building",
+    "sourceUrl": "https://www.diynot.com/diy/forums/building/",
+    "prompt": "Lift and relay the sunken block paving on our driveway, then refill the joints and restore the levels around the drain.",
+    "expectedAny": ["paving", "driveway"]
+  },
+  {
+    "category": "Building",
+    "sourceUrl": "https://www.diynot.com/diy/forums/building/",
+    "prompt": "Investigate damp around old injection holes in the front brick wall and repair the brickwork or damp proofing as required.",
+    "expectedAny": ["damp-proofing", "repointing", "bricklayer"]
+  },
+  {
+    "category": "Tiling",
+    "sourceUrl": "https://www.diynot.com/diy/forums/tiling/",
+    "prompt": "Remove the loose tiles around the bath and retile the two bathroom walls with new ceramic tiles and fresh grout.",
+    "expectedAny": ["wall-tiling", "tiler"]
+  },
+  {
+    "category": "Tiling",
+    "sourceUrl": "https://www.diynot.com/diy/forums/tiling/",
+    "prompt": "Prepare and tile the kitchen floor, about twelve square metres, using the porcelain tiles we have already bought.",
+    "expectedAny": ["floor-tiling", "tiler"]
+  },
+  {
+    "category": "Tiling",
+    "sourceUrl": "https://www.diynot.com/diy/forums/tiling/",
+    "prompt": "Lay frost-resistant exterior tiles over the new concrete patio and form a suitable fall away from the house.",
+    "expectedAny": ["external-tiling"]
+  },
+  {
+    "category": "Tiling",
+    "sourceUrl": "https://www.diynot.com/diy/forums/tiling/",
+    "prompt": "Deep-clean the stained grout and mouldy silicone in a tiled shower enclosure and reseal the edges.",
+    "expectedAny": ["tile-grout-cleaning"]
+  },
+  {
+    "category": "Electrics",
+    "sourceUrl": "https://www.diynot.com/diy/forums/electrics/",
+    "prompt": "Add two double sockets in the garage for a treadmill and freezer, using the existing circuit if it is suitable.",
+    "expectedAny": ["electrician-sockets-fittings"]
+  },
+  {
+    "category": "Electrics",
+    "sourceUrl": "https://www.diynot.com/diy/forums/electrics/",
+    "prompt": "Inspect our old fuse box and replace it with a modern consumer unit if required, including testing and certification.",
+    "expectedAny": ["electrician", "electrical-inspecting-and-testing"]
+  },
+  {
+    "category": "Electrics",
+    "sourceUrl": "https://www.diynot.com/diy/forums/electrics/",
+    "prompt": "Replace the back-garden light with a weatherproof LED fitting and PIR movement sensor.",
+    "expectedAny": ["lighting-and-power"]
+  },
+  {
+    "category": "Electrics",
+    "sourceUrl": "https://www.diynot.com/diy/forums/electrics/",
+    "prompt": "Install a home electric-car charging point beside our driveway and connect it to the consumer unit.",
+    "expectedAny": ["electric-car-charging"]
+  },
+  {
+    "category": "Decorating",
+    "sourceUrl": "https://www.diynot.com/diy/forums/decorating/",
+    "prompt": "Prepare and repaint the walls, ceiling and woodwork in one bedroom where the old paint is peeling.",
+    "expectedAny": ["internal-painting-and-decorating", "painters-decorators"]
+  },
+  {
+    "category": "Decorating",
+    "sourceUrl": "https://www.diynot.com/diy/forums/decorating/",
+    "prompt": "Repair minor cracks and repaint the rendered front and side outside walls of our two-storey house.",
+    "expectedAny": ["external-painting-wall"]
+  },
+  {
+    "category": "Decorating",
+    "sourceUrl": "https://www.diynot.com/diy/forums/decorating/",
+    "prompt": "Prepare and paint six external wooden sash windows and the front door, including any flaking areas.",
+    "expectedAny": ["external-painting-windows-and-door"]
+  },
+  {
+    "category": "Decorating",
+    "sourceUrl": "https://www.diynot.com/diy/forums/decorating/",
+    "prompt": "Paint a simple woodland mural across the nursery feature wall using a design we will provide.",
+    "expectedAny": ["paint-effects-and-mural"]
+  },
+  {
+    "category": "Floors, stairs and lofts",
+    "sourceUrl": "https://www.diynot.com/diy/forums/floors-stairs-lofts/",
+    "prompt": "Supply and lay oak-effect laminate flooring through the lounge and hallway, including underlay and thresholds.",
+    "expectedAny": ["laminate-flooring"]
+  },
+  {
+    "category": "Floors, stairs and lofts",
+    "sourceUrl": "https://www.diynot.com/diy/forums/floors-stairs-lofts/",
+    "prompt": "Sand and refinish the original wooden floorboards in our living room and fill the worst gaps first.",
+    "expectedAny": ["floor-sanding", "floor-sanding-and-finishing"]
+  },
+  {
+    "category": "Floors, stairs and lofts",
+    "sourceUrl": "https://www.diynot.com/diy/forums/floors-stairs-lofts/",
+    "prompt": "Fit a new carpet and underlay to the stairs, landing and three bedrooms, taking away the old carpet.",
+    "expectedAny": ["carpet-laying"]
+  },
+  {
+    "category": "Floors, stairs and lofts",
+    "sourceUrl": "https://www.diynot.com/diy/forums/floors-stairs-lofts/",
+    "prompt": "Board the centre of our loft for storage and top up the insulation without compressing it.",
+    "expectedAny": ["loft-boarding-insulation"]
+  },
+  {
+    "category": "Floors, stairs and lofts",
+    "sourceUrl": "https://www.diynot.com/diy/forums/floors-stairs-lofts/",
+    "prompt": "Enlarge the loft opening and fit an insulated hatch with a folding loft ladder.",
+    "expectedAny": ["loft-hatches-ladders"]
+  },
+  {
+    "category": "Bathrooms and kitchens",
+    "sourceUrl": "https://www.diynot.com/diy/",
+    "prompt": "Completely refurbish our small bathroom, replacing the bath with a walk-in shower and renewing the suite, tiles and flooring.",
+    "expectedAny": ["complete-bathroom-refurbishment", "bathroom-installation"]
+  },
+  {
+    "category": "Bathrooms and kitchens",
+    "sourceUrl": "https://www.diynot.com/diy/",
+    "prompt": "Remove the old kitchen and install the new cabinets, sink, worktops and appliances from our supplied design.",
+    "expectedAny": ["kitchen-installation", "complete-kitchen-refurbishment"]
+  },
+  {
+    "category": "Home security",
+    "sourceUrl": "https://www.diynot.com/diy/",
+    "prompt": "Install four outdoor CCTV cameras covering the front door, driveway and back garden with phone viewing.",
+    "expectedAny": ["cctv"]
+  },
+  {
+    "category": "Home security",
+    "sourceUrl": "https://www.diynot.com/diy/",
+    "prompt": "Fit a wireless burglar alarm with door sensors downstairs and motion detectors in the hall and landing.",
+    "expectedAny": ["burglar-security-and-intruder-alarm"]
+  }
+]

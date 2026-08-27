@@ -10,56 +10,56 @@ const GENERIC_AMBIGUITIES = new Map([
   ["plastering", ["plaster-skimming", "external-rendering", "internal-rendering", "decorative-cornicing-and-plasterwork"]],
   ["render", ["external-rendering", "internal-rendering"]],
   ["rendering", ["external-rendering", "internal-rendering"]],
-  ["garden", ["garden-maintenance", "garden-design", "landscaping", "artificial-grass"]],
-  ["cleaner", ["domestic-cleaning", "commercial-cleaning", "carpet-cleaning"]],
-  ["cleaning", ["domestic-cleaning", "commercial-cleaning", "carpet-cleaning"]],
-  ["floor", ["carpet-fitting", "laminate-flooring", "solid-wood-flooring", "floor-tiling"]],
-  ["roof", ["roof-repair", "new-roof", "flat-roofing"]],
+  ["garden", ["garden-maintenance", "garden-design", "hard-landscaping", "artificial-grass"]],
+  ["cleaner", ["domestic-house-cleaning", "commercial-cleaning", "carpet-cleaning"]],
+  ["cleaning", ["domestic-house-cleaning", "commercial-cleaning", "carpet-cleaning"]],
+  ["floor", ["carpet-laying", "laminate-flooring", "solid-timber-flooring", "floor-tiling"]],
+  ["roof", ["roofer", "slate-and-tiled-roof", "flat-roof"]],
 ]);
 
 const TAXONOMY_QUESTIONS = {
   gardeners: [
-    question("scope", "What garden work should be included?", "List the tasks, such as mowing, pruning, weeding or waste removal", 8),
-    question("size", "Roughly how large is the garden or work area?", "For example, small rear garden or about 10m x 6m", 4),
-    question("condition", "What is its current condition?", "For example, overgrown for one season", 5),
-    question("access", "Is there anything useful to know about access?", "For example, side gate, steps, parking or no known issues", 4),
+    question("scope", "Is there anything else that should be included?", "Add any related outdoor work that is not already in your description", 8, ["\\b(?:lawn|hedge|weed|prun|mow|garden|plant|tree|shrub|patio|deck|fenc|gate|shed|landscap)\\w*\\b"]),
+    question("size", "Do you know the rough size or quantity?", "For example, a small rear garden, six panels or about 10m x 6m", 4, ["\\b\\d+(?:[.,]\\d+)?\\s*(?:m|cm|mm|metres?|meters?|feet|ft|square metres?|m2|m²)\\b", "\\b(?:small|medium|large)\\s+(?:garden|area|lawn|patio)\\b"]),
+    question("condition", "Is there any damage or existing material to remove?", "Mention anything rotten, broken, overgrown or already in place", 5, ["\\b(?:old|existing|remove|lift|clear|rotten|broken|damaged|overgrown|muddy|uneven|cracked)\\w*\\b"]),
+    question("access", "Could access affect the work?", "For example, a narrow side gate, steps, restricted parking or no known issues", 4, ["\\b(?:access|side gate|parking|steps?|narrow|through the house|shared drive)\\b"]),
   ],
   "plasterers-and-renderers": [
-    question("surfaces", "Which rooms, walls or ceilings are involved?", "Describe the surfaces and approximate extent", 8),
-    question("condition", "What is their current condition?", "Mention cracks, loose plaster, artex, damp or sound surfaces", 8),
-    question("dimensions", "What are the approximate dimensions?", "A rough room size or square-metre estimate is fine", 4),
-    question("finish", "What result do you want?", "For example, smooth and ready for painting", 5),
+    question("surfaces", "Which rooms, walls or ceilings are involved?", "Describe any surfaces not already mentioned", 8, ["\\b(?:bedroom|bathroom|kitchen|lounge|hall|room|wall|ceiling|exterior|outside|elevation)\\w*\\b"]),
+    question("condition", "What condition are the surfaces in?", "Mention cracks, loose plaster, artex, damp or sound surfaces", 8, ["\\b(?:crack|loose|blown|artex|damp|uneven|damage|hole|flak)\\w*\\b"]),
+    question("dimensions", "Do you know the approximate dimensions?", "A rough room size or square-metre estimate is fine", 4, ["\\b\\d+(?:[.,]\\d+)?\\s*(?:m|cm|mm|metres?|meters?|feet|ft|square metres?|m2|m²)\\b"]),
+    question("finish", "What finish would you like?", "For example, smooth and ready for painting", 5, ["\\b(?:smooth|ready (?:to|for) paint|paint-ready|polished|textured|silicone|sand and cement)\\b"]),
   ],
   plumbers: [
-    question("problem", "What is happening, and where?", "Describe the fault, fitting or installation and its location", 8),
-    question("urgency", "Is the water isolated and is anything actively leaking?", "For example, slow drip; stopcock accessible", 5),
-    question("access", "Is the pipework or fitting easy to reach?", "Mention boxed-in pipework, flooring or access panels", 4),
+    question("problem", "Is there anything else happening, or another fitting involved?", "Add only what is not already clear from your description", 8, ["\\b(?:leak|drip|burst|blocked|overflow|no hot water|tap|toilet|sink|shower|pipe|drain|radiator|tank|cylinder)\\w*\\b"]),
+    question("urgency", "Is water actively leaking or already isolated?", "For example, a slow drip, water turned off or no active leak", 5, ["\\b(?:actively leaking|slow drip|water (?:is )?(?:off|isolated)|stopcock|overflowing|burst|emergency)\\b"]),
+    question("access", "Is the fitting or pipework difficult to reach?", "Mention boxed-in pipework, flooring, tiles or an access panel", 4, ["\\b(?:access|boxed in|behind (?:the )?(?:tiles|wall)|under (?:the )?(?:floor|sink)|access panel|concealed)\\b"]),
   ],
   electricians: [
-    question("scope", "What electrical work is required?", "Include the number and type of fittings, circuits or rooms", 8),
-    question("symptoms", "Are there faults, warning signs or loss of power?", "Say what happens and when, or write ‘not a fault’", 5),
-    question("property", "What type and approximate age is the property?", "For example, 1930s three-bedroom semi", 5),
+    question("scope", "Do you know the number and type of fittings or circuits?", "Add any quantities or rooms not already mentioned", 8, ["\\b(?:socket|switch|light|circuit|consumer unit|fuse box|charger|shower|alarm|camera)s?\\b"]),
+    question("symptoms", "Are there faults or warning signs?", "Mention tripping, heat, smells, flickering or loss of power", 5, ["\\b(?:trip|burn|hot|smell|flicker|loss of power|not working|fault|damage)\\w*\\b"]),
+    question("property", "What type and approximate age is the property?", "For example, a 1930s three-bedroom semi", 5, ["\\b(?:19|20)\\d{2}s?\\b", "\\b(?:flat|bungalow|terrace|semi-detached|detached|cottage)\\b"]),
   ],
   builders: [
-    question("scope", "What should the finished project include?", "Describe the rooms, structure and intended result", 10),
-    question("dimensions", "What are the approximate dimensions?", "A rough measurement is useful", 4),
-    question("permissions", "Are drawings or permissions already in place?", "For example, not yet, drawings complete, or planning approved", 4),
-    question("access", "Are there access or occupation constraints?", "Mention parking, shared access, children, pets or living on site", 4),
+    question("scope", "Is any part of the finished project not yet described?", "Add any rooms, structure or finish not already covered", 10, ["\\b(?:build|construct|convert|extend|remove|repair|replace|open up|knock through)\\w*\\b"]),
+    question("dimensions", "Do you know the approximate dimensions?", "A rough measurement is useful", 4, ["\\b\\d+(?:[.,]\\d+)?\\s*(?:m|cm|mm|metres?|meters?|feet|ft|square metres?|m2|m²)\\b"]),
+    question("permissions", "Are drawings or permissions already in place?", "For example, not yet, drawings complete or planning approved", 4, ["\\b(?:planning|building regulations?|building control|drawings?|architect|approved|permitted development)\\b"]),
+    question("access", "Are there access or occupation constraints?", "Mention parking, shared access, children, pets or living on site", 4, ["\\b(?:access|parking|shared|occupied|living on site|children|pets?)\\b"]),
   ],
 };
 
 const DEFAULT_QUESTIONS = [
-  question("scope", "What exactly should be done?", "Describe the work and the result you want", 10),
-  question("size", "What size, quantity or area is involved?", "A rough estimate is fine", 4),
-  question("condition", "What is the current condition?", "Mention damage, materials or anything already tried", 6),
-  question("access", "Is there anything useful to know about access?", "Mention parking, stairs, gates or write ‘no known issues’", 4),
+  question("scope", "Is there anything else the tradesperson should do?", "Add only work or a desired result not already in your description", 10),
+  question("size", "Do you know the size, quantity or area?", "A rough estimate is fine", 4, ["\\b\\d+(?:[.,]\\d+)?\\s*(?:m|cm|mm|metres?|meters?|feet|ft|square metres?|m2|m²)\\b", "\\b(?:one|two|three|four|five|six|several|small|medium|large)\\b"]),
+  question("condition", "Is there damage or existing material to deal with?", "Mention anything broken, worn, leaking, rotten or already in place", 6, ["\\b(?:old|existing|remove|broken|worn|leak|rotten|damage|crack|damp|uneven|failed)\\w*\\b"]),
+  question("access", "Could access affect the work?", "Mention parking, stairs, gates, restricted access or no known issues", 4, ["\\b(?:access|parking|stairs?|gates?|narrow|shared|through the house)\\b"]),
 ];
 
 const UK_POSTCODE = /^(GIR 0AA|(?:[A-PR-UWYZ][0-9][0-9A-HJKPSTUW]?|[A-PR-UWYZ][A-HK-Y][0-9][0-9ABEHMNPRVWXY]?) [0-9][ABD-HJLNP-UW-Z]{2})$/;
 const CONTACT_IN_TEXT = /[A-Z0-9._%+\-]+@[A-Z0-9.\-]+\.[A-Z]{2,}|(?:https?:\/\/|www\.)\S+|(?:\+?44|0)(?:[\s().-]*\d){9,10}/i;
 
-function question(id, label, placeholder, minimum) {
-  return { id, label, placeholder, minimum };
+function question(id, label, placeholder, minimum, evidence = []) {
+  return { id, label, placeholder, minimum, optional: true, evidence };
 }
 
 export function normaliseText(value = "") {
@@ -221,6 +221,42 @@ export function questionsFor(service) {
   return DEFAULT_QUESTIONS;
 }
 
+function questionEvidenceMatches(item, description) {
+  const text = String(description || "").trim();
+  if (!text) return false;
+  const patterns = Array.isArray(item.evidence) ? item.evidence : [];
+  if (patterns.some((pattern) => {
+    try {
+      return new RegExp(pattern, "i").test(text);
+    } catch {
+      return false;
+    }
+  })) return true;
+  return item.id === "scope" && meaningfulTokens(text).length >= 6;
+}
+
+export function analyseJobQuestions(service, description = "", answers = {}) {
+  return questionsFor(service).map((item) => {
+    const answer = String(answers?.[item.id] || "").trim();
+    const answered = answer.length >= item.minimum;
+    const coveredInDescription = !answered && questionEvidenceMatches(item, description);
+    return {
+      ...item,
+      answer,
+      answered,
+      coveredInDescription,
+      resolved: answered || coveredInDescription,
+      optional: item.optional !== false,
+    };
+  });
+}
+
+export function suggestedQuestionsFor(service, description = "", answers = {}, limit = 3) {
+  return analyseJobQuestions(service, description, answers)
+    .filter(({ resolved }) => !resolved)
+    .slice(0, limit);
+}
+
 export function normalisePostcode(value = "") {
   const compact = String(value).toUpperCase().replace(/\s+/g, "").trim();
   if (compact.length <= 3) return compact;
@@ -237,12 +273,14 @@ export function containsContactDetails(value) {
 
 export function calculateReadiness(state) {
   const service = state.selectedService;
-  const questions = questionsFor(service);
   const description = String(state.details?.description || "").trim();
   const answers = state.details?.answers || {};
   const combined = [description, ...Object.values(answers)].join(" ").replace(/\s+/g, " ").trim();
-  const answered = questions.filter((item) => String(answers[item.id] || "").trim().length >= item.minimum);
-  const descriptionDetailed = description.length >= 35 && combined.length >= 120 && combined.split(/\s+/).length >= 20;
+  const questionAnalysis = analyseJobQuestions(service, description, answers);
+  const answered = questionAnalysis.filter(({ answered: complete }) => complete);
+  const covered = questionAnalysis.filter(({ coveredInDescription }) => coveredInDescription);
+  const combinedWords = combined ? combined.split(/\s+/).length : 0;
+  const descriptionDetailed = description.length >= 35 && combined.length >= 55 && combinedWords >= 10;
   const noContactInBrief = !containsContactDetails(combined);
   const postcodeStatus = state.postcodeCheck?.status || "unchecked";
   const postcodeReady = ["provider_available", "local_demo_valid"].includes(postcodeStatus)
@@ -254,8 +292,7 @@ export function calculateReadiness(state) {
 
   const gates = [
     gate("service", "Correct service chosen", Boolean(service), service ? service.label : "Choose one matching service"),
-    gate("description", "Clear, detailed instructions", descriptionDetailed && noContactInBrief, !noContactInBrief ? "Remove contact details from the job brief" : "Add at least 20 useful words across the brief"),
-    gate("questions", "Job-specific questions answered", answered.length === questions.length, `${answered.length} of ${questions.length} complete`),
+    gate("description", "Clear, detailed instructions", descriptionDetailed && noContactInBrief, !noContactInBrief ? "Remove contact details from the job brief" : "Add a little more detail so the brief has at least 10 useful words"),
     gate("postcode", "Postcode checked", postcodeReady, postcodeStatus === "format_valid" ? "Format is valid; run the availability check" : "Check a full UK postcode"),
     gate("timing", "Timing selected", timeframeReady, "Choose when you want the work to start"),
     gate("budget", "Budget selected", budgetReady, "Choose a range or ‘not sure’"),
@@ -267,7 +304,9 @@ export function calculateReadiness(state) {
     missing: gates.filter(({ passed }) => !passed).map(({ id, label, detail }) => ({ id, label, detail })),
     combinedDetailCharacters: combined.length,
     questionsAnswered: answered.length,
-    questionsTotal: questions.length,
+    questionsCoveredByDescription: covered.length,
+    questionsSuggested: questionAnalysis.filter(({ resolved }) => !resolved).length,
+    questionsTotal: questionAnalysis.length,
   };
 }
 

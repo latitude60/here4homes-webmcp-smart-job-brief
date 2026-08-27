@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Tell Here4Homes what you need in your own words. Smart Job Brief finds the right service and builds a clear, test-only quote request with you.">
     <title>Smart Job Brief | Here4Homes.uk</title>
-    <link rel="stylesheet" href="/styles.css?v=20260827d">
-    <script type="module" src="/app.js?v=20260827d"></script>
+    <link rel="stylesheet" href="/styles.css?v=20260827i">
+    <script type="module" src="/app.js?v=20260827i"></script>
   </head>
   <body>
     <div class="test-ribbon" role="status">
@@ -49,7 +49,7 @@
           <div class="route-line"><span></span><span></span><span></span></div>
           <div class="conversation-card card-two">
             <span class="avatar helper"><svg viewBox="0 0 24 24"><path d="M12 3 14 9l6 2-6 2-2 6-2-6-6-2 6-2Z"/></svg></span>
-            <div><small>Best match</small><strong>Artificial grass installation</strong><span>4 useful questions found</span></div>
+            <div><small>Best match</small><strong>Artificial grass installation</strong><span>Only missing details are asked</span></div>
           </div>
         </div>
       </section>
@@ -72,16 +72,17 @@
                 <span class="number">01</span>
                 <div>
                   <p class="eyebrow">Start where you are</p>
-                  <h2>What would you like done?</h2>
-                  <p>Write naturally. A symptom or desired result is enough to start.</p>
+                  <h2>Describe the job in your own words</h2>
+                  <p>Write naturally. Include what is wrong now and what you would like to happen.</p>
                 </div>
               </div>
               <form id="request-form" class="request-form">
                 <label class="sr-only" for="request-input">Describe the home job</label>
-                <textarea id="request-input" maxlength="800" rows="5" placeholder="For example: Our back lawn is muddy and patchy. We’d like an artificial lawn that drains well and is suitable for our dog…"></textarea>
+                <textarea id="request-input" maxlength="1200" rows="6" placeholder="For example: Our back lawn is muddy and patchy. We’d like an artificial lawn that drains well and is suitable for our dog…"></textarea>
                 <div class="request-actions">
-                  <span><b id="request-count">0</b>/800</span>
-                  <button class="button primary" type="submit">Find the right service <span aria-hidden="true">→</span></button>
+                  <span><b id="request-count">0</b>/1200</span>
+                  <span class="detect-status" id="detect-status" aria-live="polite">Start typing and we’ll find the right service</span>
+                  <button class="button primary" type="submit">Check my description <span aria-hidden="true">→</span></button>
                 </div>
               </form>
               <div class="try-row">
@@ -94,28 +95,21 @@
               <div id="candidate-list" class="candidate-list" aria-live="polite"></div>
             </section>
 
-            <section class="panel details-panel is-locked" id="details-panel" aria-labelledby="details-heading">
-              <div class="locked-copy" id="details-locked">
-                <span class="lock-icon" aria-hidden="true">2</span>
-                <div><strong>Useful questions will appear here</strong><p>First choose the service that best matches your job.</p></div>
-              </div>
-              <div id="details-content" hidden>
+            <section class="panel details-panel" id="details-panel" aria-labelledby="details-heading" hidden>
+              <div id="details-content">
                 <div class="panel-heading">
                   <span class="number">02</span>
                   <div>
                     <p class="eyebrow">Only what matters</p>
                     <h2 id="details-heading">Shape the job brief</h2>
-                    <p>These questions change with the service you choose.</p>
+                    <p>We have already used your description. Add only the details that would genuinely help.</p>
                   </div>
                 </div>
 
                 <article class="selected-route" id="selected-route"></article>
 
-                <div class="field-stack">
-                  <label for="description-input"><span>Describe the job in your words</span><small>Provided</small></label>
-                  <textarea id="description-input" maxlength="1200" rows="5" placeholder="What is happening now, and what would a good result look like?"></textarea>
-                  <p class="field-help">Keep phone numbers and email addresses out of the job description.</p>
-                </div>
+                <div id="captured-details" class="captured-details" aria-live="polite"></div>
+                <div id="question-guidance" class="question-guidance"></div>
                 <div id="question-fields" class="question-grid"></div>
 
                 <div class="logistics-grid">
@@ -128,29 +122,25 @@
                     <p class="field-help" id="postcode-message" aria-live="polite">We’ll check it automatically when you leave this field.</p>
                   </div>
                   <div class="field-stack">
-                    <label for="start-input"><span>When should work start?</span><small>Provided</small></label>
+                    <label for="start-input"><span>When should work start?</span><small id="start-origin">Missing</small></label>
                     <select id="start-input"><option value="">Choose timing</option></select>
                   </div>
                   <div class="field-stack">
-                    <label for="budget-input"><span>Approximate budget</span><small>Provided</small></label>
+                    <label for="budget-input"><span>Approximate budget</span><small id="budget-origin">Missing</small></label>
                     <select id="budget-input"><option value="">Choose a range</option></select>
                   </div>
                 </div>
               </div>
             </section>
 
-            <section class="panel review-panel is-locked" id="review-panel" aria-labelledby="review-heading">
-              <div class="locked-copy" id="review-locked">
-                <span class="lock-icon" aria-hidden="true">3</span>
-                <div><strong>Your transparent review will appear here</strong><p>We’ll separate what you provided, what was inferred and what is still missing.</p></div>
-              </div>
-              <div id="review-content" hidden>
+            <section class="panel review-panel" id="review-panel" aria-labelledby="review-heading" hidden>
+              <div id="review-content">
                 <div class="panel-heading">
                   <span class="number">03</span>
                   <div>
                     <p class="eyebrow">Nothing hidden</p>
                     <h2 id="review-heading">Check what the brief knows</h2>
-                    <p>Anything inferred is clearly labelled. You can change every field above.</p>
+                    <p>Your description stays exactly as supplied. Any suggested route is clearly labelled and can be changed.</p>
                   </div>
                 </div>
                 <div class="provenance-legend" aria-label="Field status key">
@@ -167,9 +157,9 @@
                       <h3 id="readiness-title">A few details left</h3>
                       <p id="readiness-copy">We’ll show you only what still needs attention.</p>
                     </div>
-                    <span class="readiness-count" id="readiness-count">0 of 7 complete</span>
+                    <span class="readiness-count" id="readiness-count">0 of 6 complete</span>
                   </div>
-                  <div class="readiness-progress" role="progressbar" aria-label="Job brief completeness" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0"><span id="readiness-progress"></span></div>
+                  <div class="readiness-progress" role="progressbar" aria-label="Job brief completeness" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><span id="readiness-progress"></span></div>
                   <div id="next-needed" class="next-needed"></div>
                   <details class="checks-details">
                     <summary><span id="checks-summary">See all checks</span><span aria-hidden="true">⌄</span></summary>
@@ -229,8 +219,8 @@
         <p>A homeowner can use every control themselves, or ask an AI agent for help. Both work on the same page, see the same state and meet the same gates.</p>
         <div class="ways-grid">
           <article><span>01</span><h3>Speak naturally</h3><p>Start with the problem, not a trade name or form category.</p></article>
-          <article><span>02</span><h3>See the reasoning</h3><p>Review the matched page and every Provided, Inferred or Missing fact.</p></article>
-          <article><span>03</span><h3>Keep the final say</h3><p>Permission is separate and nothing can submit before all gates pass.</p></article>
+          <article><span>02</span><h3>Answer less</h3><p>We reuse details already in your description and ask only about genuinely useful gaps.</p></article>
+          <article><span>03</span><h3>Keep the final say</h3><p>Check the route and brief, then give separate permission before the safe test can run.</p></article>
         </div>
       </section>
     </main>

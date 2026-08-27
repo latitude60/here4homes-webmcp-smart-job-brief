@@ -33,6 +33,18 @@ test("server reconstructs the canonical service and accepts a fully gated brief"
   assert.match(result.providerDescription, /WebMCP Challenge TEST/);
 });
 
+test("optional unanswered prompts are neither blocking nor copied into the provider brief", () => {
+  const state = validState();
+  state.details.answers = {};
+  const result = validateSubmission({ state }, {
+    services,
+    options: FALLBACK_OPTIONS,
+    verifyPostcodeProof: () => ({ ok: true, status: "local_demo_valid" }),
+  });
+  assert.equal(result.ok, true);
+  assert.equal(result.providerDescription.includes(questionsFor(service)[0].label), false);
+});
+
 test("a stale or postcode-mismatched proof cannot pass", () => {
   const result = validateSubmission({ state: validState() }, {
     services,

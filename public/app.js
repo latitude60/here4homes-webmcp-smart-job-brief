@@ -1,19 +1,21 @@
 import {
+  analyseJobQuestions,
   calculateReadiness,
   findServices as matchServices,
   isUkPostcode,
   normalisePostcode,
   permissionVersion,
   questionsFor,
-} from "./core.js";
-import { installWebMCP } from "./webmcp.js";
+  suggestedQuestionsFor,
+} from "./core.js?v=20260827i";
+import { installWebMCP } from "./webmcp.js?v=20260827i";
 
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
 const escapeHtml = (value = "") => String(value).replace(/[&<>'"]/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" }[char]));
 
 const [catalogResponse, bootstrapResponse] = await Promise.all([
-  fetch("/data/services.json"),
+  fetch("/data/services.json?v=20260827i"),
   fetch("/api/bootstrap", { credentials: "same-origin" }),
 ]);
 if (!catalogResponse.ok || !bootstrapResponse.ok) {
@@ -41,9 +43,12 @@ const state = {
 const subscribers = new Set();
 let activitySequence = 0;
 let postcodeCheckInFlight = null;
+let routeDetectionTimer = null;
 
 function emit() {
   for (const subscriber of subscribers) subscriber(state);
+  if ($("#start-origin")) $("#start-origin").textContent = originLabel(state.provenance.startDate);
+  if ($("#budget-origin")) $("#budget-origin").textContent = originLabel(state.provenance.budget);
   renderProgress();
   renderReview();
   renderAgentSidebar();
@@ -59,19 +64,42 @@ function setOrigin(field, origin, value) {
   state.provenance[field] = value ? origin : "missing";
 }
 
+function syncDescription(value, origin = "provided") {
+  const description = String(value || "").slice(0, 1200);
+  state.query = description.trim();
+  state.details.description = description.trim();
+  setOrigin("request", origin, state.query);
+  setOrigin("description", origin, state.details.description);
+  if ($("#request-input").value !== description) $("#request-input").value = description;
+  $("#request-count").textContent = String(description.length);
+  return state.details.description;
+}
+
 function findServiceMatches(request, origin = "provided") {
   const match = matchServices(request, services);
-  state.query = match.query;
+  syncDescription(match.query, origin);
   state.candidates = match.candidates;
   state.stage = "route";
-  setOrigin("request", origin, match.query);
   addActivity(match.candidates.length ? `Matched the request to ${match.candidates.length} possible service${match.candidates.length === 1 ? "" : "s"}` : "The request needs another clue");
   renderCandidates(match);
   emit();
   return match;
 }
 
-function chooseService(serviceId, origin = "provided") {
+function detectServiceFromDescription(request, { scroll = false } = {}) {
+  const match = findServiceMatches(request, "provided");
+  if (match.suggestedServiceId && !match.needsClarification) {
+    chooseService(match.suggestedServiceId, "inferred", { scroll });
+    $("#detect-status").textContent = `Matched to ${state.selectedService.label}`;
+  } else if (match.candidates.length) {
+    $("#detect-status").textContent = "Choose the closest match below";
+  } else {
+    $("#detect-status").textContent = "Add one more clue about the result you want";
+  }
+  return match;
+}
+
+function chooseService(serviceId, origin = "provided", { scroll = true } = {}) {
   const allowed = state.candidates.some(({ id }) => id === serviceId) || state.selectedService?.id === serviceId;
   if (!allowed) throw new Error("Choose a service from the current matches.");
   const service = services.find(({ id }) => id === serviceId);
@@ -84,18 +112,32 @@ function chooseService(serviceId, origin = "provided") {
     state.details.answers = {};
     for (const key of Object.keys(state.provenance)) if (key.startsWith("answer:")) delete state.provenance[key];
     state.permission = { confirmed: false, version: "", origin: "missing" };
-    addActivity(`Selected ${service.label} and opened its tailored questions`);
+    addActivity(`${origin === "inferred" ? "Suggested" : "Selected"} ${service.label} from the homeowner’s description`);
   }
-  renderSelectedService();
+  renderSelectedService({ scroll });
   emit();
+}
+
+function changeService() {
+  state.selectedService = null;
+  state.stage = "route";
+  state.details.answers = {};
+  for (const key of Object.keys(state.provenance)) if (key === "service" || key.startsWith("answer:")) delete state.provenance[key];
+  state.permission = { confirmed: false, version: "", origin: "missing" };
+  $("#details-panel").hidden = true;
+  $("#review-panel").hidden = true;
+  $("#detect-status").textContent = "Choose a different match below";
+  addActivity("Opened the service choices again");
+  renderCandidates({ candidates: state.candidates, clarification: "Choose the service that best matches the result you want.", multiJobMatches: [] });
+  emit();
+  $("#start-panel").scrollIntoView({ behavior: "smooth", block: "start" });
+  setTimeout(() => $("#request-input").focus({ preventScroll: true }), 350);
 }
 
 function updateDetails(input, origin = "provided") {
   if (!state.selectedService) throw new Error("Choose a service first.");
   if (Object.hasOwn(input, "description")) {
-    state.details.description = String(input.description || "").trim().slice(0, 1200);
-    setOrigin("description", origin, state.details.description);
-    $("#description-input").value = state.details.description;
+    syncDescription(String(input.description || "").trim(), origin);
   }
   if (Object.hasOwn(input, "postcode")) {
     const next = normalisePostcode(input.postcode).slice(0, 10);
@@ -126,14 +168,11 @@ function updateDetails(input, origin = "provided") {
       const value = String(item.answer || "").trim().slice(0, 600);
       state.details.answers[item.question_id] = value;
       setOrigin(`answer:${item.question_id}`, origin, value);
-      const field = document.querySelector(`[data-question-id="${CSS.escape(item.question_id)}"]`);
-      if (field) field.value = value;
-      const originLabelElement = document.querySelector(`[data-question-origin="${CSS.escape(item.question_id)}"]`);
-      if (originLabelElement) originLabelElement.textContent = originLabel(state.provenance[`answer:${item.question_id}`]);
     }
   }
   state.stage = "shape";
   addActivity("Updated the visible job brief");
+  renderQuestions();
   emit();
 }
 
@@ -289,48 +328,81 @@ function renderCandidates(match) {
   const multiple = match.multiJobMatches?.length > 1
     ? `<div class="multi-job"><strong>This may be more than one job.</strong> I found ${match.multiJobMatches.map(({ label }) => escapeHtml(label)).join(" and ")}. For the clearest quotes, build one brief at a time.</div>`
     : "";
-  list.innerHTML = `${multiple}${match.candidates.map((candidate, index) => `
-    <button class="candidate-card" type="button" data-service-id="${escapeHtml(candidate.id)}">
+  const selectedIsCandidate = state.candidates.some(({ id }) => id === state.selectedService?.id);
+  const shownCandidates = state.selectedService && selectedIsCandidate
+    ? match.candidates.filter(({ id }) => id === state.selectedService.id)
+    : match.candidates;
+  list.innerHTML = `${multiple}${shownCandidates.map((candidate, index) => `
+    <button class="candidate-card${state.selectedService?.id === candidate.id ? " selected" : ""}" type="button" data-service-id="${escapeHtml(candidate.id)}">
       <span class="candidate-rank">${index + 1}</span>
-      <span><strong>${escapeHtml(candidate.label)}</strong><small>${escapeHtml(candidate.reason)} · opens the exact Here4Homes page</small></span>
-      <span aria-hidden="true">→</span>
+      <span><strong>${escapeHtml(candidate.label)}</strong><small>${state.selectedService?.id === candidate.id ? `${state.provenance.service === "inferred" ? "Suggested from your description" : "Chosen by you"} · changeable` : `${escapeHtml(candidate.reason)} · opens the exact Here4Homes page`}</small></span>
+      <span aria-hidden="true">${state.selectedService?.id === candidate.id ? "✓" : "→"}</span>
     </button>`).join("")}`;
   list.querySelectorAll("[data-service-id]").forEach((button) => button.addEventListener("click", () => chooseService(button.dataset.serviceId, "provided")));
 }
 
-function renderSelectedService() {
+function renderSelectedService({ scroll = true } = {}) {
   const selected = state.selectedService;
-  $("#details-panel").classList.remove("is-locked");
-  $("#details-locked").hidden = true;
-  $("#details-content").hidden = false;
-  $("#review-panel").classList.remove("is-locked");
-  $("#review-locked").hidden = true;
-  $("#review-content").hidden = false;
+  $("#details-panel").hidden = false;
+  $("#review-panel").hidden = false;
   $("#selected-route").innerHTML = `
     <span class="route-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9l8-6 8 6v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M9 21v-7h6v7"/></svg></span>
-    <div><small>Correct Here4Homes route</small><strong>${escapeHtml(selected.label)}</strong><a href="${escapeHtml(selected.url)}" target="_blank" rel="noopener">${escapeHtml(selected.url)}</a></div>
+    <div><small>${state.provenance.service === "inferred" ? "Suggested Here4Homes route" : "Chosen Here4Homes route"}</small><strong>${escapeHtml(selected.label)}</strong><a href="${escapeHtml(selected.url)}" target="_blank" rel="noopener">${escapeHtml(selected.url)}</a></div>
     <button class="change-route" id="change-route" type="button">Change</button>`;
-  $("#change-route").addEventListener("click", () => $("#start-panel").scrollIntoView({ behavior: "smooth" }));
-  $("#description-input").value = state.details.description || state.query;
-  if (!state.details.description && state.query) {
-    state.details.description = state.query;
-    setOrigin("description", "provided", state.query);
-  }
+  $("#change-route").addEventListener("click", changeService);
+  renderCandidates({ candidates: state.candidates, clarification: "", multiJobMatches: [] });
   renderQuestions();
-  $("#details-panel").scrollIntoView({ behavior: "smooth", block: "start" });
+  if (scroll) $("#details-panel").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
+const capturedFactLabels = {
+  scope: "Work requested",
+  size: "Size or quantity",
+  area: "Area",
+  dimensions: "Dimensions",
+  condition: "Current condition",
+  ground: "Existing ground",
+  material: "Material or style",
+  existing: "Removal or relocation",
+  access: "Access or surroundings",
+  drainage: "Drainage or levels",
+  surfaces: "Rooms and surfaces",
+  finish: "Desired finish",
+  elevations: "Outside walls",
+  problem: "Problem and location",
+  urgency: "Leak or urgency",
+  symptoms: "Fault symptoms",
+  property: "Property details",
+  permissions: "Plans or permissions",
+};
+
 function renderQuestions() {
-  const questions = questionsFor(state.selectedService);
+  const analysis = analyseJobQuestions(state.selectedService, state.details.description, state.details.answers);
+  const captured = analysis.filter(({ resolved }) => resolved);
+  const questions = analysis.filter(({ resolved }) => !resolved).slice(0, 3);
+  $("#captured-details").innerHTML = `
+    <strong>We’re already using your description</strong>
+    <p>${captured.length ? "These useful details will not be asked for again." : "Nothing has been guessed or added. Keep editing the description above whenever you like."}</p>
+    ${captured.length ? `<div class="captured-chips">${captured.map((item) => `<span class="captured-chip"><i>✓</i>${escapeHtml(capturedFactLabels[item.id] || item.label.replace(/\?$/, ""))}</span>`).join("")}</div>` : ""}`;
+  const descriptionReady = calculateReadiness(state).gates.find(({ id }) => id === "description")?.passed;
+  if (questions.length) {
+    $("#question-guidance").innerHTML = `<strong>${descriptionReady ? "Optional details that could help" : "A few details could strengthen the brief"}</strong><p>${descriptionReady ? "Your description is already clear enough to continue. Add any of these only if you know the answer." : "Answering one or two of these, or adding the facts to your description above, may help make the job clearer."}</p>`;
+  } else {
+    $("#question-guidance").innerHTML = "<strong>You’ve covered the useful job details</strong><p>No follow-up questions are needed. Add the practical quote details below when you are ready.</p>";
+  }
   $("#question-fields").innerHTML = questions.map((item) => `
     <div class="field-stack">
-      <label for="question-${escapeHtml(item.id)}"><span>${escapeHtml(item.label)}</span><small data-question-origin="${escapeHtml(item.id)}">${escapeHtml(originLabel(state.provenance[`answer:${item.id}`]))}</small></label>
+      <label for="question-${escapeHtml(item.id)}"><span>${escapeHtml(item.label)}</span><small class="optional-note">Optional</small></label>
       <textarea id="question-${escapeHtml(item.id)}" data-question-id="${escapeHtml(item.id)}" maxlength="600" rows="3" placeholder="${escapeHtml(item.placeholder)}">${escapeHtml(state.details.answers[item.id] || "")}</textarea>
     </div>`).join("");
   $$("[data-question-id]").forEach((field) => field.addEventListener("input", () => {
     state.details.answers[field.dataset.questionId] = field.value;
     setOrigin(`answer:${field.dataset.questionId}`, "provided", field.value.trim());
-    document.querySelector(`[data-question-origin="${CSS.escape(field.dataset.questionId)}"]`).textContent = originLabel(state.provenance[`answer:${field.dataset.questionId}`]);
+    emit();
+  }));
+  $$("[data-question-id]").forEach((field) => field.addEventListener("blur", () => {
+    const minimum = Number(analysis.find(({ id }) => id === field.dataset.questionId)?.minimum || 1);
+    if (field.value.trim().length >= minimum) renderQuestions();
     emit();
   }));
 }
@@ -345,8 +417,7 @@ function originLabel(origin) {
 
 const friendlyReadiness = {
   service: { label: "Choose the kind of work", selector: "#start-panel" },
-  description: { label: "Add a little more detail about the job", selector: "#description-input" },
-  questions: { label: "Answer the remaining job questions", selector: "#question-fields textarea" },
+  description: { label: "Add a little more detail to your description", selector: "#request-input" },
   postcode: { label: "Add and check your postcode", selector: "#postcode-input" },
   timing: { label: "Tell us when you’d like the work to start", selector: "#start-input" },
   budget: { label: "Choose a budget, or say you’re not sure", selector: "#budget-input" },
@@ -362,11 +433,16 @@ function focusReadinessItem(id) {
 
 function renderReview() {
   if (!state.selectedService) return;
-  const questions = questionsFor(state.selectedService);
+  const questionAnalysis = analyseJobQuestions(state.selectedService, state.details.description, state.details.answers);
+  const resolvedQuestions = questionAnalysis.filter(({ resolved }) => resolved);
   const fields = [
     { key: "service", label: "Service page", value: state.selectedService.label },
     { key: "description", label: "Main description", value: state.details.description },
-    ...questions.map((item) => ({ key: `answer:${item.id}`, label: item.label, value: state.details.answers[item.id] })),
+    ...resolvedQuestions.map((item) => ({
+      key: item.answered ? `answer:${item.id}` : "description",
+      label: capturedFactLabels[item.id] || item.label,
+      value: item.answered ? item.answer : "Included in your main description",
+    })),
     { key: "postcode", label: "Postcode", value: state.details.postcode },
     { key: "startDate", label: "Timing", value: optionLabel("startDates", state.details.startDate) },
     { key: "budget", label: "Budget", value: optionLabel("budgets", state.details.budget) },
@@ -386,6 +462,7 @@ function renderReview() {
   $("#readiness-count").textContent = `${passed} of ${total} complete`;
   $("#readiness-progress").style.width = `${Math.round((passed / total) * 100)}%`;
   $(".readiness-progress").setAttribute("aria-valuenow", String(passed));
+  $(".readiness-progress").setAttribute("aria-valuemax", String(total));
 
   if (readiness.ready) {
     $("#readiness-eyebrow").textContent = "All set";
@@ -461,7 +538,8 @@ const controller = {
   findServices: findServiceMatches,
   chooseService,
   updateDetails,
-  getVisibleQuestions: () => questionsFor(state.selectedService).map(({ id, label, placeholder }) => ({ question_id: id, question: label, guidance: placeholder })),
+  getVisibleQuestions: () => suggestedQuestionsFor(state.selectedService, state.details.description, state.details.answers, 3)
+    .map(({ id, label, placeholder, optional }) => ({ question_id: id, question: label, guidance: placeholder, optional })),
   getChoiceOptions: () => ({ budgets: bootstrap.options.budgets, start_dates: bootstrap.options.startDates }),
   checkPostcode,
   setPermission,
@@ -480,19 +558,36 @@ renderAgentSidebar();
 
 $("#request-form").addEventListener("submit", (event) => {
   event.preventDefault();
-  findServiceMatches($("#request-input").value, "provided");
+  clearTimeout(routeDetectionTimer);
+  detectServiceFromDescription($("#request-input").value, { scroll: true });
 });
-$("#request-input").addEventListener("input", (event) => { $("#request-count").textContent = String(event.target.value.length); });
-$$('[data-example]').forEach((button) => button.addEventListener("click", () => {
-  $("#request-input").value = button.dataset.example;
-  $("#request-count").textContent = String(button.dataset.example.length);
-  findServiceMatches(button.dataset.example, "provided");
-}));
-$("#description-input").addEventListener("input", (event) => {
-  state.details.description = event.target.value;
-  setOrigin("description", "provided", event.target.value.trim());
+$("#request-input").addEventListener("input", (event) => {
+  clearTimeout(routeDetectionTimer);
+  const description = syncDescription(event.target.value, "provided");
+  if (state.selectedService) {
+    $("#detect-status").textContent = `Matched to ${state.selectedService.label} · changeable below`;
+    renderQuestions();
+    emit();
+    return;
+  }
+  if (description.length < 10) {
+    $("#detect-status").textContent = "Keep going—we need a little more detail";
+    emit();
+    return;
+  }
+  $("#detect-status").textContent = "Finding the best service…";
   emit();
+  routeDetectionTimer = setTimeout(() => {
+    if (!state.selectedService && $("#request-input").value.trim() === description) {
+      detectServiceFromDescription(description, { scroll: false });
+    }
+  }, 700);
 });
+$$('[data-example]').forEach((button) => button.addEventListener("click", () => {
+  clearTimeout(routeDetectionTimer);
+  syncDescription(button.dataset.example, "provided");
+  detectServiceFromDescription(button.dataset.example, { scroll: true });
+}));
 $("#postcode-input").addEventListener("input", (event) => {
   state.details.postcode = event.target.value;
   state.postcodeCheck = { status: "unchecked", proof: "", message: "" };
