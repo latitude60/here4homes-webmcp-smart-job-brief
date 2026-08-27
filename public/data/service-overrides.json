@@ -1,0 +1,50 @@
+{
+  "artificial-grass": {
+    "aliases": ["artificial lawn", "fake grass", "fake lawn", "synthetic turf", "synthetic grass", "astroturf", "astro turf"],
+    "questions": [
+      {"id": "area", "label": "Roughly how large is the area?", "placeholder": "For example, 6m x 4m or about 25 square metres", "minimum": 3},
+      {"id": "ground", "label": "What is there now, and should it be removed?", "placeholder": "For example, patchy lawn to be lifted and taken away", "minimum": 8},
+      {"id": "access", "label": "How can the installer reach the garden?", "placeholder": "For example, side gate about 80cm wide", "minimum": 5},
+      {"id": "drainage", "label": "Are there any drainage or levelling concerns?", "placeholder": "Say what you know, or write ‘none known’", "minimum": 4}
+    ]
+  },
+  "plaster-skimming": {
+    "aliases": ["skim walls", "skim ceiling", "skim my ceiling", "reskim", "re-skim", "plaster over artex", "smooth walls", "plastering walls"],
+    "questions": [
+      {"id": "surfaces", "label": "Which rooms and surfaces need skimming?", "placeholder": "For example, four walls and ceiling in one bedroom", "minimum": 8},
+      {"id": "condition", "label": "What condition are the existing surfaces in?", "placeholder": "For example, old plaster with hairline cracks; no loose sections", "minimum": 8},
+      {"id": "dimensions", "label": "What are the approximate room or surface dimensions?", "placeholder": "For example, bedroom is about 3m x 3.5m", "minimum": 5},
+      {"id": "finish", "label": "What finish or preparation do you expect?", "placeholder": "For example, smooth and ready for painting", "minimum": 5}
+    ]
+  },
+  "external-rendering": {
+    "aliases": ["render outside", "render exterior", "outside rendering", "render house exterior", "external render"],
+    "questions": [
+      {"id": "elevations", "label": "Which walls or elevations need rendering?", "placeholder": "For example, the rear and one side wall", "minimum": 5},
+      {"id": "area", "label": "What is the approximate area or property size?", "placeholder": "For example, two-storey semi-detached house", "minimum": 5},
+      {"id": "condition", "label": "What is the present surface and condition?", "placeholder": "For example, painted brick with some cracking", "minimum": 8},
+      {"id": "access", "label": "Is access or scaffolding likely to be difficult?", "placeholder": "Say what you know, or write ‘no known issues’", "minimum": 4}
+    ]
+  },
+  "domestic-cleaning": {
+    "aliases": ["house cleaner", "home cleaner", "clean my house", "regular cleaner", "deep clean", "domestic cleaner"]
+  },
+  "garden-maintenance": {
+    "aliases": ["tidy my garden", "garden tidy", "regular gardener", "cut hedge", "weeding", "lawn mowing"]
+  },
+  "bathroom-installation": {
+    "aliases": ["new bathroom", "fit a bathroom", "bathroom refit", "replace bathroom suite", "bathroom renovation"]
+  },
+  "plumber": {
+    "aliases": ["plumber", "general plumbing", "plumbing job"]
+  },
+  "plumbing-repair-and-maintenance": {
+    "aliases": ["leaking tap", "dripping tap", "leaking pipe", "burst pipe", "water leak", "fix toilet", "toilet not flushing", "repair plumbing"]
+  },
+  "bathroom-kitchen-and-wc-plumbing": {
+    "aliases": ["install kitchen tap", "replace kitchen tap", "plumb in sink", "move bathroom pipes", "wc plumbing", "bathroom plumbing"]
+  },
+  "electrician": {
+    "aliases": ["electrician", "electrical work", "new sockets", "replace fuse box", "consumer unit", "rewire"]
+  }
+}

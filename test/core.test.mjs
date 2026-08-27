@@ -1,0 +1,98 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import {
+  calculateReadiness,
+  findServices,
+  isUkPostcode,
+  normalisePostcode,
+  permissionVersion,
+  questionsFor,
+} from "../public/core.js";
+
+const catalog = JSON.parse(await readFile(new URL("../public/data/services.json", import.meta.url), "utf8"));
+const services = catalog.services;
+
+test("generated catalogue contains all 222 unique public routes", () => {
+  assert.equal(catalog.count, 222);
+  assert.equal(new Set(services.map(({ id }) => id)).size, 222);
+  assert.ok(services.every(({ url }) => url.startsWith("https://here4homes.uk/trades/")));
+});
+
+test("plain-language artificial lawn request routes to Artificial Grass", () => {
+  const match = findServices("We want an artificial lawn laid in our muddy back garden", services);
+  assert.equal(match.candidates[0].id, "artificial-grass");
+  assert.equal(match.needsClarification, false);
+  assert.match(match.candidates[0].url, /\/gardeners\/artificial-grass\/$/);
+});
+
+test("a skimming request routes to the exact plaster skimming page", () => {
+  const match = findServices("Please skim the cracked walls and ceiling in our spare bedroom", services);
+  assert.equal(match.candidates[0].id, "plaster-skimming");
+  assert.equal(match.needsClarification, false);
+});
+
+test("generic plastering is not silently guessed", () => {
+  const match = findServices("I need plastering", services);
+  assert.equal(match.needsClarification, true);
+  assert.ok(match.candidates.some(({ id }) => id === "plaster-skimming"));
+  assert.match(match.clarification, /several different jobs/i);
+});
+
+test("a leaking kitchen tap routes to plumbing repair rather than the broad kitchen page", () => {
+  const match = findServices("The kitchen tap keeps leaking and needs repairing", services);
+  assert.equal(match.candidates[0].id, "plumbing-repair-and-maintenance");
+});
+
+test("two distinct jobs are surfaced instead of merged into one quote", () => {
+  const match = findServices("Lay an artificial lawn plus skim our bedroom ceiling", services);
+  assert.ok(match.multiJobMatches.length >= 2);
+  assert.ok(match.multiJobMatches.some(({ id }) => id === "artificial-grass"));
+  assert.ok(match.multiJobMatches.some(({ id }) => id === "plaster-skimming"));
+});
+
+test("UK postcode formatting and validation match the production rules", () => {
+  assert.equal(normalisePostcode("sw1a1aa"), "SW1A 1AA");
+  assert.equal(isUkPostcode("SW1A 1AA"), true);
+  assert.equal(isUkPostcode("12345"), false);
+});
+
+test("readiness needs every detail and explicit versioned permission", () => {
+  const service = services.find(({ id }) => id === "artificial-grass");
+  const answers = Object.fromEntries(questionsFor(service).map(({ id }) => [id, "A clear homeowner-provided answer"]));
+  const state = {
+    selectedService: service,
+    details: {
+      description: "Replace our patchy and muddy back lawn with durable artificial grass suitable for a dog.",
+      answers,
+      postcode: "SW1A 1AA",
+      startDate: "flexible",
+      budget: "not-sure",
+    },
+    postcodeCheck: { status: "local_demo_valid", proof: "signed-proof" },
+    permission: { confirmed: false, version: "" },
+  };
+  const before = calculateReadiness(state);
+  assert.equal(before.ready, false);
+  assert.deepEqual(before.missing.map(({ id }) => id), ["permission"]);
+  state.permission = { confirmed: true, version: permissionVersion };
+  assert.equal(calculateReadiness(state).ready, true);
+});
+
+test("contact details hidden in the brief fail the clarity gate", () => {
+  const service = services.find(({ id }) => id === "artificial-grass");
+  const answers = Object.fromEntries(questionsFor(service).map(({ id }) => [id, "A sufficiently detailed answer"]));
+  const readiness = calculateReadiness({
+    selectedService: service,
+    details: {
+      description: "Please call me on 07123456789 about replacing the muddy lawn with artificial grass.",
+      answers,
+      postcode: "SW1A 1AA",
+      startDate: "flexible",
+      budget: "not-sure",
+    },
+    postcodeCheck: { status: "local_demo_valid", proof: "signed-proof" },
+    permission: { confirmed: true, version: permissionVersion },
+  });
+  assert.equal(readiness.gates.find(({ id }) => id === "description").passed, false);
+});

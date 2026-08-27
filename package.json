@@ -1,0 +1,17 @@
+{
+  "name": "here4homes-smart-job-brief",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A test-only WebMCP experience that turns a homeowner's words into a clear, correctly routed job brief.",
+  "type": "module",
+  "scripts": {
+    "build:catalog": "node tools/build-service-catalog.mjs",
+    "start": "node server/index.mjs",
+    "test": "node --test",
+    "check": "node --check server/index.mjs && node --check public/app.js && node --check public/webmcp.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT"
+}

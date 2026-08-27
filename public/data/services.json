@@ -1,0 +1,2364 @@
+{
+  "version": 1,
+  "count": 222,
+  "services": [
+    {
+      "id": "access-control-and-door-entry",
+      "taxonomy": "electricians",
+      "label": "Access Control & Door Entry Installers",
+      "title": "Access Control & Door Entry Installers Quotes",
+      "url": "https://here4homes.uk/trades/electricians/access-control-and-door-entry/",
+      "summary": "Compare quotes for access control & door entry installers and read practical tips on what to check before choosing a provider for electrical installation, testing, repair and safety work.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "aerial-and-satellite-dish",
+      "taxonomy": "aerial-network",
+      "label": "Aerial & Satellite Installers",
+      "title": "Aerial & Satellite Installers Quotes",
+      "url": "https://here4homes.uk/trades/aerial-network/aerial-and-satellite-dish/",
+      "summary": "Compare quotes for aerial & satellite installers and read practical tips on what to check before choosing a provider for installation, signal, cabling and setup work.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "aerial-networking",
+      "taxonomy": "aerial-network",
+      "label": "Aerials & Networking",
+      "title": "Aerials & Networking Quotes",
+      "url": "https://here4homes.uk/trades/aerial-network/aerial-networking/",
+      "summary": "Compare quotes for aerial network and read practical tips on what to check before choosing a provider for installation, signal, cabling and setup work.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "air-conditioning",
+      "taxonomy": "specialist-tradesmen",
+      "label": "Air Conditioning",
+      "title": "Air Conditioning Quotes",
+      "url": "https://here4homes.uk/trades/specialist-tradesmen/air-conditioning/",
+      "summary": "Compare quotes for air conditioning and read practical tips on what to check before choosing a provider for specialist property work and less common trades.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "appliance-installation",
+      "taxonomy": "handymen",
+      "label": "Appliances",
+      "title": "Appliances Quotes",
+      "url": "https://here4homes.uk/trades/handymen/appliance-installation/",
+      "summary": "Compare quotes for appliances and read practical tips on what to check before choosing a provider for small repairs, odd jobs, fixtures and general maintenance.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "architect",
+      "taxonomy": "architects",
+      "label": "Architects",
+      "title": "Architects Quotes",
+      "url": "https://here4homes.uk/trades/architects/architect/",
+      "summary": "Compare quotes for architects and read practical tips on what to check before choosing a provider for plans, drawings, design advice and planning support.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "artificial-grass",
+      "taxonomy": "gardeners",
+      "label": "Artificial grass",
+      "title": "Artificial grass Quotes",
+      "url": "https://here4homes.uk/trades/gardeners/artificial-grass/",
+      "summary": "Compare quotes for artificial grass and read practical tips on what to check before choosing a provider for garden maintenance, planting, landscaping and outdoor jobs.",
+      "aliases": [
+        "artificial lawn",
+        "fake grass",
+        "fake lawn",
+        "synthetic turf",
+        "synthetic grass",
+        "astroturf",
+        "astro turf"
+      ],
+      "questions": [
+        {
+          "id": "area",
+          "label": "Roughly how large is the area?",
+          "placeholder": "For example, 6m x 4m or about 25 square metres",
+          "minimum": 3
+        },
+        {
+          "id": "ground",
+          "label": "What is there now, and should it be removed?",
+          "placeholder": "For example, patchy lawn to be lifted and taken away",
+          "minimum": 8
+        },
+        {
+          "id": "access",
+          "label": "How can the installer reach the garden?",
+          "placeholder": "For example, side gate about 80cm wide",
+          "minimum": 5
+        },
+        {
+          "id": "drainage",
+          "label": "Are there any drainage or levelling concerns?",
+          "placeholder": "Say what you know, or write ‘none known’",
+          "minimum": 4
+        }
+      ]
+    },
+    {
+      "id": "bathroom",
+      "taxonomy": "bathroom",
+      "label": "Bathroom",
+      "title": "Bathroom Quotes",
+      "url": "https://here4homes.uk/trades/bathroom/bathroom/",
+      "summary": "Compare quotes for bathroom and read practical tips on what to check before choosing a provider for bathroom repairs, fitting, plumbing, tiling and design.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "bathroom-design",
+      "taxonomy": "bathroom",
+      "label": "Bathroom Designers",
+      "title": "Bathroom Designers Quotes",
+      "url": "https://here4homes.uk/trades/bathroom/bathroom-design/",
+      "summary": "Compare quotes for bathroom designers and read practical tips on what to check before choosing a provider for bathroom repairs, fitting, plumbing, tiling and design.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "bathroom-installation",
+      "taxonomy": "bathroom",
+      "label": "Bathroom Installation",
+      "title": "Bathroom Installation Quotes",
+      "url": "https://here4homes.uk/trades/bathroom/bathroom-installation/",
+      "summary": "Compare quotes for bathroom installation and read practical tips on what to check before choosing a provider for bathroom repairs, fitting, plumbing, tiling and design.",
+      "aliases": [
+        "new bathroom",
+        "fit a bathroom",
+        "bathroom refit",
+        "replace bathroom suite",
+        "bathroom renovation"
+      ],
+      "questions": []
+    },
+    {
+      "id": "complete-bathroom-refurbishment",
+      "taxonomy": "bathroom",
+      "label": "Bathroom Refurbishment",
+      "title": "Bathroom Refurbishment Quotes",
+      "url": "https://here4homes.uk/trades/bathroom/complete-bathroom-refurbishment/",
+      "summary": "Compare quotes for bathroom refurbishment and read practical tips on what to check before choosing a provider for bathroom repairs, fitting, plumbing, tiling and design.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "bathroom-repair",
+      "taxonomy": "bathroom",
+      "label": "Bathroom Repair",
+      "title": "Bathroom Repair Quotes",
+      "url": "https://here4homes.uk/trades/bathroom/bathroom-repair/",
+      "summary": "Compare quotes for bathroom repair and read practical tips on what to check before choosing a provider for bathroom repairs, fitting, plumbing, tiling and design.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "bathroom-kitchen-and-wc-plumbing",
+      "taxonomy": "plumbers",
+      "label": "Bathroom, Kitchen & WC Plumbers",
+      "title": "Bathroom, Kitchen & WC Plumbers Quotes",
+      "url": "https://here4homes.uk/trades/plumbers/bathroom-kitchen-and-wc-plumbing/",
+      "summary": "Compare quotes for bathroom, kitchen & wc plumbers and read practical tips on what to check before choosing a provider for plumbing repairs, installations and maintenance.",
+      "aliases": [
+        "install kitchen tap",
+        "replace kitchen tap",
+        "plumb in sink",
+        "move bathroom pipes",
+        "wc plumbing",
+        "bathroom plumbing"
+      ],
+      "questions": []
+    },
+    {
+      "id": "bespoke-furniture-design-and-build",
+      "taxonomy": "carpenters-and-joiners",
+      "label": "Bespoke Furniture Designers & Builders",
+      "title": "Bespoke Furniture Designers & Builders Quotes",
+      "url": "https://here4homes.uk/trades/carpenters-and-joiners/bespoke-furniture-design-and-build/",
+      "summary": "Compare quotes for bespoke furniture designers & builders and read practical tips on what to check before choosing a provider for woodwork, fitting, repairs and bespoke joinery.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "bespoke-kitchen-furniture",
+      "taxonomy": "kitchen",
+      "label": "Bespoke Kitchen Furniture",
+      "title": "Bespoke Kitchen Furniture Quotes",
+      "url": "https://here4homes.uk/trades/kitchen/bespoke-kitchen-furniture/",
+      "summary": "Compare quotes for bespoke kitchen furniture and read practical tips on what to check before choosing a provider for kitchen fitting, repairs, worktops and related trades.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "blind-installation",
+      "taxonomy": "handymen",
+      "label": "Blinds",
+      "title": "Blinds Quotes",
+      "url": "https://here4homes.uk/trades/handymen/blind-installation/",
+      "summary": "Compare quotes for blinds and read practical tips on what to check before choosing a provider for small repairs, odd jobs, fixtures and general maintenance.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "paving",
+      "taxonomy": "gardeners",
+      "label": "Brick & Block Paving",
+      "title": "Brick & Block Paving Quotes",
+      "url": "https://here4homes.uk/trades/gardeners/paving/",
+      "summary": "Compare quotes for brick & block paving and read practical tips on what to check before choosing a provider for garden maintenance, planting, landscaping and outdoor jobs.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "brick-and-stone-cleaning",
+      "taxonomy": "stoneworkers-and-stonemasons",
+      "label": "Brick & Stone Cleaners",
+      "title": "Brick & Stone Cleaners Quotes",
+      "url": "https://here4homes.uk/trades/stoneworkers-and-stonemasons/brick-and-stone-cleaning/",
+      "summary": "Compare quotes for brick & stone cleaners and read practical tips on what to check before choosing a provider for stonework, masonry repair and specialist finishes.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "bricklayer",
+      "taxonomy": "bricklayers",
+      "label": "Bricklayers",
+      "title": "Bricklayers Quotes",
+      "url": "https://here4homes.uk/trades/bricklayers/bricklayer/",
+      "summary": "Compare quotes for bricklayers and read practical tips on what to check before choosing a provider for brickwork, blockwork, walls and structural masonry.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "builder",
+      "taxonomy": "builders",
+      "label": "Builders",
+      "title": "Builders Quotes",
+      "url": "https://here4homes.uk/trades/builders/builder/",
+      "summary": "Compare quotes for builders and read practical tips on what to check before choosing a provider for building, renovation, repair and improvement work.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "burglar-repairs",
+      "taxonomy": "locksmiths",
+      "label": "Burglar Repairs",
+      "title": "Burglar Repairs Quotes",
+      "url": "https://here4homes.uk/trades/locksmiths/burglar-repairs/",
+      "summary": "Compare quotes for burglar repairs and read practical tips on what to check before choosing a provider for locks, keys, access and door security.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "burglar-security-and-intruder-alarm",
+      "taxonomy": "security",
+      "label": "Burglar, Security & Intruder Alarm",
+      "title": "Burglar, Security & Intruder Alarm Quotes",
+      "url": "https://here4homes.uk/trades/security/burglar-security-and-intruder-alarm/",
+      "summary": "Compare quotes for burglar, security & intruder alarm and read practical tips on what to check before choosing a provider for alarms, CCTV, gates, locks and access control.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "carpenter-and-joiner",
+      "taxonomy": "carpenters-and-joiners",
+      "label": "Carpenters & Joiners",
+      "title": "Carpenters & Joiners Quotes",
+      "url": "https://here4homes.uk/trades/carpenters-and-joiners/carpenter-and-joiner/",
+      "summary": "Compare quotes for carpenters & joiners and read practical tips on what to check before choosing a provider for woodwork, fitting, repairs and bespoke joinery.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "carpet-cleaning",
+      "taxonomy": "cleaners",
+      "label": "Carpet Cleaners",
+      "title": "Carpet Cleaners Quotes",
+      "url": "https://here4homes.uk/trades/cleaners/carpet-cleaning/",
+      "summary": "Compare quotes for carpet cleaners and read practical tips on what to check before choosing a provider for domestic, specialist and end-of-tenancy cleaning.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "carpet-laying",
+      "taxonomy": "flooring",
+      "label": "Carpet Fitters",
+      "title": "Carpet Fitters Quotes",
+      "url": "https://here4homes.uk/trades/flooring/carpet-laying/",
+      "summary": "Compare quotes for carpet fitters and read practical tips on what to check before choosing a provider for floor fitting, repair, sanding and finishing.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "cctv",
+      "taxonomy": "security",
+      "label": "CCTV Specialists",
+      "title": "CCTV Specialists Quotes",
+      "url": "https://here4homes.uk/trades/security/cctv/",
+      "summary": "Compare quotes for cctv specialists and read practical tips on what to check before choosing a provider for alarms, CCTV, gates, locks and access control.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "cellar-and-basement-conversion",
+      "taxonomy": "builders",
+      "label": "Cellar & Basement",
+      "title": "Cellar & Basement Quotes",
+      "url": "https://here4homes.uk/trades/builders/cellar-and-basement-conversion/",
+      "summary": "Compare quotes for cellar & basement and read practical tips on what to check before choosing a provider for building, renovation, repair and improvement work.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "central-heating-installation",
+      "taxonomy": "heating-engineers",
+      "label": "Central Heating Installation",
+      "title": "Central Heating Installation Quotes",
+      "url": "https://here4homes.uk/trades/heating-engineers/central-heating-installation/",
+      "summary": "Compare quotes for central heating installation and read practical tips on what to check before choosing a provider for heating, boilers, radiators and hot water systems.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "chimney-building-and-repair",
+      "taxonomy": "builders",
+      "label": "Chimney Builders & Repairers",
+      "title": "Chimney Builders & Repairers Quotes",
+      "url": "https://here4homes.uk/trades/builders/chimney-building-and-repair/",
+      "summary": "Compare quotes for chimney builders & repairers and read practical tips on what to check before choosing a provider for building, renovation, repair and improvement work.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "cleaner",
+      "taxonomy": "cleaners",
+      "label": "Cleaners",
+      "title": "Cleaners Quotes",
+      "url": "https://here4homes.uk/trades/cleaners/cleaner/",
+      "summary": "Compare quotes for cleaners and read practical tips on what to check before choosing a provider for domestic, specialist and end-of-tenancy cleaning.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "commercial-cleaning",
+      "taxonomy": "cleaners",
+      "label": "Commercial Cleaners",
+      "title": "Commercial Cleaners Quotes",
+      "url": "https://here4homes.uk/trades/cleaners/commercial-cleaning/",
+      "summary": "Compare quotes for commercial cleaners and read practical tips on what to check before choosing a provider for domestic, specialist and end-of-tenancy cleaning.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "commercial-pest-controllers",
+      "taxonomy": "pest-control",
+      "label": "Commercial Pest Contollers",
+      "title": "Commercial Pest Contollers Quotes",
+      "url": "https://here4homes.uk/trades/pest-control/commercial-pest-controllers/",
+      "summary": "Compare quotes for commercial pest contollers and read practical tips on what to check before choosing a provider for pest inspection, treatment and prevention.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "commercial-removal-companies",
+      "taxonomy": "removals",
+      "label": "Commercial Removals",
+      "title": "Commercial Removals Quotes",
+      "url": "https://here4homes.uk/trades/removals/commercial-removal-companies/",
+      "summary": "Compare quotes for commercial removals and read practical tips on what to check before choosing a provider for moving, surveying, packing and property services.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "conservatory",
+      "taxonomy": "windows-and-conservatories",
+      "label": "Conservatory",
+      "title": "Conservatory Quotes",
+      "url": "https://here4homes.uk/trades/windows-and-conservatories/conservatory/",
+      "summary": "Compare quotes for conservatory and read practical tips on what to check before choosing a provider for windows, doors, glazing and conservatory work.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "conservatory-cleaning",
+      "taxonomy": "cleaners",
+      "label": "Conservatory Cleaning",
+      "title": "Conservatory Cleaning Quotes",
+      "url": "https://here4homes.uk/trades/cleaners/conservatory-cleaning/",
+      "summary": "Compare quotes for conservatory cleaning and read practical tips on what to check before choosing a provider for domestic, specialist and end-of-tenancy cleaning.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "conveyancer",
+      "taxonomy": "removals",
+      "label": "Conveyancer",
+      "title": "Conveyancer Quotes",
+      "url": "https://here4homes.uk/trades/removals/conveyancer/",
+      "summary": "Compare quotes for conveyancer and read practical tips on what to check before choosing a provider for moving, surveying, packing and property services.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "handymen-curtains-shelving",
+      "taxonomy": "handymen",
+      "label": "Curtain rails and shelving",
+      "title": "Curtain rails and shelving Quotes",
+      "url": "https://here4homes.uk/trades/handymen/handymen-curtains-shelving/",
+      "summary": "Compare quotes for curtain rails and shelving and read practical tips on what to check before choosing a provider for small repairs, odd jobs, fixtures and general maintenance.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "damp-proofing",
+      "taxonomy": "specialist-tradesmen",
+      "label": "Damp Proofing",
+      "title": "Damp Proofing Quotes",
+      "url": "https://here4homes.uk/trades/specialist-tradesmen/damp-proofing/",
+      "summary": "Compare quotes for damp proofing and read practical tips on what to check before choosing a provider for specialist property work and less common trades.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "decorative-cornicing-and-plasterwork",
+      "taxonomy": "plasterers-and-renderers",
+      "label": "Decorative Cornicing & Plasterworkers",
+      "title": "Decorative Cornicing & Plasterworkers Quotes",
+      "url": "https://here4homes.uk/trades/plasterers-and-renderers/decorative-cornicing-and-plasterwork/",
+      "summary": "Compare quotes for decorative cornicing & plasterworkers and read practical tips on what to check before choosing a provider for plastering, skimming, rendering and finishing.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "decorative-glazing",
+      "taxonomy": "windows-and-conservatories",
+      "label": "Decorative Glazing",
+      "title": "Decorative Glazing Quotes",
+      "url": "https://here4homes.uk/trades/windows-and-conservatories/decorative-glazing/",
+      "summary": "Compare quotes for decorative glazing and read practical tips on what to check before choosing a provider for windows, doors, glazing and conservatory work.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "decorative-ironmongery-and-metalwork",
+      "taxonomy": "metalworker",
+      "label": "Decorative Ironmongers & Metalworkers",
+      "title": "Decorative Ironmongers & Metalworkers Quotes",
+      "url": "https://here4homes.uk/trades/metalworker/decorative-ironmongery-and-metalwork/",
+      "summary": "Compare quotes for decorative ironmongers & metalworkers and read practical tips on what to check before choosing a provider for metal fabrication, gates, railings and repairs.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "demolition",
+      "taxonomy": "specialist-tradesmen",
+      "label": "Demolition",
+      "title": "Demolition Quotes",
+      "url": "https://here4homes.uk/trades/specialist-tradesmen/demolition/",
+      "summary": "Compare quotes for demolition and read practical tips on what to check before choosing a provider for specialist property work and less common trades.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "digital-home-network",
+      "taxonomy": "aerial-network",
+      "label": "Digital Home Network",
+      "title": "Digital Home Network Quotes",
+      "url": "https://here4homes.uk/trades/aerial-network/digital-home-network/",
+      "summary": "Compare quotes for digital home network and read practical tips on what to check before choosing a provider for installation, signal, cabling and setup work.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "disabled-access-and-mobility-service",
+      "taxonomy": "specialist-tradesmen",
+      "label": "Disabled Access & Mobility Service",
+      "title": "Disabled Access & Mobility Service Quotes",
+      "url": "https://here4homes.uk/trades/specialist-tradesmen/disabled-access-and-mobility-service/",
+      "summary": "Compare quotes for disabled access & mobility service and read practical tips on what to check before choosing a provider for specialist property work and less common trades.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "domestic-house-cleaning",
+      "taxonomy": "cleaners",
+      "label": "Domestic House Cleaners",
+      "title": "Domestic House Cleaners Quotes",
+      "url": "https://here4homes.uk/trades/cleaners/domestic-house-cleaning/",
+      "summary": "Compare quotes for domestic house cleaners and read practical tips on what to check before choosing a provider for domestic, specialist and end-of-tenancy cleaning.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "door-replacement",
+      "taxonomy": "locksmiths",
+      "label": "Door Fitters",
+      "title": "Door Fitters Quotes",
+      "url": "https://here4homes.uk/trades/locksmiths/door-replacement/",
+      "summary": "Compare quotes for door fitters and read practical tips on what to check before choosing a provider for locks, keys, access and door security.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "door-opening",
+      "taxonomy": "locksmiths",
+      "label": "Door Opening",
+      "title": "Door Opening Quotes",
+      "url": "https://here4homes.uk/trades/locksmiths/door-opening/",
+      "summary": "Compare quotes for door opening and read practical tips on what to check before choosing a provider for locks, keys, access and door security.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "drainage",
+      "taxonomy": "drainage",
+      "label": "Drainage",
+      "title": "Drainage Quotes",
+      "url": "https://here4homes.uk/trades/drainage/drainage/",
+      "summary": "Compare quotes for drainage and read practical tips on what to check before choosing a provider for drain clearing, investigation and repair work.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "drains-and-sewerage",
+      "taxonomy": "drainage",
+      "label": "Drains & Sewerage",
+      "title": "Drains & Sewerage Quotes",
+      "url": "https://here4homes.uk/trades/drainage/drains-and-sewerage/",
+      "summary": "Compare quotes for drains & sewerage and read practical tips on what to check before choosing a provider for drain clearing, investigation and repair work.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "draught-proofing",
+      "taxonomy": "handymen",
+      "label": "Draught Proofing",
+      "title": "Draught Proofing Quotes",
+      "url": "https://here4homes.uk/trades/handymen/draught-proofing/",
+      "summary": "Compare quotes for draught proofing and read practical tips on what to check before choosing a provider for small repairs, odd jobs, fixtures and general maintenance.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "driveway",
+      "taxonomy": "driveway",
+      "label": "Driveway",
+      "title": "Driveway Quotes",
+      "url": "https://here4homes.uk/trades/driveway/driveway/",
+      "summary": "Compare quotes for driveway and read practical tips on what to check before choosing a provider for driveway installation, repair and surfacing.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "electric-boiler",
+      "taxonomy": "heating-engineers",
+      "label": "Electric Boiler",
+      "title": "Electric Boiler Quotes",
+      "url": "https://here4homes.uk/trades/heating-engineers/electric-boiler/",
+      "summary": "Compare quotes for electric boiler and read practical tips on what to check before choosing a provider for heating, boilers, radiators and hot water systems.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "electric-car-charging",
+      "taxonomy": "electricians",
+      "label": "Electric Car Charging",
+      "title": "Electric Car Charging Quotes",
+      "url": "https://here4homes.uk/trades/electricians/electric-car-charging/",
+      "summary": "Compare quotes for electric car charging and read practical tips on what to check before choosing a provider for electrical installation, testing, repair and safety work.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "electric-cooker-installation",
+      "taxonomy": "electricians",
+      "label": "Electric Cooker Installation",
+      "title": "Electric Cooker Installation Quotes",
+      "url": "https://here4homes.uk/trades/electricians/electric-cooker-installation/",
+      "summary": "Compare quotes for electric cooker installation and read practical tips on what to check before choosing a provider for electrical installation, testing, repair and safety work.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "electric-fire-installation",
+      "taxonomy": "electricians",
+      "label": "Electric Fire Installation",
+      "title": "Electric Fire Installation Quotes",
+      "url": "https://here4homes.uk/trades/electricians/electric-fire-installation/",
+      "summary": "Compare quotes for electric fire installation and read practical tips on what to check before choosing a provider for electrical installation, testing, repair and safety work.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "electric-shower-installation",
+      "taxonomy": "electricians",
+      "label": "Electric Shower Installation",
+      "title": "Electric Shower Installation Quotes",
+      "url": "https://here4homes.uk/trades/electricians/electric-shower-installation/",
+      "summary": "Compare quotes for electric shower installation and read practical tips on what to check before choosing a provider for electrical installation, testing, repair and safety work.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "electrical-inspecting-and-testing",
+      "taxonomy": "electricians",
+      "label": "Electrical Inspecters & Testers",
+      "title": "Electrical Inspecters & Testers Quotes",
+      "url": "https://here4homes.uk/trades/electricians/electrical-inspecting-and-testing/",
+      "summary": "Compare quotes for electrical inspecters & testers and read practical tips on what to check before choosing a provider for electrical installation, testing, repair and safety work.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "electrician",
+      "taxonomy": "electricians",
+      "label": "Electricians",
+      "title": "Electricians Quotes",
+      "url": "https://here4homes.uk/trades/electricians/electrician/",
+      "summary": "Compare quotes for electricians and read practical tips on what to check before choosing a provider for electrical installation, testing, repair and safety work.",
+      "aliases": [
+        "electrician",
+        "electrical work",
+        "new sockets",
+        "replace fuse box",
+        "consumer unit",
+        "rewire"
+      ],
+      "questions": []
+    },
+    {
+      "id": "emergency-locksmith",
+      "taxonomy": "locksmiths",
+      "label": "Emergency Locksmiths",
+      "title": "Emergency Locksmiths Quotes",
+      "url": "https://here4homes.uk/trades/locksmiths/emergency-locksmith/",
+      "summary": "Compare quotes for emergency locksmiths and read practical tips on what to check before choosing a provider for locks, keys, access and door security.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "extension",
+      "taxonomy": "builders",
+      "label": "Extension",
+      "title": "Extension Quotes",
+      "url": "https://here4homes.uk/trades/builders/extension/",
+      "summary": "Compare quotes for extension and read practical tips on what to check before choosing a provider for building, renovation, repair and improvement work.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "external-painting-wall",
+      "taxonomy": "painters-and-decorators",
+      "label": "External Painters",
+      "title": "External Painters Quotes",
+      "url": "https://here4homes.uk/trades/painters-and-decorators/external-painting-wall/",
+      "summary": "Compare quotes for external painters and read practical tips on what to check before choosing a provider for interior and exterior painting, decorating and finishes.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "external-rendering",
+      "taxonomy": "plasterers-and-renderers",
+      "label": "External Renderers",
+      "title": "External Renderers Quotes",
+      "url": "https://here4homes.uk/trades/plasterers-and-renderers/external-rendering/",
+      "summary": "Compare quotes for external renderers and read practical tips on what to check before choosing a provider for plastering, skimming, rendering and finishing.",
+      "aliases": [
+        "render outside",
+        "render exterior",
+        "outside rendering",
+        "render house exterior",
+        "external render"
+      ],
+      "questions": [
+        {
+          "id": "elevations",
+          "label": "Which walls or elevations need rendering?",
+          "placeholder": "For example, the rear and one side wall",
+          "minimum": 5
+        },
+        {
+          "id": "area",
+          "label": "What is the approximate area or property size?",
+          "placeholder": "For example, two-storey semi-detached house",
+          "minimum": 5
+        },
+        {
+          "id": "condition",
+          "label": "What is the present surface and condition?",
+          "placeholder": "For example, painted brick with some cracking",
+          "minimum": 8
+        },
+        {
+          "id": "access",
+          "label": "Is access or scaffolding likely to be difficult?",
+          "placeholder": "Say what you know, or write ‘no known issues’",
+          "minimum": 4
+        }
+      ]
+    },
+    {
+      "id": "external-tiling",
+      "taxonomy": "tilers",
+      "label": "External Tilers",
+      "title": "External Tilers Quotes",
+      "url": "https://here4homes.uk/trades/tilers/external-tiling/",
+      "summary": "Compare quotes for external tilers and read practical tips on what to check before choosing a provider for wall and floor tiling, preparation and finishing.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "external-painting-windows-and-door",
+      "taxonomy": "painters-and-decorators",
+      "label": "External Windows & Doors",
+      "title": "External Windows & Doors Quotes",
+      "url": "https://here4homes.uk/trades/painters-and-decorators/external-painting-windows-and-door/",
+      "summary": "Compare quotes for external windows & doors and read practical tips on what to check before choosing a provider for interior and exterior painting, decorating and finishes.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "fascias-and-soffits-and-cladding",
+      "taxonomy": "carpenters-and-joiners",
+      "label": "Fascias, Soffits & Cladding",
+      "title": "Fascias, Soffits & Cladding Quotes",
+      "url": "https://here4homes.uk/trades/carpenters-and-joiners/fascias-and-soffits-and-cladding/",
+      "summary": "Compare quotes for fascias, soffits & cladding and read practical tips on what to check before choosing a provider for woodwork, fitting, repairs and bespoke joinery.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "fascias-and-soffits-and-cladding-upvc",
+      "taxonomy": "roofers",
+      "label": "Fascias, Soffits & Cladding – uPVC",
+      "title": "Fascias, Soffits & Cladding – uPVC Quotes",
+      "url": "https://here4homes.uk/trades/roofers/fascias-and-soffits-and-cladding-upvc/",
+      "summary": "Compare quotes for fascias, soffits & cladding – upvc and read practical tips on what to check before choosing a provider for roof repairs, gutters, flashing and roof coverings.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "fencing-and-gates",
+      "taxonomy": "gardeners",
+      "label": "Fencing Companies",
+      "title": "Fencing Companies Quotes",
+      "url": "https://here4homes.uk/trades/gardeners/fencing-and-gates/",
+      "summary": "Compare quotes for fencing companies and read practical tips on what to check before choosing a provider for garden maintenance, planting, landscaping and outdoor jobs.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "fire-alarm-system",
+      "taxonomy": "security",
+      "label": "Fire Alarm System",
+      "title": "Fire Alarm System Quotes",
+      "url": "https://here4homes.uk/trades/security/fire-alarm-system/",
+      "summary": "Compare quotes for fire alarm system and read practical tips on what to check before choosing a provider for alarms, CCTV, gates, locks and access control.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "fireplace",
+      "taxonomy": "specialist-tradesmen",
+      "label": "Fireplace",
+      "title": "Fireplace Quotes",
+      "url": "https://here4homes.uk/trades/specialist-tradesmen/fireplace/",
+      "summary": "Compare quotes for fireplace and read practical tips on what to check before choosing a provider for specialist property work and less common trades.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "fitted-bedroom",
+      "taxonomy": "carpenters-and-joiners",
+      "label": "Fitted Bedroom",
+      "title": "Fitted Bedroom Quotes",
+      "url": "https://here4homes.uk/trades/carpenters-and-joiners/fitted-bedroom/",
+      "summary": "Compare quotes for fitted bedroom and read practical tips on what to check before choosing a provider for woodwork, fitting, repairs and bespoke joinery.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "general-fitted-furniture",
+      "taxonomy": "carpenters-and-joiners",
+      "label": "Fitted Furniture",
+      "title": "Fitted Furniture Quotes",
+      "url": "https://here4homes.uk/trades/carpenters-and-joiners/general-fitted-furniture/",
+      "summary": "Compare quotes for fitted furniture and read practical tips on what to check before choosing a provider for woodwork, fitting, repairs and bespoke joinery.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "flat-pack-furniture-assembly",
+      "taxonomy": "handymen",
+      "label": "Flat Pack Furniture Builders",
+      "title": "Flat Pack Furniture Builders Quotes",
+      "url": "https://here4homes.uk/trades/handymen/flat-pack-furniture-assembly/",
+      "summary": "Compare quotes for flat pack furniture builders and read practical tips on what to check before choosing a provider for small repairs, odd jobs, fixtures and general maintenance.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "flat-pack-house",
+      "taxonomy": "builders",
+      "label": "Flat Pack House",
+      "title": "Flat Pack House Quotes",
+      "url": "https://here4homes.uk/trades/builders/flat-pack-house/",
+      "summary": "Compare quotes for flat pack house and read practical tips on what to check before choosing a provider for building, renovation, repair and improvement work.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "flat-roof",
+      "taxonomy": "roofers",
+      "label": "Flat Roofers",
+      "title": "Flat Roofers Quotes",
+      "url": "https://here4homes.uk/trades/roofers/flat-roof/",
+      "summary": "Compare quotes for flat roofers and read practical tips on what to check before choosing a provider for roof repairs, gutters, flashing and roof coverings.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "floor-sanding",
+      "taxonomy": "flooring",
+      "label": "Floor sanding",
+      "title": "Floor sanding Quotes",
+      "url": "https://here4homes.uk/trades/flooring/floor-sanding/",
+      "summary": "Compare quotes for floor sanding and read practical tips on what to check before choosing a provider for floor fitting, repair, sanding and finishing.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "floor-sanding-and-finishing",
+      "taxonomy": "flooring",
+      "label": "Floor Sanding & Finishing",
+      "title": "Floor Sanding & Finishing Quotes",
+      "url": "https://here4homes.uk/trades/flooring/floor-sanding-and-finishing/",
+      "summary": "Compare quotes for floor sanding & finishing and read practical tips on what to check before choosing a provider for floor fitting, repair, sanding and finishing.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "floor-tiling",
+      "taxonomy": "flooring",
+      "label": "Floor Tilers",
+      "title": "Floor Tilers Quotes",
+      "url": "https://here4homes.uk/trades/flooring/floor-tiling/",
+      "summary": "Compare quotes for floor tilers and read practical tips on what to check before choosing a provider for floor fitting, repair, sanding and finishing.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "flooring",
+      "taxonomy": "flooring",
+      "label": "Flooring",
+      "title": "Flooring Quotes",
+      "url": "https://here4homes.uk/trades/flooring/flooring/",
+      "summary": "Compare quotes for flooring and read practical tips on what to check before choosing a provider for floor fitting, repair, sanding and finishing.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "foundation-raising",
+      "taxonomy": "builders",
+      "label": "Foundation Raising",
+      "title": "Foundation Raising Quotes",
+      "url": "https://here4homes.uk/trades/builders/foundation-raising/",
+      "summary": "Compare quotes for foundation raising and read practical tips on what to check before choosing a provider for building, renovation, repair and improvement work.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "garage-and-outbuilding-construction",
+      "taxonomy": "builders",
+      "label": "Garage & Outbuilding",
+      "title": "Garage & Outbuilding Quotes",
+      "url": "https://here4homes.uk/trades/builders/garage-and-outbuilding-construction/",
+      "summary": "Compare quotes for garage & outbuilding and read practical tips on what to check before choosing a provider for building, renovation, repair and improvement work.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "garage-conversion",
+      "taxonomy": "builders",
+      "label": "Garage Conversion",
+      "title": "Garage Conversion Quotes",
+      "url": "https://here4homes.uk/trades/builders/garage-conversion/",
+      "summary": "Compare quotes for garage conversion and read practical tips on what to check before choosing a provider for building, renovation, repair and improvement work.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "garage-door",
+      "taxonomy": "security",
+      "label": "Garage Door",
+      "title": "Garage Door Quotes",
+      "url": "https://here4homes.uk/trades/security/garage-door/",
+      "summary": "Compare quotes for garage door and read practical tips on what to check before choosing a provider for alarms, CCTV, gates, locks and access control.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "garden-clearance",
+      "taxonomy": "gardeners",
+      "label": "Garden Clearers",
+      "title": "Garden Clearers Quotes",
+      "url": "https://here4homes.uk/trades/gardeners/garden-clearance/",
+      "summary": "Compare quotes for garden clearers and read practical tips on what to check before choosing a provider for garden maintenance, planting, landscaping and outdoor jobs.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "garden-design",
+      "taxonomy": "gardeners",
+      "label": "Garden Designs",
+      "title": "Garden Designs Quotes",
+      "url": "https://here4homes.uk/trades/gardeners/garden-design/",
+      "summary": "Compare quotes for garden designs and read practical tips on what to check before choosing a provider for garden maintenance, planting, landscaping and outdoor jobs.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "hard-landscaping",
+      "taxonomy": "gardeners",
+      "label": "Garden Landscaping",
+      "title": "Garden Landscaping Quotes",
+      "url": "https://here4homes.uk/trades/gardeners/hard-landscaping/",
+      "summary": "Compare quotes for garden landscaping and read practical tips on what to check before choosing a provider for garden maintenance, planting, landscaping and outdoor jobs.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "garden-maintenance",
+      "taxonomy": "gardeners",
+      "label": "Garden Maintainers",
+      "title": "Garden Maintainers Quotes",
+      "url": "https://here4homes.uk/trades/gardeners/garden-maintenance/",
+      "summary": "Compare quotes for garden maintainers and read practical tips on what to check before choosing a provider for garden maintenance, planting, landscaping and outdoor jobs.",
+      "aliases": [
+        "tidy my garden",
+        "garden tidy",
+        "regular gardener",
+        "cut hedge",
+        "weeding",
+        "lawn mowing"
+      ],
+      "questions": []
+    },
+    {
+      "id": "garden-shed-and-playhouse",
+      "taxonomy": "gardeners",
+      "label": "Garden Shed & Playhouse Builders",
+      "title": "Garden Shed & Playhouse Builders Quotes",
+      "url": "https://here4homes.uk/trades/gardeners/garden-shed-and-playhouse/",
+      "summary": "Compare quotes for garden shed & playhouse builders and read practical tips on what to check before choosing a provider for garden maintenance, planting, landscaping and outdoor jobs.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "garden-wall",
+      "taxonomy": "gardeners",
+      "label": "Garden Wall Builders",
+      "title": "Garden Wall Builders Quotes",
+      "url": "https://here4homes.uk/trades/gardeners/garden-wall/",
+      "summary": "Compare quotes for garden wall builders and read practical tips on what to check before choosing a provider for garden maintenance, planting, landscaping and outdoor jobs.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "gardener",
+      "taxonomy": "gardeners",
+      "label": "Gardeners",
+      "title": "Gardeners Quotes",
+      "url": "https://here4homes.uk/trades/gardeners/gardener/",
+      "summary": "Compare quotes for gardeners and read practical tips on what to check before choosing a provider for garden maintenance, planting, landscaping and outdoor jobs.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "gas-boiler",
+      "taxonomy": "heating-engineers",
+      "label": "Gas Boiler",
+      "title": "Gas Boiler Quotes",
+      "url": "https://here4homes.uk/trades/heating-engineers/gas-boiler/",
+      "summary": "Compare quotes for gas boiler and read practical tips on what to check before choosing a provider for heating, boilers, radiators and hot water systems.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "gas-fire",
+      "taxonomy": "heating-engineers",
+      "label": "Gas Fire",
+      "title": "Gas Fire Quotes",
+      "url": "https://here4homes.uk/trades/heating-engineers/gas-fire/",
+      "summary": "Compare quotes for gas fire and read practical tips on what to check before choosing a provider for heating, boilers, radiators and hot water systems.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "gas-ovens-and-hob",
+      "taxonomy": "heating-engineers",
+      "label": "Gas Ovens & Hob",
+      "title": "Gas Ovens & Hob Quotes",
+      "url": "https://here4homes.uk/trades/heating-engineers/gas-ovens-and-hob/",
+      "summary": "Compare quotes for gas ovens & hob and read practical tips on what to check before choosing a provider for heating, boilers, radiators and hot water systems.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "general-maintenance",
+      "taxonomy": "handymen",
+      "label": "General Maintainers",
+      "title": "General Maintainers Quotes",
+      "url": "https://here4homes.uk/trades/handymen/general-maintenance/",
+      "summary": "Compare quotes for general maintainers and read practical tips on what to check before choosing a provider for small repairs, odd jobs, fixtures and general maintenance.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "glazing-double-and-single",
+      "taxonomy": "windows-and-conservatories",
+      "label": "Glazing – Double & Single Fitters",
+      "title": "Glazing – Double & Single Fitters Quotes",
+      "url": "https://here4homes.uk/trades/windows-and-conservatories/glazing-double-and-single/",
+      "summary": "Compare quotes for glazing – double & single fitters and read practical tips on what to check before choosing a provider for windows, doors, glazing and conservatory work.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "gravel-and-chipping-paths",
+      "taxonomy": "gardeners",
+      "label": "Gravel and Chipping Paths",
+      "title": "Gravel and Chipping Paths Quotes",
+      "url": "https://here4homes.uk/trades/gardeners/gravel-and-chipping-paths/",
+      "summary": "Compare quotes for gravel and chipping paths and read practical tips on what to check before choosing a provider for garden maintenance, planting, landscaping and outdoor jobs.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "driveway-gravel",
+      "taxonomy": "driveway",
+      "label": "Gravel Driveways",
+      "title": "Gravel Driveways Quotes",
+      "url": "https://here4homes.uk/trades/driveway/driveway-gravel/",
+      "summary": "Compare quotes for gravel driveways and read practical tips on what to check before choosing a provider for driveway installation, repair and surfacing.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "ground-and-air-source-heating",
+      "taxonomy": "heating-engineers",
+      "label": "Ground and Air source Heating",
+      "title": "Ground and Air source Heating Quotes",
+      "url": "https://here4homes.uk/trades/heating-engineers/ground-and-air-source-heating/",
+      "summary": "Compare quotes for ground and air source heating and read practical tips on what to check before choosing a provider for heating, boilers, radiators and hot water systems.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "guttering-and-rainwater-pipe",
+      "taxonomy": "roofers",
+      "label": "Guttering & Rainwater Pipe",
+      "title": "Guttering & Rainwater Pipe Quotes",
+      "url": "https://here4homes.uk/trades/roofers/guttering-and-rainwater-pipe/",
+      "summary": "Compare quotes for guttering & rainwater pipe and read practical tips on what to check before choosing a provider for roof repairs, gutters, flashing and roof coverings.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "handyman",
+      "taxonomy": "handymen",
+      "label": "Handymen",
+      "title": "Handymen Quotes",
+      "url": "https://here4homes.uk/trades/handymen/handyman/",
+      "summary": "Compare quotes for handymen and read practical tips on what to check before choosing a provider for small repairs, odd jobs, fixtures and general maintenance.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "heating-engineer",
+      "taxonomy": "heating-engineers",
+      "label": "Heating Engineers",
+      "title": "Heating Engineers Quotes",
+      "url": "https://here4homes.uk/trades/heating-engineers/heating-engineer/",
+      "summary": "Compare quotes for heating engineers and read practical tips on what to check before choosing a provider for heating, boilers, radiators and hot water systems.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "removals-surveyor",
+      "taxonomy": "removals",
+      "label": "Hire a Surveyor",
+      "title": "Hire a Surveyor Quotes",
+      "url": "https://here4homes.uk/trades/removals/removals-surveyor/",
+      "summary": "Compare quotes for hire a surveyor and read practical tips on what to check before choosing a provider for moving, surveying, packing and property services.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "epc-assessor",
+      "taxonomy": "removals",
+      "label": "Hire an EPC Assessor",
+      "title": "Hire an EPC Assessor Quotes",
+      "url": "https://here4homes.uk/trades/removals/epc-assessor/",
+      "summary": "Compare quotes for hire an epc assessor and read practical tips on what to check before choosing a provider for moving, surveying, packing and property services.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "house-removal-companies",
+      "taxonomy": "removals",
+      "label": "House Removals",
+      "title": "House Removals Quotes",
+      "url": "https://here4homes.uk/trades/removals/house-removal-companies/",
+      "summary": "Compare quotes for house removals and read practical tips on what to check before choosing a provider for moving, surveying, packing and property services.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "driveway-patterned",
+      "taxonomy": "driveway",
+      "label": "Imprinted/Patterned",
+      "title": "Imprinted/Patterned Quotes",
+      "url": "https://here4homes.uk/trades/driveway/driveway-patterned/",
+      "summary": "Compare quotes for imprinted/patterned and read practical tips on what to check before choosing a provider for driveway installation, repair and surfacing.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "infrared-heating",
+      "taxonomy": "electricians",
+      "label": "Infrared Heating",
+      "title": "Infrared Heating Quotes",
+      "url": "https://here4homes.uk/trades/electricians/infrared-heating/",
+      "summary": "Compare quotes for infrared heating and read practical tips on what to check before choosing a provider for electrical installation, testing, repair and safety work.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "internal-painting-and-decorating",
+      "taxonomy": "painters-and-decorators",
+      "label": "Internal Painters & Decoraters",
+      "title": "Internal Painters & Decoraters Quotes",
+      "url": "https://here4homes.uk/trades/painters-and-decorators/internal-painting-and-decorating/",
+      "summary": "Compare quotes for internal painters & decoraters and read practical tips on what to check before choosing a provider for interior and exterior painting, decorating and finishes.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "internal-rendering",
+      "taxonomy": "plasterers-and-renderers",
+      "label": "Internal Renderers",
+      "title": "Internal Renderers Quotes",
+      "url": "https://here4homes.uk/trades/plasterers-and-renderers/internal-rendering/",
+      "summary": "Compare quotes for internal renderers and read practical tips on what to check before choosing a provider for plastering, skimming, rendering and finishing.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "international-removals-companies",
+      "taxonomy": "removals",
+      "label": "International Removals",
+      "title": "International Removals Quotes",
+      "url": "https://here4homes.uk/trades/removals/international-removals-companies/",
+      "summary": "Compare quotes for international removals and read practical tips on what to check before choosing a provider for moving, surveying, packing and property services.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "kerb-dropping",
+      "taxonomy": "driveway",
+      "label": "Kerb Dropping",
+      "title": "Kerb Dropping Quotes",
+      "url": "https://here4homes.uk/trades/driveway/kerb-dropping/",
+      "summary": "Compare quotes for kerb dropping and read practical tips on what to check before choosing a provider for driveway installation, repair and surfacing.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "kitchen",
+      "taxonomy": "kitchen",
+      "label": "Kitchen",
+      "title": "Kitchen Quotes",
+      "url": "https://here4homes.uk/trades/kitchen/kitchen/",
+      "summary": "Compare quotes for kitchen and read practical tips on what to check before choosing a provider for kitchen fitting, repairs, worktops and related trades.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "kitchen-design",
+      "taxonomy": "kitchen",
+      "label": "Kitchen Designers",
+      "title": "Kitchen Designers Quotes",
+      "url": "https://here4homes.uk/trades/kitchen/kitchen-design/",
+      "summary": "Compare quotes for kitchen designers and read practical tips on what to check before choosing a provider for kitchen fitting, repairs, worktops and related trades.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "kitchen-installation",
+      "taxonomy": "kitchen",
+      "label": "Kitchen Installers",
+      "title": "Kitchen Installers Quotes",
+      "url": "https://here4homes.uk/trades/kitchen/kitchen-installation/",
+      "summary": "Compare quotes for kitchen installers and read practical tips on what to check before choosing a provider for kitchen fitting, repairs, worktops and related trades.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "complete-kitchen-refurbishment",
+      "taxonomy": "kitchen",
+      "label": "Kitchen Refurbishment",
+      "title": "Kitchen Refurbishment Quotes",
+      "url": "https://here4homes.uk/trades/kitchen/complete-kitchen-refurbishment/",
+      "summary": "Compare quotes for kitchen refurbishment and read practical tips on what to check before choosing a provider for kitchen fitting, repairs, worktops and related trades.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "kitchen-worktops-metal",
+      "taxonomy": "kitchen",
+      "label": "Kitchen Worktops – Metal",
+      "title": "Kitchen Worktops – Metal Quotes",
+      "url": "https://here4homes.uk/trades/kitchen/kitchen-worktops-metal/",
+      "summary": "Compare quotes for kitchen worktops – metal and read practical tips on what to check before choosing a provider for kitchen fitting, repairs, worktops and related trades.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "kitchen-worktops-stone",
+      "taxonomy": "kitchen",
+      "label": "Kitchen Worktops – Stone",
+      "title": "Kitchen Worktops – Stone Quotes",
+      "url": "https://here4homes.uk/trades/kitchen/kitchen-worktops-stone/",
+      "summary": "Compare quotes for kitchen worktops – stone and read practical tips on what to check before choosing a provider for kitchen fitting, repairs, worktops and related trades.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "kitchen-worktops-wood-and-laminate",
+      "taxonomy": "kitchen",
+      "label": "Kitchen Worktops – Wood & Laminate",
+      "title": "Kitchen Worktops – Wood & Laminate Quotes",
+      "url": "https://here4homes.uk/trades/kitchen/kitchen-worktops-wood-and-laminate/",
+      "summary": "Compare quotes for kitchen worktops – wood & laminate and read practical tips on what to check before choosing a provider for kitchen fitting, repairs, worktops and related trades.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "laminate-flooring",
+      "taxonomy": "flooring",
+      "label": "Laminate Flooring",
+      "title": "Laminate Flooring Quotes",
+      "url": "https://here4homes.uk/trades/flooring/laminate-flooring/",
+      "summary": "Compare quotes for laminate flooring and read practical tips on what to check before choosing a provider for floor fitting, repair, sanding and finishing.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "lawn-fertilising",
+      "taxonomy": "gardeners",
+      "label": "Lawn Fertilising",
+      "title": "Lawn Fertilising Quotes",
+      "url": "https://here4homes.uk/trades/gardeners/lawn-fertilising/",
+      "summary": "Compare quotes for lawn fertilising and read practical tips on what to check before choosing a provider for garden maintenance, planting, landscaping and outdoor jobs.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "lawns-turfing-and-seeding",
+      "taxonomy": "gardeners",
+      "label": "Lawn Services",
+      "title": "Lawn Services Quotes",
+      "url": "https://here4homes.uk/trades/gardeners/lawns-turfing-and-seeding/",
+      "summary": "Compare quotes for lawn services and read practical tips on what to check before choosing a provider for garden maintenance, planting, landscaping and outdoor jobs.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "leadwork",
+      "taxonomy": "roofers",
+      "label": "Leadwork",
+      "title": "Leadwork Quotes",
+      "url": "https://here4homes.uk/trades/roofers/leadwork/",
+      "summary": "Compare quotes for leadwork and read practical tips on what to check before choosing a provider for roof repairs, gutters, flashing and roof coverings.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "lighting-and-power",
+      "taxonomy": "electricians",
+      "label": "Lighting & Power Electricians",
+      "title": "Lighting & Power Electricians Quotes",
+      "url": "https://here4homes.uk/trades/electricians/lighting-and-power/",
+      "summary": "Compare quotes for lighting & power electricians and read practical tips on what to check before choosing a provider for electrical installation, testing, repair and safety work.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "linoleum-flooring",
+      "taxonomy": "flooring",
+      "label": "Linoleum Flooring",
+      "title": "Linoleum Flooring Quotes",
+      "url": "https://here4homes.uk/trades/flooring/linoleum-flooring/",
+      "summary": "Compare quotes for linoleum flooring and read practical tips on what to check before choosing a provider for floor fitting, repair, sanding and finishing.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "lock-fitting",
+      "taxonomy": "locksmiths",
+      "label": "Lock Fitting",
+      "title": "Lock Fitting Quotes",
+      "url": "https://here4homes.uk/trades/locksmiths/lock-fitting/",
+      "summary": "Compare quotes for lock fitting and read practical tips on what to check before choosing a provider for locks, keys, access and door security.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "locksmith",
+      "taxonomy": "locksmiths",
+      "label": "Locksmiths",
+      "title": "Locksmiths Quotes",
+      "url": "https://here4homes.uk/trades/locksmiths/locksmith/",
+      "summary": "Compare quotes for locksmiths and read practical tips on what to check before choosing a provider for locks, keys, access and door security.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "loft-boarding-insulation",
+      "taxonomy": "loft-conversion",
+      "label": "Loft boarding and Insulation",
+      "title": "Loft boarding and Insulation Quotes",
+      "url": "https://here4homes.uk/trades/loft-conversion/loft-boarding-insulation/",
+      "summary": "Compare quotes for loft boarding and insulation and read practical tips on what to check before choosing a provider for loft conversion, insulation and roof space work.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "loft-conversion",
+      "taxonomy": "loft-conversion",
+      "label": "Loft Conversion",
+      "title": "Loft Conversion Quotes",
+      "url": "https://here4homes.uk/trades/loft-conversion/loft-conversion/",
+      "summary": "Compare quotes for loft conversion and read practical tips on what to check before choosing a provider for loft conversion, insulation and roof space work.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "loft-hatches-ladders",
+      "taxonomy": "loft-conversion",
+      "label": "Loft Hatches and ladders",
+      "title": "Loft Hatches and ladders Quotes",
+      "url": "https://here4homes.uk/trades/loft-conversion/loft-hatches-ladders/",
+      "summary": "Compare quotes for loft hatches and ladders and read practical tips on what to check before choosing a provider for loft conversion, insulation and roof space work.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "log-cabins-and-timber-framed-building",
+      "taxonomy": "carpenters-and-joiners",
+      "label": "Log Cabins & Timber Framed Builders",
+      "title": "Log Cabins & Timber Framed Builders Quotes",
+      "url": "https://here4homes.uk/trades/carpenters-and-joiners/log-cabins-and-timber-framed-building/",
+      "summary": "Compare quotes for log cabins & timber framed builders and read practical tips on what to check before choosing a provider for woodwork, fitting, repairs and bespoke joinery.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "metalworker",
+      "taxonomy": "metalworker",
+      "label": "Metalworker",
+      "title": "Metalworker Quotes",
+      "url": "https://here4homes.uk/trades/metalworker/metalworker/",
+      "summary": "Compare quotes for metalworker and read practical tips on what to check before choosing a provider for metal fabrication, gates, railings and repairs.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "oil-fired-boiler",
+      "taxonomy": "heating-engineers",
+      "label": "Oil-Fired Boiler",
+      "title": "Oil-Fired Boiler Quotes",
+      "url": "https://here4homes.uk/trades/heating-engineers/oil-fired-boiler/",
+      "summary": "Compare quotes for oil-fired boiler and read practical tips on what to check before choosing a provider for heating, boilers, radiators and hot water systems.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "paint-effects-and-mural",
+      "taxonomy": "painters-and-decorators",
+      "label": "Paint Effects & Mural",
+      "title": "Paint Effects & Mural Quotes",
+      "url": "https://here4homes.uk/trades/painters-and-decorators/paint-effects-and-mural/",
+      "summary": "Compare quotes for paint effects & mural and read practical tips on what to check before choosing a provider for interior and exterior painting, decorating and finishes.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "painters-decorators",
+      "taxonomy": "painters-and-decorators",
+      "label": "Painters & Decorators",
+      "title": "Painters & Decorators Quotes",
+      "url": "https://here4homes.uk/trades/painters-and-decorators/painters-decorators/",
+      "summary": "Compare quotes for painters & decorators and read practical tips on what to check before choosing a provider for interior and exterior painting, decorating and finishes.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "pebble-dashing",
+      "taxonomy": "plasterers-and-renderers",
+      "label": "Pebble Dashing",
+      "title": "Pebble Dashing Quotes",
+      "url": "https://here4homes.uk/trades/plasterers-and-renderers/pebble-dashing/",
+      "summary": "Compare quotes for pebble dashing and read practical tips on what to check before choosing a provider for plastering, skimming, rendering and finishing.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "period-restoration",
+      "taxonomy": "traditional-craftsmen",
+      "label": "Period Restoration",
+      "title": "Period Restoration Quotes",
+      "url": "https://here4homes.uk/trades/traditional-craftsmen/period-restoration/",
+      "summary": "Compare quotes for period restoration and read practical tips on what to check before choosing a provider for traditional, craft and restoration work.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "pest-control",
+      "taxonomy": "pest-control",
+      "label": "Pest Control",
+      "title": "Pest Control Quotes",
+      "url": "https://here4homes.uk/trades/pest-control/pest-control/",
+      "summary": "Compare quotes for pest control and read practical tips on what to check before choosing a provider for pest inspection, treatment and prevention.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "planting",
+      "taxonomy": "gardeners",
+      "label": "Planting",
+      "title": "Planting Quotes",
+      "url": "https://here4homes.uk/trades/gardeners/planting/",
+      "summary": "Compare quotes for planting and read practical tips on what to check before choosing a provider for garden maintenance, planting, landscaping and outdoor jobs.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "plaster-skimming",
+      "taxonomy": "plasterers-and-renderers",
+      "label": "Plaster Skimming",
+      "title": "Plaster Skimming Quotes",
+      "url": "https://here4homes.uk/trades/plasterers-and-renderers/plaster-skimming/",
+      "summary": "Compare quotes for plaster skimming and read practical tips on what to check before choosing a provider for plastering, skimming, rendering and finishing.",
+      "aliases": [
+        "skim walls",
+        "skim ceiling",
+        "skim my ceiling",
+        "reskim",
+        "re-skim",
+        "plaster over artex",
+        "smooth walls",
+        "plastering walls"
+      ],
+      "questions": [
+        {
+          "id": "surfaces",
+          "label": "Which rooms and surfaces need skimming?",
+          "placeholder": "For example, four walls and ceiling in one bedroom",
+          "minimum": 8
+        },
+        {
+          "id": "condition",
+          "label": "What condition are the existing surfaces in?",
+          "placeholder": "For example, old plaster with hairline cracks; no loose sections",
+          "minimum": 8
+        },
+        {
+          "id": "dimensions",
+          "label": "What are the approximate room or surface dimensions?",
+          "placeholder": "For example, bedroom is about 3m x 3.5m",
+          "minimum": 5
+        },
+        {
+          "id": "finish",
+          "label": "What finish or preparation do you expect?",
+          "placeholder": "For example, smooth and ready for painting",
+          "minimum": 5
+        }
+      ]
+    },
+    {
+      "id": "plasterers-renderers",
+      "taxonomy": "plasterers-and-renderers",
+      "label": "Plasterers & Renderers",
+      "title": "Plasterers & Renderers Quotes",
+      "url": "https://here4homes.uk/trades/plasterers-and-renderers/plasterers-renderers/",
+      "summary": "Compare quotes for plasterers & renderers and read practical tips on what to check before choosing a provider for plastering, skimming, rendering and finishing.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "plastic-and-rubber-flooring",
+      "taxonomy": "flooring",
+      "label": "Plastic & Rubber Flooring",
+      "title": "Plastic & Rubber Flooring Quotes",
+      "url": "https://here4homes.uk/trades/flooring/plastic-and-rubber-flooring/",
+      "summary": "Compare quotes for plastic & rubber flooring and read practical tips on what to check before choosing a provider for floor fitting, repair, sanding and finishing.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "plumber",
+      "taxonomy": "plumbers",
+      "label": "Plumbers",
+      "title": "Plumbers Quotes",
+      "url": "https://here4homes.uk/trades/plumbers/plumber/",
+      "summary": "Compare quotes for plumbers and read practical tips on what to check before choosing a provider for plumbing repairs, installations and maintenance.",
+      "aliases": [
+        "plumber",
+        "general plumbing",
+        "plumbing job"
+      ],
+      "questions": []
+    },
+    {
+      "id": "plumbing-repair-and-maintenance",
+      "taxonomy": "plumbers",
+      "label": "Plumbing Repair & Maintenance",
+      "title": "Plumbing Repair & Maintenance Quotes",
+      "url": "https://here4homes.uk/trades/plumbers/plumbing-repair-and-maintenance/",
+      "summary": "Compare quotes for plumbing repair & maintenance and read practical tips on what to check before choosing a provider for plumbing repairs, installations and maintenance.",
+      "aliases": [
+        "leaking tap",
+        "dripping tap",
+        "leaking pipe",
+        "burst pipe",
+        "water leak",
+        "fix toilet",
+        "toilet not flushing",
+        "repair plumbing"
+      ],
+      "questions": []
+    },
+    {
+      "id": "polished-and-other-plaster-finish",
+      "taxonomy": "plasterers-and-renderers",
+      "label": "Polished & Plaster Finish",
+      "title": "Polished & Plaster Finish Quotes",
+      "url": "https://here4homes.uk/trades/plasterers-and-renderers/polished-and-other-plaster-finish/",
+      "summary": "Compare quotes for polished & plaster finish and read practical tips on what to check before choosing a provider for plastering, skimming, rendering and finishing.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "polished-concrete",
+      "taxonomy": "flooring",
+      "label": "Polished Concrete",
+      "title": "Polished Concrete Quotes",
+      "url": "https://here4homes.uk/trades/flooring/polished-concrete/",
+      "summary": "Compare quotes for polished concrete and read practical tips on what to check before choosing a provider for floor fitting, repair, sanding and finishing.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "pond-and-water-feature",
+      "taxonomy": "gardeners",
+      "label": "Pond & Water Feature",
+      "title": "Pond & Water Feature Quotes",
+      "url": "https://here4homes.uk/trades/gardeners/pond-and-water-feature/",
+      "summary": "Compare quotes for pond & water feature and read practical tips on what to check before choosing a provider for garden maintenance, planting, landscaping and outdoor jobs.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "porch-specialists",
+      "taxonomy": "builders",
+      "label": "Porch & Canopy",
+      "title": "Porch & Canopy Quotes",
+      "url": "https://here4homes.uk/trades/builders/porch-specialists/",
+      "summary": "Compare quotes for porch & canopy and read practical tips on what to check before choosing a provider for building, renovation, repair and improvement work.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "power-showers-and-pump",
+      "taxonomy": "plumbers",
+      "label": "Power Showers and Pump",
+      "title": "Power Showers and Pump Quotes",
+      "url": "https://here4homes.uk/trades/plumbers/power-showers-and-pump/",
+      "summary": "Compare quotes for power showers and pump and read practical tips on what to check before choosing a provider for plumbing repairs, installations and maintenance.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "radiator",
+      "taxonomy": "heating-engineers",
+      "label": "Radiator",
+      "title": "Radiator Quotes",
+      "url": "https://here4homes.uk/trades/heating-engineers/radiator/",
+      "summary": "Compare quotes for radiator and read practical tips on what to check before choosing a provider for heating, boilers, radiators and hot water systems.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "rainwater-harvesting",
+      "taxonomy": "specialist-tradesmen",
+      "label": "Rainwater Harvesting",
+      "title": "Rainwater Harvesting Quotes",
+      "url": "https://here4homes.uk/trades/specialist-tradesmen/rainwater-harvesting/",
+      "summary": "Compare quotes for rainwater harvesting and read practical tips on what to check before choosing a provider for specialist property work and less common trades.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "removals",
+      "taxonomy": "removals",
+      "label": "Removals",
+      "title": "Removals Quotes",
+      "url": "https://here4homes.uk/trades/removals/removals/",
+      "summary": "Compare quotes for removals and read practical tips on what to check before choosing a provider for moving, surveying, packing and property services.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "internal-renovation-and-reconfiguration",
+      "taxonomy": "builders",
+      "label": "Renovation & Reconfiguration",
+      "title": "Renovation & Reconfiguration Quotes",
+      "url": "https://here4homes.uk/trades/builders/internal-renovation-and-reconfiguration/",
+      "summary": "Compare quotes for renovation & reconfiguration and read practical tips on what to check before choosing a provider for building, renovation, repair and improvement work.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "repointing",
+      "taxonomy": "bricklayers",
+      "label": "Repointing",
+      "title": "Repointing Quotes",
+      "url": "https://here4homes.uk/trades/bricklayers/repointing/",
+      "summary": "Compare quotes for repointing and read practical tips on what to check before choosing a provider for brickwork, blockwork, walls and structural masonry.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "residential",
+      "taxonomy": "pest-control",
+      "label": "Residential Pest Controllers",
+      "title": "Residential Pest Controllers Quotes",
+      "url": "https://here4homes.uk/trades/pest-control/residential/",
+      "summary": "Compare quotes for residential pest controllers and read practical tips on what to check before choosing a provider for pest inspection, treatment and prevention.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "resin-driveway",
+      "taxonomy": "driveway",
+      "label": "Resin Driveway Installation",
+      "title": "Resin Driveway Installation Quotes",
+      "url": "https://here4homes.uk/trades/driveway/resin-driveway/",
+      "summary": "Compare quotes for resin driveway installation and read practical tips on what to check before choosing a provider for driveway installation, repair and surfacing.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "roller-shutter",
+      "taxonomy": "security",
+      "label": "Roller Shutter",
+      "title": "Roller Shutter Quotes",
+      "url": "https://here4homes.uk/trades/security/roller-shutter/",
+      "summary": "Compare quotes for roller shutter and read practical tips on what to check before choosing a provider for alarms, CCTV, gates, locks and access control.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "roofer",
+      "taxonomy": "roofers",
+      "label": "Roofers",
+      "title": "Roofers Quotes",
+      "url": "https://here4homes.uk/trades/roofers/roofer/",
+      "summary": "Compare quotes for roofers and read practical tips on what to check before choosing a provider for roof repairs, gutters, flashing and roof coverings.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "scaffolding",
+      "taxonomy": "specialist-tradesmen",
+      "label": "Scaffolding",
+      "title": "Scaffolding Quotes",
+      "url": "https://here4homes.uk/trades/specialist-tradesmen/scaffolding/",
+      "summary": "Compare quotes for scaffolding and read practical tips on what to check before choosing a provider for specialist property work and less common trades.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "screeding",
+      "taxonomy": "flooring",
+      "label": "Screeding",
+      "title": "Screeding Quotes",
+      "url": "https://here4homes.uk/trades/flooring/screeding/",
+      "summary": "Compare quotes for screeding and read practical tips on what to check before choosing a provider for floor fitting, repair, sanding and finishing.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "security",
+      "taxonomy": "security",
+      "label": "Security",
+      "title": "Security Quotes",
+      "url": "https://here4homes.uk/trades/security/security/",
+      "summary": "Compare quotes for security and read practical tips on what to check before choosing a provider for alarms, CCTV, gates, locks and access control.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "security-fencing",
+      "taxonomy": "security",
+      "label": "Security Fencing",
+      "title": "Security Fencing Quotes",
+      "url": "https://here4homes.uk/trades/security/security-fencing/",
+      "summary": "Compare quotes for security fencing and read practical tips on what to check before choosing a provider for alarms, CCTV, gates, locks and access control.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "security-gates-and-bollard",
+      "taxonomy": "security",
+      "label": "Security Gates & Bollard",
+      "title": "Security Gates & Bollard Quotes",
+      "url": "https://here4homes.uk/trades/security/security-gates-and-bollard/",
+      "summary": "Compare quotes for security gates & bollard and read practical tips on what to check before choosing a provider for alarms, CCTV, gates, locks and access control.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "security-grill",
+      "taxonomy": "security",
+      "label": "Security Grill",
+      "title": "Security Grill Quotes",
+      "url": "https://here4homes.uk/trades/security/security-grill/",
+      "summary": "Compare quotes for security grill and read practical tips on what to check before choosing a provider for alarms, CCTV, gates, locks and access control.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "septic-tanks-and-soakaway",
+      "taxonomy": "drainage",
+      "label": "Septic Tanks & Soakaway",
+      "title": "Septic Tanks & Soakaway Quotes",
+      "url": "https://here4homes.uk/trades/drainage/septic-tanks-and-soakaway/",
+      "summary": "Compare quotes for septic tanks & soakaway and read practical tips on what to check before choosing a provider for drain clearing, investigation and repair work.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "carpenters-joiners-skirting",
+      "taxonomy": "carpenters-and-joiners",
+      "label": "Skirting Boards",
+      "title": "Skirting Boards Quotes",
+      "url": "https://here4homes.uk/trades/carpenters-and-joiners/carpenters-joiners-skirting/",
+      "summary": "Compare quotes for skirting boards and read practical tips on what to check before choosing a provider for woodwork, fitting, repairs and bespoke joinery.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "slate-and-tiled-roof",
+      "taxonomy": "roofers",
+      "label": "Slate & Tiled Roofers",
+      "title": "Slate & Tiled Roofers Quotes",
+      "url": "https://here4homes.uk/trades/roofers/slate-and-tiled-roof/",
+      "summary": "Compare quotes for slate & tiled roofers and read practical tips on what to check before choosing a provider for roof repairs, gutters, flashing and roof coverings.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "soakaway-drains",
+      "taxonomy": "drainage",
+      "label": "Soakaway Drains",
+      "title": "Soakaway Drains Quotes",
+      "url": "https://here4homes.uk/trades/drainage/soakaway-drains/",
+      "summary": "Compare quotes for soakaway drains and read practical tips on what to check before choosing a provider for drain clearing, investigation and repair work.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "electrician-sockets-fittings",
+      "taxonomy": "electricians",
+      "label": "Sockets switches and fittings",
+      "title": "Sockets switches and fittings Quotes",
+      "url": "https://here4homes.uk/trades/electricians/electrician-sockets-fittings/",
+      "summary": "Compare quotes for sockets switches and fittings and read practical tips on what to check before choosing a provider for electrical installation, testing, repair and safety work.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "soil-irrigation-and-drainage",
+      "taxonomy": "gardeners",
+      "label": "Soil Irrigation",
+      "title": "Soil Irrigation Quotes",
+      "url": "https://here4homes.uk/trades/gardeners/soil-irrigation-and-drainage/",
+      "summary": "Compare quotes for soil irrigation and read practical tips on what to check before choosing a provider for garden maintenance, planting, landscaping and outdoor jobs.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "solar-heating-system",
+      "taxonomy": "heating-engineers",
+      "label": "Solar Heating System",
+      "title": "Solar Heating System Quotes",
+      "url": "https://here4homes.uk/trades/heating-engineers/solar-heating-system/",
+      "summary": "Compare quotes for solar heating system and read practical tips on what to check before choosing a provider for heating, boilers, radiators and hot water systems.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "solar-panel-cleaning",
+      "taxonomy": "cleaners",
+      "label": "Solar panel cleaning",
+      "title": "Solar panel cleaning Quotes",
+      "url": "https://here4homes.uk/trades/cleaners/solar-panel-cleaning/",
+      "summary": "Compare quotes for solar panel cleaning and read practical tips on what to check before choosing a provider for domestic, specialist and end-of-tenancy cleaning.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "solar-panels",
+      "taxonomy": "specialist-tradesmen",
+      "label": "Solar Panels",
+      "title": "Solar Panels Quotes",
+      "url": "https://here4homes.uk/trades/specialist-tradesmen/solar-panels/",
+      "summary": "Compare quotes for solar panels and read practical tips on what to check before choosing a provider for specialist property work and less common trades.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "solar-roof-tiles",
+      "taxonomy": "specialist-tradesmen",
+      "label": "Solar Roof Tiles",
+      "title": "Solar Roof Tiles Quotes",
+      "url": "https://here4homes.uk/trades/specialist-tradesmen/solar-roof-tiles/",
+      "summary": "Compare quotes for solar roof tiles and read practical tips on what to check before choosing a provider for specialist property work and less common trades.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "solid-timber-flooring",
+      "taxonomy": "flooring",
+      "label": "Solid Timber Flooring",
+      "title": "Solid Timber Flooring Quotes",
+      "url": "https://here4homes.uk/trades/flooring/solid-timber-flooring/",
+      "summary": "Compare quotes for solid timber flooring and read practical tips on what to check before choosing a provider for floor fitting, repair, sanding and finishing.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "sound-and-audio-visual-installation",
+      "taxonomy": "aerial-network",
+      "label": "Sound & Audio Visual",
+      "title": "Sound & Audio Visual Quotes",
+      "url": "https://here4homes.uk/trades/aerial-network/sound-and-audio-visual-installation/",
+      "summary": "Compare quotes for sound & audio visual and read practical tips on what to check before choosing a provider for installation, signal, cabling and setup work.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "sound-proofing",
+      "taxonomy": "specialist-tradesmen",
+      "label": "Sound Proofing",
+      "title": "Sound Proofing Quotes",
+      "url": "https://here4homes.uk/trades/specialist-tradesmen/sound-proofing/",
+      "summary": "Compare quotes for sound proofing and read practical tips on what to check before choosing a provider for specialist property work and less common trades.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "specialist-tradesman",
+      "taxonomy": "specialist-tradesmen",
+      "label": "Specialist Tradesmen",
+      "title": "Specialist Tradesmen Quotes",
+      "url": "https://here4homes.uk/trades/specialist-tradesmen/specialist-tradesman/",
+      "summary": "Compare quotes for specialist tradesmen and read practical tips on what to check before choosing a provider for specialist property work and less common trades.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "sprinkler-system",
+      "taxonomy": "plumbers",
+      "label": "Sprinkler System",
+      "title": "Sprinkler System Quotes",
+      "url": "https://here4homes.uk/trades/plumbers/sprinkler-system/",
+      "summary": "Compare quotes for sprinkler system and read practical tips on what to check before choosing a provider for plumbing repairs, installations and maintenance.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "stair-lift",
+      "taxonomy": "specialist-tradesmen",
+      "label": "Stair Lift",
+      "title": "Stair Lift Quotes",
+      "url": "https://here4homes.uk/trades/specialist-tradesmen/stair-lift/",
+      "summary": "Compare quotes for stair lift and read practical tips on what to check before choosing a provider for specialist property work and less common trades.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "staircases-metal",
+      "taxonomy": "metalworker",
+      "label": "Staircases – Metal",
+      "title": "Staircases – Metal Quotes",
+      "url": "https://here4homes.uk/trades/metalworker/staircases-metal/",
+      "summary": "Compare quotes for staircases – metal and read practical tips on what to check before choosing a provider for metal fabrication, gates, railings and repairs.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "standard-coving",
+      "taxonomy": "plasterers-and-renderers",
+      "label": "Standard Coving",
+      "title": "Standard Coving Quotes",
+      "url": "https://here4homes.uk/trades/plasterers-and-renderers/standard-coving/",
+      "summary": "Compare quotes for standard coving and read practical tips on what to check before choosing a provider for plastering, skimming, rendering and finishing.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "step-installation",
+      "taxonomy": "builders",
+      "label": "Step Installation",
+      "title": "Step Installation Quotes",
+      "url": "https://here4homes.uk/trades/builders/step-installation/",
+      "summary": "Compare quotes for step installation and read practical tips on what to check before choosing a provider for building, renovation, repair and improvement work.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "driveway-stone-concrete",
+      "taxonomy": "driveway",
+      "label": "Stone or Concrete",
+      "title": "Stone or Concrete Quotes",
+      "url": "https://here4homes.uk/trades/driveway/driveway-stone-concrete/",
+      "summary": "Compare quotes for stone or concrete and read practical tips on what to check before choosing a provider for driveway installation, repair and surfacing.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "stonework-and-stone-cladding",
+      "taxonomy": "stoneworkers-and-stonemasons",
+      "label": "Stonework & Stone Cladding",
+      "title": "Stonework & Stone Cladding Quotes",
+      "url": "https://here4homes.uk/trades/stoneworkers-and-stonemasons/stonework-and-stone-cladding/",
+      "summary": "Compare quotes for stonework & stone cladding and read practical tips on what to check before choosing a provider for stonework, masonry repair and specialist finishes.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "stonemason",
+      "taxonomy": "stoneworkers-and-stonemasons",
+      "label": "Stoneworkers & Stonemasons",
+      "title": "Stoneworkers & Stonemasons Quotes",
+      "url": "https://here4homes.uk/trades/stoneworkers-and-stonemasons/stonemason/",
+      "summary": "Compare quotes for stoneworkers & stonemasons and read practical tips on what to check before choosing a provider for stonework, masonry repair and specialist finishes.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "stored-oil-gas",
+      "taxonomy": "specialist-tradesmen",
+      "label": "Stored Oil",
+      "title": "Stored Oil Quotes",
+      "url": "https://here4homes.uk/trades/specialist-tradesmen/stored-oil-gas/",
+      "summary": "Compare quotes for stored oil and read practical tips on what to check before choosing a provider for specialist property work and less common trades.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "structural-steelwork",
+      "taxonomy": "builders",
+      "label": "Structural Steelwork",
+      "title": "Structural Steelwork Quotes",
+      "url": "https://here4homes.uk/trades/builders/structural-steelwork/",
+      "summary": "Compare quotes for structural steelwork and read practical tips on what to check before choosing a provider for building, renovation, repair and improvement work.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "stud-walls",
+      "taxonomy": "handymen",
+      "label": "Stud Walls",
+      "title": "Stud Walls Quotes",
+      "url": "https://here4homes.uk/trades/handymen/stud-walls/",
+      "summary": "Compare quotes for stud walls and read practical tips on what to check before choosing a provider for small repairs, odd jobs, fixtures and general maintenance.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "surveyor",
+      "taxonomy": "removals",
+      "label": "Surveyor",
+      "title": "Surveyor Quotes",
+      "url": "https://here4homes.uk/trades/removals/surveyor/",
+      "summary": "Compare quotes for surveyor and read practical tips on what to check before choosing a provider for moving, surveying, packing and property services.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "swimming-pool",
+      "taxonomy": "swimming-pool",
+      "label": "Swimming Pool",
+      "title": "Swimming Pool Quotes",
+      "url": "https://here4homes.uk/trades/swimming-pool/swimming-pool/",
+      "summary": "Compare quotes for swimming pool and read practical tips on what to check before choosing a provider for pool installation, repair and maintenance.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "swimming-pool-design",
+      "taxonomy": "swimming-pool",
+      "label": "Swimming Pool Designers",
+      "title": "Swimming Pool Designers Quotes",
+      "url": "https://here4homes.uk/trades/swimming-pool/swimming-pool-design/",
+      "summary": "Compare quotes for swimming pool designers and read practical tips on what to check before choosing a provider for pool installation, repair and maintenance.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "swimming-pool-installation",
+      "taxonomy": "swimming-pool",
+      "label": "Swimming Pool Installers",
+      "title": "Swimming Pool Installers Quotes",
+      "url": "https://here4homes.uk/trades/swimming-pool/swimming-pool-installation/",
+      "summary": "Compare quotes for swimming pool installers and read practical tips on what to check before choosing a provider for pool installation, repair and maintenance.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "swimming-pool-maintenance",
+      "taxonomy": "swimming-pool",
+      "label": "Swimming Pool Maintenance",
+      "title": "Swimming Pool Maintenance Quotes",
+      "url": "https://here4homes.uk/trades/swimming-pool/swimming-pool-maintenance/",
+      "summary": "Compare quotes for swimming pool maintenance and read practical tips on what to check before choosing a provider for pool installation, repair and maintenance.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "tarmacing-a-driveway",
+      "taxonomy": "driveway",
+      "label": "Tarmacing",
+      "title": "Tarmacing Quotes",
+      "url": "https://here4homes.uk/trades/driveway/tarmacing-a-driveway/",
+      "summary": "Compare quotes for tarmacing and read practical tips on what to check before choosing a provider for driveway installation, repair and surfacing.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "thatched-roof",
+      "taxonomy": "traditional-craftsmen",
+      "label": "Thatched Roof",
+      "title": "Thatched Roof Quotes",
+      "url": "https://here4homes.uk/trades/traditional-craftsmen/thatched-roof/",
+      "summary": "Compare quotes for thatched roof and read practical tips on what to check before choosing a provider for traditional, craft and restoration work.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "thermal-insulation",
+      "taxonomy": "specialist-tradesmen",
+      "label": "Thermal Insulation",
+      "title": "Thermal Insulation Quotes",
+      "url": "https://here4homes.uk/trades/specialist-tradesmen/thermal-insulation/",
+      "summary": "Compare quotes for thermal insulation and read practical tips on what to check before choosing a provider for specialist property work and less common trades.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "tile-grout-cleaning",
+      "taxonomy": "tilers",
+      "label": "Tile & Grout cleaning",
+      "title": "Tile & Grout cleaning Quotes",
+      "url": "https://here4homes.uk/trades/tilers/tile-grout-cleaning/",
+      "summary": "Compare quotes for tile & grout cleaning and read practical tips on what to check before choosing a provider for wall and floor tiling, preparation and finishing.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "tiler",
+      "taxonomy": "tilers",
+      "label": "Tilers",
+      "title": "Tilers Quotes",
+      "url": "https://here4homes.uk/trades/tilers/tiler/",
+      "summary": "Compare quotes for tilers and read practical tips on what to check before choosing a provider for wall and floor tiling, preparation and finishing.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "timber-preservation-woodworm-and-rot",
+      "taxonomy": "specialist-tradesmen",
+      "label": "Timber Preservation, Woodworm & Rot",
+      "title": "Timber Preservation, Woodworm & Rot Quotes",
+      "url": "https://here4homes.uk/trades/specialist-tradesmen/timber-preservation-woodworm-and-rot/",
+      "summary": "Compare quotes for timber preservation, woodworm & rot and read practical tips on what to check before choosing a provider for specialist property work and less common trades.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "traditional-craftsman",
+      "taxonomy": "traditional-craftsmen",
+      "label": "Traditional Craftsmen",
+      "title": "Traditional Craftsmen Quotes",
+      "url": "https://here4homes.uk/trades/traditional-craftsmen/traditional-craftsman/",
+      "summary": "Compare quotes for traditional craftsmen and read practical tips on what to check before choosing a provider for traditional, craft and restoration work.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "tree-stump-removal",
+      "taxonomy": "tree-surgeons",
+      "label": "Tree stump removal",
+      "title": "Tree stump removal Quotes",
+      "url": "https://here4homes.uk/trades/tree-surgeons/tree-stump-removal/",
+      "summary": "Compare quotes for tree stump removal and read practical tips on what to check before choosing a provider for tree surgery, pruning, felling and stump work.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "tree-surgeon",
+      "taxonomy": "tree-surgeons",
+      "label": "Tree Surgeons",
+      "title": "Tree Surgeons Quotes",
+      "url": "https://here4homes.uk/trades/tree-surgeons/tree-surgeon/",
+      "summary": "Compare quotes for tree surgeons and read practical tips on what to check before choosing a provider for tree surgery, pruning, felling and stump work.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "crown-reduction",
+      "taxonomy": "tree-surgeons",
+      "label": "Tree Surgeons – Crown Reduction",
+      "title": "Tree Surgeons – Crown Reduction Quotes",
+      "url": "https://here4homes.uk/trades/tree-surgeons/crown-reduction/",
+      "summary": "Compare quotes for tree surgeons – crown reduction and read practical tips on what to check before choosing a provider for tree surgery, pruning, felling and stump work.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "crown-thinning",
+      "taxonomy": "tree-surgeons",
+      "label": "Tree Surgeons – Crown Thinning",
+      "title": "Tree Surgeons – Crown Thinning Quotes",
+      "url": "https://here4homes.uk/trades/tree-surgeons/crown-thinning/",
+      "summary": "Compare quotes for tree surgeons – crown thinning and read practical tips on what to check before choosing a provider for tree surgery, pruning, felling and stump work.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "stump-grinding",
+      "taxonomy": "tree-surgeons",
+      "label": "Tree Surgeons – Stump Grinding",
+      "title": "Tree Surgeons – Stump Grinding Quotes",
+      "url": "https://here4homes.uk/trades/tree-surgeons/stump-grinding/",
+      "summary": "Compare quotes for tree surgeons – stump grinding and read practical tips on what to check before choosing a provider for tree surgery, pruning, felling and stump work.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "tree-felling",
+      "taxonomy": "tree-surgeons",
+      "label": "Tree Surgeons – Tree Felling",
+      "title": "Tree Surgeons – Tree Felling Quotes",
+      "url": "https://here4homes.uk/trades/tree-surgeons/tree-felling/",
+      "summary": "Compare quotes for tree surgeons – tree felling and read practical tips on what to check before choosing a provider for tree surgery, pruning, felling and stump work.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "under-floor-heating",
+      "taxonomy": "flooring",
+      "label": "Under Floor Heating",
+      "title": "Under Floor Heating Quotes",
+      "url": "https://here4homes.uk/trades/flooring/under-floor-heating/",
+      "summary": "Compare quotes for under floor heating and read practical tips on what to check before choosing a provider for floor fitting, repair, sanding and finishing.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "underfloor-heating-installation",
+      "taxonomy": "heating-engineers",
+      "label": "Underfloor Heating Installation",
+      "title": "Underfloor Heating Installation Quotes",
+      "url": "https://here4homes.uk/trades/heating-engineers/underfloor-heating-installation/",
+      "summary": "Compare quotes for underfloor heating installation and read practical tips on what to check before choosing a provider for heating, boilers, radiators and hot water systems.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "underpinning-and-foundation",
+      "taxonomy": "builders",
+      "label": "Underpinning & Foundation",
+      "title": "Underpinning & Foundation Quotes",
+      "url": "https://here4homes.uk/trades/builders/underpinning-and-foundation/",
+      "summary": "Compare quotes for underpinning & foundation and read practical tips on what to check before choosing a provider for building, renovation, repair and improvement work.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "upvc-windows-and-door",
+      "taxonomy": "windows-and-conservatories",
+      "label": "uPVC Windows & Door",
+      "title": "uPVC Windows & Door Quotes",
+      "url": "https://here4homes.uk/trades/windows-and-conservatories/upvc-windows-and-door/",
+      "summary": "Compare quotes for upvc windows & door and read practical tips on what to check before choosing a provider for windows, doors, glazing and conservatory work.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "velux-and-skylight-window",
+      "taxonomy": "windows-and-conservatories",
+      "label": "Velux & Skylight Window",
+      "title": "Velux & Skylight Window Quotes",
+      "url": "https://here4homes.uk/trades/windows-and-conservatories/velux-and-skylight-window/",
+      "summary": "Compare quotes for velux & skylight window and read practical tips on what to check before choosing a provider for windows, doors, glazing and conservatory work.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "wall-tiling",
+      "taxonomy": "tilers",
+      "label": "Wall Tilers",
+      "title": "Wall Tilers Quotes",
+      "url": "https://here4homes.uk/trades/tilers/wall-tiling/",
+      "summary": "Compare quotes for wall tilers and read practical tips on what to check before choosing a provider for wall and floor tiling, preparation and finishing.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "waste-removal",
+      "taxonomy": "specialist-tradesmen",
+      "label": "Waste Removal",
+      "title": "Waste Removal Quotes",
+      "url": "https://here4homes.uk/trades/specialist-tradesmen/waste-removal/",
+      "summary": "Compare quotes for waste removal and read practical tips on what to check before choosing a provider for specialist property work and less common trades.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "water-tanks-and-immersion-heater",
+      "taxonomy": "plumbers",
+      "label": "Water Tanks & Immersion Heater",
+      "title": "Water Tanks & Immersion Heater Quotes",
+      "url": "https://here4homes.uk/trades/plumbers/water-tanks-and-immersion-heater/",
+      "summary": "Compare quotes for water tanks & immersion heater and read practical tips on what to check before choosing a provider for plumbing repairs, installations and maintenance.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "whole-internal-refurbishment",
+      "taxonomy": "specialist-tradesmen",
+      "label": "Whole Internal Refurbishment",
+      "title": "Whole Internal Refurbishment Quotes",
+      "url": "https://here4homes.uk/trades/specialist-tradesmen/whole-internal-refurbishment/",
+      "summary": "Compare quotes for whole internal refurbishment and read practical tips on what to check before choosing a provider for specialist property work and less common trades.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "windows-conservatories",
+      "taxonomy": "windows-and-conservatories",
+      "label": "Windows & Conservatories",
+      "title": "Windows & Conservatories Quotes",
+      "url": "https://here4homes.uk/trades/windows-and-conservatories/windows-conservatories/",
+      "summary": "Compare quotes for windows & conservatories and read practical tips on what to check before choosing a provider for windows, doors, glazing and conservatory work.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "wood-burning-stove",
+      "taxonomy": "heating-engineers",
+      "label": "Wood Burning Stove",
+      "title": "Wood Burning Stove Quotes",
+      "url": "https://here4homes.uk/trades/heating-engineers/wood-burning-stove/",
+      "summary": "Compare quotes for wood burning stove and read practical tips on what to check before choosing a provider for heating, boilers, radiators and hot water systems.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "staircases-wooden",
+      "taxonomy": "carpenters-and-joiners",
+      "label": "Wooden – Staircases",
+      "title": "Wooden – Staircases Quotes",
+      "url": "https://here4homes.uk/trades/carpenters-and-joiners/staircases-wooden/",
+      "summary": "Compare quotes for wooden – staircases and read practical tips on what to check before choosing a provider for woodwork, fitting, repairs and bespoke joinery.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "wooden-casement-window",
+      "taxonomy": "windows-and-conservatories",
+      "label": "Wooden Casement Window",
+      "title": "Wooden Casement Window Quotes",
+      "url": "https://here4homes.uk/trades/windows-and-conservatories/wooden-casement-window/",
+      "summary": "Compare quotes for wooden casement window and read practical tips on what to check before choosing a provider for windows, doors, glazing and conservatory work.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "wooden-decking",
+      "taxonomy": "gardeners",
+      "label": "Wooden Decking",
+      "title": "Wooden Decking Quotes",
+      "url": "https://here4homes.uk/trades/gardeners/wooden-decking/",
+      "summary": "Compare quotes for wooden decking and read practical tips on what to check before choosing a provider for garden maintenance, planting, landscaping and outdoor jobs.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "wooden-doors",
+      "taxonomy": "carpenters-and-joiners",
+      "label": "Wooden Door Fitters",
+      "title": "Wooden Door Fitters Quotes",
+      "url": "https://here4homes.uk/trades/carpenters-and-joiners/wooden-doors/",
+      "summary": "Compare quotes for wooden door fitters and read practical tips on what to check before choosing a provider for woodwork, fitting, repairs and bespoke joinery.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "wooden-sash-window",
+      "taxonomy": "windows-and-conservatories",
+      "label": "Wooden Sash Window",
+      "title": "Wooden Sash Window Quotes",
+      "url": "https://here4homes.uk/trades/windows-and-conservatories/wooden-sash-window/",
+      "summary": "Compare quotes for wooden sash window and read practical tips on what to check before choosing a provider for windows, doors, glazing and conservatory work.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "wooden-shutter",
+      "taxonomy": "carpenters-and-joiners",
+      "label": "Wooden Shutters",
+      "title": "Wooden Shutters Quotes",
+      "url": "https://here4homes.uk/trades/carpenters-and-joiners/wooden-shutter/",
+      "summary": "Compare quotes for wooden shutters and read practical tips on what to check before choosing a provider for woodwork, fitting, repairs and bespoke joinery.",
+      "aliases": [],
+      "questions": []
+    },
+    {
+      "id": "zinc-and-metal-roof",
+      "taxonomy": "metalworker",
+      "label": "Zinc & Metal Roofers",
+      "title": "Zinc & Metal Roofers Quotes",
+      "url": "https://here4homes.uk/trades/metalworker/zinc-and-metal-roof/",
+      "summary": "Compare quotes for zinc & metal roofers and read practical tips on what to check before choosing a provider for metal fabrication, gates, railings and repairs.",
+      "aliases": [],
+      "questions": []
+    }
+  ]
+}

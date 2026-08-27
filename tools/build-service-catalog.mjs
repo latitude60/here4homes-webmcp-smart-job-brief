@@ -1,0 +1,71 @@
+import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const sourcePath = resolve(
+  projectRoot,
+  "..",
+  "deployment",
+  "homepage-label-image-fix-20260729",
+  "public_trade_inventory_raw.json",
+);
+const overridesPath = resolve(projectRoot, "public", "data", "service-overrides.json");
+const outputPath = resolve(projectRoot, "public", "data", "services.json");
+
+const [sourceText, overridesText] = await Promise.all([
+  readFile(sourcePath, "utf8"),
+  readFile(overridesPath, "utf8"),
+]);
+
+const source = JSON.parse(sourceText);
+const overrides = JSON.parse(overridesText);
+
+function cleanHtml(value = "") {
+  return value
+    .replace(/<[^>]*>/g, " ")
+    .replace(/&amp;/g, "&")
+    .replace(/&#8217;|&rsquo;/g, "’")
+    .replace(/&quot;/g, '"')
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function cleanLabel(row) {
+  const label = row.title_label || row.title || row.job_slug;
+  return label.replace(/\s+Quotes?$/i, "").trim();
+}
+
+const services = source
+  .map((row) => {
+    const override = overrides[row.job_slug] || {};
+    const label = cleanLabel(row);
+    return {
+      id: row.job_slug,
+      taxonomy: row.taxonomy_slug,
+      label,
+      title: row.title,
+      url: row.url,
+      summary: cleanHtml(row.excerpt),
+      aliases: override.aliases || [],
+      questions: override.questions || [],
+    };
+  })
+  .sort((a, b) => a.label.localeCompare(b.label, "en-GB"));
+
+if (services.length !== 222) {
+  throw new Error(`Expected 222 public services, found ${services.length}.`);
+}
+if (new Set(services.map(({ id }) => id)).size !== services.length) {
+  throw new Error("The service catalogue contains duplicate job slugs.");
+}
+for (const service of services) {
+  const url = new URL(service.url);
+  if (url.protocol !== "https:" || url.hostname !== "here4homes.uk") {
+    throw new Error(`Unexpected service URL for ${service.id}.`);
+  }
+}
+
+await mkdir(dirname(outputPath), { recursive: true });
+await writeFile(outputPath, `${JSON.stringify({ version: 1, count: services.length, services }, null, 2)}\n`);
+console.log(`Wrote ${services.length} services to ${outputPath}`);

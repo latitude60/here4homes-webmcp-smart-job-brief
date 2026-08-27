@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Tell Here4Homes what you need in your own words. Smart Job Brief finds the right service and builds a clear, test-only quote request with you.">
+    <title>Smart Job Brief | Here4Homes.uk</title>
+    <link rel="stylesheet" href="/styles.css?v=20260827c">
+    <script type="module" src="/app.js?v=20260827c"></script>
+  </head>
+  <body>
+    <div class="test-ribbon" role="status">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      WebMCP Challenge test mode
+      <span aria-hidden="true">·</span>
+      No tradespeople are contacted
+    </div>
+
+    <header class="site-header">
+      <a class="brand" href="https://here4homes.uk/" aria-label="Here4Homes.uk home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" role="img"><path d="M7 23.5 24 8l17 15.5v16A2.5 2.5 0 0 1 38.5 42h-29A2.5 2.5 0 0 1 7 39.5Z"/><path d="M18 42V28h12v14"/></svg>
+        </span>
+        <span>Here4Homes<span class="brand-dot">.uk</span></span>
+      </a>
+      <div class="webmcp-pill" id="webmcp-pill" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="webmcp-label">Checking WebMCP…</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-heading">
+        <div class="hero-copy">
+          <p class="eyebrow">A clearer way to ask for home-improvement help</p>
+          <h1 id="hero-heading">Tell us the problem.<br><em>We’ll shape the brief.</em></h1>
+          <p class="hero-intro">No trade jargon. No hunting through hundreds of pages. Describe what you want in your own words and we’ll find the right service, ask what matters and show you exactly what is ready to share.</p>
+          <div class="trust-row" aria-label="Important promises">
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg> You see every detail</span>
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg> Nothing sent early</span>
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg> Test only</span>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="conversation-card card-one">
+            <span class="avatar homeowner">A</span>
+            <p>“I want to replace our patchy lawn with something the dog won’t ruin.”</p>
+          </div>
+          <div class="route-line"><span></span><span></span><span></span></div>
+          <div class="conversation-card card-two">
+            <span class="avatar helper"><svg viewBox="0 0 24 24"><path d="M12 3 14 9l6 2-6 2-2 6-2-6-6-2 6-2Z"/></svg></span>
+            <div><small>Best match</small><strong>Artificial grass installation</strong><span>4 useful questions found</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="journey-shell" aria-label="Build your smart job brief">
+        <nav class="steps" aria-label="Progress">
+          <button class="step active" data-scroll="start-panel"><span>1</span><b>Describe</b></button>
+          <i aria-hidden="true"></i>
+          <button class="step" data-scroll="details-panel"><span>2</span><b>Shape</b></button>
+          <i aria-hidden="true"></i>
+          <button class="step" data-scroll="review-panel"><span>3</span><b>Check</b></button>
+          <i aria-hidden="true"></i>
+          <button class="step" data-scroll="receipt-panel"><span>4</span><b>Test</b></button>
+        </nav>
+
+        <div class="journey-grid">
+          <div class="journey-main">
+            <section class="panel start-panel" id="start-panel">
+              <div class="panel-heading">
+                <span class="number">01</span>
+                <div>
+                  <p class="eyebrow">Start where you are</p>
+                  <h2>What would you like done?</h2>
+                  <p>Write naturally. A symptom or desired result is enough to start.</p>
+                </div>
+              </div>
+              <form id="request-form" class="request-form">
+                <label class="sr-only" for="request-input">Describe the home job</label>
+                <textarea id="request-input" maxlength="800" rows="5" placeholder="For example: Our back lawn is muddy and patchy. We’d like an artificial lawn that drains well and is suitable for our dog…"></textarea>
+                <div class="request-actions">
+                  <span><b id="request-count">0</b>/800</span>
+                  <button class="button primary" type="submit">Find the right service <span aria-hidden="true">→</span></button>
+                </div>
+              </form>
+              <div class="try-row">
+                <span>Try an example:</span>
+                <button class="example-chip" data-example="Our back lawn is muddy and patchy. We would like it replaced with artificial grass that drains well and is safe for our dog.">Artificial lawn</button>
+                <button class="example-chip" data-example="The walls and ceiling in our spare bedroom are uneven and cracked. We want them skimmed smooth ready for painting.">Skim a bedroom</button>
+                <button class="example-chip" data-example="The kitchen tap keeps dripping and the pipe underneath is damp. We need a plumber to find and repair the leak.">Leaking tap</button>
+              </div>
+              <div id="match-message" class="match-message" hidden></div>
+              <div id="candidate-list" class="candidate-list" aria-live="polite"></div>
+            </section>
+
+            <section class="panel details-panel is-locked" id="details-panel" aria-labelledby="details-heading">
+              <div class="locked-copy" id="details-locked">
+                <span class="lock-icon" aria-hidden="true">2</span>
+                <div><strong>Useful questions will appear here</strong><p>First choose the service that best matches your job.</p></div>
+              </div>
+              <div id="details-content" hidden>
+                <div class="panel-heading">
+                  <span class="number">02</span>
+                  <div>
+                    <p class="eyebrow">Only what matters</p>
+                    <h2 id="details-heading">Shape the job brief</h2>
+                    <p>These questions change with the service you choose.</p>
+                  </div>
+                </div>
+
+                <article class="selected-route" id="selected-route"></article>
+
+                <div class="field-stack">
+                  <label for="description-input"><span>Describe the job in your words</span><small>Provided</small></label>
+                  <textarea id="description-input" maxlength="1200" rows="5" placeholder="What is happening now, and what would a good result look like?"></textarea>
+                  <p class="field-help">Keep phone numbers and email addresses out of the job description.</p>
+                </div>
+                <div id="question-fields" class="question-grid"></div>
+
+                <div class="logistics-grid">
+                  <div class="field-stack">
+                    <label for="postcode-input"><span>Full UK postcode</span><small id="postcode-origin">Missing</small></label>
+                    <div class="joined-field">
+                      <input id="postcode-input" inputmode="text" autocomplete="postal-code" maxlength="10" placeholder="SW1A 1AA">
+                      <button class="button secondary" id="postcode-button" type="button">Check</button>
+                    </div>
+                    <p class="field-help" id="postcode-message">Used to check that the service is available.</p>
+                  </div>
+                  <div class="field-stack">
+                    <label for="start-input"><span>When should work start?</span><small>Provided</small></label>
+                    <select id="start-input"><option value="">Choose timing</option></select>
+                  </div>
+                  <div class="field-stack">
+                    <label for="budget-input"><span>Approximate budget</span><small>Provided</small></label>
+                    <select id="budget-input"><option value="">Choose a range</option></select>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel review-panel is-locked" id="review-panel" aria-labelledby="review-heading">
+              <div class="locked-copy" id="review-locked">
+                <span class="lock-icon" aria-hidden="true">3</span>
+                <div><strong>Your transparent review will appear here</strong><p>We’ll separate what you provided, what was inferred and what is still missing.</p></div>
+              </div>
+              <div id="review-content" hidden>
+                <div class="panel-heading">
+                  <span class="number">03</span>
+                  <div>
+                    <p class="eyebrow">Nothing hidden</p>
+                    <h2 id="review-heading">Check what the brief knows</h2>
+                    <p>Anything inferred is clearly labelled. You can change every field above.</p>
+                  </div>
+                </div>
+                <div class="provenance-legend" aria-label="Field status key">
+                  <span class="provided"><i></i>Provided</span>
+                  <span class="inferred"><i></i>Inferred</span>
+                  <span class="missing"><i></i>Missing</span>
+                </div>
+                <div id="provenance-list" class="provenance-list"></div>
+
+                <div class="readiness-block">
+                  <div class="readiness-heading">
+                    <div><p class="eyebrow">Safety gates</p><h3>Ready for a test?</h3></div>
+                    <div class="readiness-score" id="readiness-score"><b>0</b><span>of 7</span></div>
+                  </div>
+                  <div id="gate-list" class="gate-list"></div>
+                </div>
+
+                <div class="permission-box" id="permission-box">
+                  <div class="permission-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.7 2.9 8.8 7 10 4.1-1.2 7-5.3 7-10V6Z"/><path d="m9 12 2 2 4-5"/></svg></div>
+                  <label for="permission-input">
+                    <input id="permission-input" type="checkbox">
+                    <span><strong>I give permission for this competition test.</strong> I agree to the <a href="https://www.myjobquote.co.uk/homeowner-terms-of-use" target="_blank" rel="noopener">MyJobQuote homeowner terms</a>, <a href="https://www.myjobquote.co.uk/homeowner-privacy-policy" target="_blank" rel="noopener">privacy policy</a> and <a href="https://here4homes.uk/privacy-policy/" target="_blank" rel="noopener">Here4Homes privacy notice</a>. My postcode and project details may be validated using MyJobQuote in test mode. I understand no live lead will be created and no tradespeople will receive my details or contact me.</span>
+                  </label>
+                </div>
+                <button class="button submit-test" id="submit-button" type="button" disabled>
+                  <span>Run the safe test</span>
+                  <small>No tradespeople contacted</small>
+                </button>
+                <p class="submit-message" id="submit-message" aria-live="polite"></p>
+              </div>
+            </section>
+
+            <section class="panel receipt-panel" id="receipt-panel" hidden aria-labelledby="receipt-heading">
+              <div class="receipt-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></div>
+              <p class="eyebrow">Test complete</p>
+              <h2 id="receipt-heading">A safe, verifiable result</h2>
+              <p id="receipt-message"></p>
+              <dl id="receipt-details"></dl>
+              <div class="receipt-promise"><strong>What did not happen</strong><span>No live lead · No tracking row · No tradesperson contact</span></div>
+            </section>
+          </div>
+
+          <aside class="agent-sidebar" aria-label="Agent collaboration status">
+            <div class="agent-card">
+              <div class="agent-card-heading">
+                <span class="agent-orb"><svg viewBox="0 0 24 24"><path d="M12 3 14 9l6 2-6 2-2 6-2-6-6-2 6-2Z"/></svg></span>
+                <div><small>Agent collaboration</small><strong id="agent-state">Waiting to begin</strong></div>
+              </div>
+              <p id="agent-explanation">A compatible AI agent can work through the same visible journey with you.</p>
+              <div class="tool-heading"><span>Tools available now</span><b id="tool-count">0</b></div>
+              <div id="tool-list" class="tool-list"><span class="empty-tool">Open in a WebMCP browser to discover tools</span></div>
+            </div>
+            <div class="mode-card">
+              <div class="mode-icon" aria-hidden="true">T</div>
+              <div><strong id="mode-title">Loading test mode…</strong><p id="mode-copy">Checking the server boundary.</p></div>
+            </div>
+            <div class="activity-card">
+              <p class="eyebrow">Shared activity</p>
+              <ol id="activity-list"><li><i></i><span>Page opened in protected test mode</span></li></ol>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="how-it-works">
+        <div><p class="eyebrow">Why WebMCP fits</p><h2>One journey. Two ways to use it.</h2></div>
+        <p>A homeowner can use every control themselves, or ask an AI agent for help. Both work on the same page, see the same state and meet the same gates.</p>
+        <div class="ways-grid">
+          <article><span>01</span><h3>Speak naturally</h3><p>Start with the problem, not a trade name or form category.</p></article>
+          <article><span>02</span><h3>See the reasoning</h3><p>Review the matched page and every Provided, Inferred or Missing fact.</p></article>
+          <article><span>03</span><h3>Keep the final say</h3><p>Permission is separate and nothing can submit before all gates pass.</p></article>
+        </div>
+      </section>
+    </main>
+
+    <footer><span>Here4Homes.uk Smart Job Brief</span><span>Built by Latitude60 Ltd for the WebMCP Challenge</span></footer>
+  </body>
+</html>
