@@ -1,6 +1,7 @@
 import {
   calculateReadiness,
   findServices as matchServices,
+  isUkPostcode,
   normalisePostcode,
   permissionVersion,
   questionsFor,
@@ -39,6 +40,7 @@ const state = {
 
 const subscribers = new Set();
 let activitySequence = 0;
+let postcodeCheckInFlight = null;
 
 function emit() {
   for (const subscriber of subscribers) subscriber(state);
@@ -140,34 +142,88 @@ async function checkPostcode() {
   state.details.postcode = postcode;
   $("#postcode-input").value = postcode;
   const message = $("#postcode-message");
-  message.className = "field-help";
-  message.textContent = "Checking safely…";
-  $("#postcode-button").disabled = true;
-  try {
-    const response = await fetch("/api/postcode/check", {
-      method: "POST",
-      credentials: "same-origin",
-      headers: { "Content-Type": "application/json", "X-H4H-CSRF": bootstrap.csrf },
-      body: JSON.stringify({ postcode }),
-    });
-    const payload = await response.json();
-    if (!response.ok) throw new Error(payload.error || "The postcode could not be checked.");
-    state.details.postcode = payload.postcode;
-    state.postcodeCheck = { status: payload.status, proof: payload.proof, message: payload.message };
-    setOrigin("postcode", state.provenance.postcode || "provided", payload.postcode);
-    message.className = "field-help success";
-    message.textContent = payload.message;
-    addActivity(bootstrap.mode.providerConnected ? "MyJobQuote confirmed postcode test availability" : "Validated the postcode in local demo mode");
-  } catch (error) {
-    state.postcodeCheck = { status: "invalid", proof: "", message: String(error.message) };
-    message.className = "field-help error";
-    message.textContent = error.message;
-    addActivity("Postcode check did not pass; nothing was submitted");
-  } finally {
-    $("#postcode-button").disabled = false;
+  const input = $("#postcode-input");
+  const button = $("#postcode-button");
+
+  if (!postcode) {
+    state.postcodeCheck = { status: "unchecked", proof: "", message: "" };
+    input.removeAttribute("aria-invalid");
+    message.className = "field-help";
+    message.textContent = "We’ll check it automatically when you leave this field.";
     emit();
+    return { ...state.postcodeCheck, postcode };
   }
-  return { ...state.postcodeCheck, postcode: state.details.postcode };
+
+  if (!isUkPostcode(postcode)) {
+    const error = "Enter a full UK postcode, for example SW1A 1AA.";
+    state.postcodeCheck = { status: "invalid", proof: "", message: error, postcode };
+    input.setAttribute("aria-invalid", "true");
+    message.className = "field-help error";
+    message.textContent = error;
+    button.textContent = "Check";
+    addActivity("The postcode needs correcting before it can be checked");
+    emit();
+    return { ...state.postcodeCheck, postcode };
+  }
+
+  if (state.postcodeCheck.proof && state.postcodeCheck.postcode === postcode) {
+    return { ...state.postcodeCheck, postcode };
+  }
+  if (postcodeCheckInFlight?.postcode === postcode) return postcodeCheckInFlight.promise;
+
+  input.setAttribute("aria-busy", "true");
+  input.removeAttribute("aria-invalid");
+  message.className = "field-help";
+  message.textContent = "Checking your postcode…";
+  button.disabled = true;
+  button.textContent = "Checking…";
+
+  const promise = (async () => {
+    try {
+      const response = await fetch("/api/postcode/check", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json", "X-H4H-CSRF": bootstrap.csrf },
+        body: JSON.stringify({ postcode }),
+      });
+      const payload = await response.json();
+      if (!response.ok) {
+        const failure = new Error(payload.error || "The postcode could not be checked.");
+        failure.status = payload.status || "unavailable";
+        throw failure;
+      }
+      if (normalisePostcode(state.details.postcode) !== postcode) return { status: "superseded", postcode };
+      state.details.postcode = payload.postcode;
+      state.postcodeCheck = { status: payload.status, proof: payload.proof, message: payload.message, postcode: payload.postcode };
+      setOrigin("postcode", state.provenance.postcode || "provided", payload.postcode);
+      input.removeAttribute("aria-invalid");
+      message.className = "field-help success";
+      message.textContent = payload.message;
+      button.textContent = "Check again";
+      addActivity(bootstrap.mode.providerConnected ? "MyJobQuote confirmed postcode test availability" : "Validated the postcode in local demo mode");
+    } catch (error) {
+      if (normalisePostcode(state.details.postcode) !== postcode) return { status: "superseded", postcode };
+      const status = error.status || "unavailable";
+      state.postcodeCheck = { status, proof: "", message: String(error.message), postcode };
+      if (status === "invalid") input.setAttribute("aria-invalid", "true");
+      else input.removeAttribute("aria-invalid");
+      message.className = "field-help error";
+      message.textContent = error.message;
+      button.textContent = "Try again";
+      addActivity("Postcode check did not pass; nothing was submitted");
+    } finally {
+      input.removeAttribute("aria-busy");
+      button.disabled = false;
+      emit();
+    }
+    return { ...state.postcodeCheck, postcode: state.details.postcode };
+  })();
+  postcodeCheckInFlight = { postcode, promise };
+  try {
+    return await promise;
+  } finally {
+    if (postcodeCheckInFlight?.promise === promise) postcodeCheckInFlight = null;
+  }
 }
 
 function setPermission(confirmed, origin = "provided", version = permissionVersion) {
@@ -287,6 +343,23 @@ function originLabel(origin) {
   return origin === "inferred" ? "Inferred" : origin === "provided" ? "Provided" : "Missing";
 }
 
+const friendlyReadiness = {
+  service: { label: "Choose the kind of work", selector: "#start-panel" },
+  description: { label: "Add a little more detail about the job", selector: "#description-input" },
+  questions: { label: "Answer the remaining job questions", selector: "#question-fields textarea" },
+  postcode: { label: "Add and check your postcode", selector: "#postcode-input" },
+  timing: { label: "Tell us when you’d like the work to start", selector: "#start-input" },
+  budget: { label: "Choose a budget, or say you’re not sure", selector: "#budget-input" },
+  permission: { label: "Check and confirm your permission", selector: "#permission-input" },
+};
+
+function focusReadinessItem(id) {
+  const target = document.querySelector(friendlyReadiness[id]?.selector || "#review-panel");
+  if (!target) return;
+  target.scrollIntoView({ behavior: "smooth", block: "center" });
+  if (typeof target.focus === "function") setTimeout(() => target.focus({ preventScroll: true }), 350);
+}
+
 function renderReview() {
   if (!state.selectedService) return;
   const questions = questionsFor(state.selectedService);
@@ -305,7 +378,34 @@ function renderReview() {
 
   const readiness = calculateReadiness(state);
   const passed = readiness.gates.filter(({ passed: ok }) => ok).length;
-  $("#readiness-score").innerHTML = `<b>${passed}</b><span>of ${readiness.gates.length}</span>`;
+  const total = readiness.gates.length;
+  const nonPermissionMissing = readiness.missing.filter(({ id }) => id !== "permission");
+  const visibleMissing = nonPermissionMissing.length ? nonPermissionMissing : readiness.missing;
+  const readinessBlock = $(".readiness-block");
+  readinessBlock.classList.toggle("ready", readiness.ready);
+  $("#readiness-count").textContent = `${passed} of ${total} complete`;
+  $("#readiness-progress").style.width = `${Math.round((passed / total) * 100)}%`;
+  $(".readiness-progress").setAttribute("aria-valuenow", String(passed));
+
+  if (readiness.ready) {
+    $("#readiness-eyebrow").textContent = "All set";
+    $("#readiness-title").textContent = "Your brief is ready";
+    $("#readiness-copy").textContent = "Everything needed for the safe test is complete and still editable above.";
+    $("#next-needed").innerHTML = '<div class="ready-note"><i>✓</i><span>Nothing else is needed before the test.</span></div>';
+    $("#checks-summary").textContent = "See the completed checks";
+  } else {
+    const permissionOnly = nonPermissionMissing.length === 0 && readiness.missing.some(({ id }) => id === "permission");
+    $("#readiness-eyebrow").textContent = permissionOnly ? "One last step" : "Nearly there";
+    $("#readiness-title").textContent = permissionOnly ? "Check and give permission" : "A few details left";
+    $("#readiness-copy").textContent = permissionOnly
+      ? "Please review the brief, then confirm the test permission below."
+      : "Complete these next and we’ll keep the rest out of your way.";
+    const shown = visibleMissing.slice(0, 3);
+    const remaining = Math.max(0, visibleMissing.length - shown.length);
+    $("#next-needed").innerHTML = `<p>What to do next</p>${shown.map(({ id }) => `<button class="next-item" type="button" data-readiness-id="${escapeHtml(id)}"><i>!</i><strong>${escapeHtml(friendlyReadiness[id]?.label || "Complete this detail")}</strong><span aria-hidden="true">→</span></button>`).join("")}${remaining ? `<p>And ${remaining} more ${remaining === 1 ? "detail" : "details"} after that.</p>` : ""}`;
+    $("#next-needed").querySelectorAll("[data-readiness-id]").forEach((button) => button.addEventListener("click", () => focusReadinessItem(button.dataset.readinessId)));
+    $("#checks-summary").textContent = "Why isn’t it ready yet?";
+  }
   $("#gate-list").innerHTML = readiness.gates.map((gate) => `<div class="gate ${gate.passed ? "pass" : ""}"><span class="gate-icon">${gate.passed ? "✓" : "·"}</span><div><strong>${escapeHtml(gate.label)}</strong><small>${escapeHtml(gate.passed ? "Complete" : gate.detail)}</small></div></div>`).join("");
   const nonPermissionReady = readiness.gates.filter(({ id }) => id !== "permission").every(({ passed: ok }) => ok);
   $("#permission-input").disabled = !nonPermissionReady || state.submission?.accepted;
@@ -397,10 +497,16 @@ $("#postcode-input").addEventListener("input", (event) => {
   state.details.postcode = event.target.value;
   state.postcodeCheck = { status: "unchecked", proof: "", message: "" };
   setOrigin("postcode", "provided", event.target.value.trim());
+  event.target.removeAttribute("aria-invalid");
+  event.target.removeAttribute("aria-busy");
   $("#postcode-origin").textContent = originLabel(state.provenance.postcode);
   $("#postcode-message").className = "field-help";
-  $("#postcode-message").textContent = "Used to check that the service is available.";
+  $("#postcode-message").textContent = "We’ll check it automatically when you leave this field.";
+  $("#postcode-button").textContent = "Check";
   emit();
+});
+$("#postcode-input").addEventListener("blur", () => {
+  if (state.details.postcode.trim()) checkPostcode();
 });
 $("#postcode-button").addEventListener("click", checkPostcode);
 $("#start-input").addEventListener("change", (event) => {
