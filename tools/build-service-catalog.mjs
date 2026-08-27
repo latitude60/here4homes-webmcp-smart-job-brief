@@ -13,6 +13,7 @@ const sourcePath = resolve(
 const overridesPath = resolve(projectRoot, "public", "data", "service-overrides.json");
 const expandedOverridesPath = resolve(projectRoot, "public", "data", "service-overrides-expanded.json");
 const secondOverridesPath = resolve(projectRoot, "public", "data", "service-overrides-second.json");
+const hardeningOverridesPath = resolve(projectRoot, "public", "data", "service-overrides-hardening.json");
 const outputPath = resolve(projectRoot, "public", "data", "services.json");
 
 const [sourceText, ...overrideTexts] = await Promise.all([
@@ -20,6 +21,7 @@ const [sourceText, ...overrideTexts] = await Promise.all([
   readFile(overridesPath, "utf8"),
   readFile(expandedOverridesPath, "utf8"),
   readFile(secondOverridesPath, "utf8"),
+  readFile(hardeningOverridesPath, "utf8"),
 ]);
 
 const source = JSON.parse(sourceText);

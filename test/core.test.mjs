@@ -7,6 +7,7 @@ import {
   findServices,
   isUkPostcode,
   normalisePostcode,
+  normaliseText,
   permissionVersion,
   questionsFor,
 } from "../public/core.js";
@@ -50,6 +51,8 @@ test("two distinct jobs are surfaced instead of merged into one quote", () => {
   assert.ok(match.multiJobMatches.length >= 2);
   assert.ok(match.multiJobMatches.some(({ id }) => id === "artificial-grass"));
   assert.ok(match.multiJobMatches.some(({ id }) => id === "plaster-skimming"));
+  assert.equal(match.needsClarification, true);
+  assert.equal(match.suggestedServiceId, null);
 });
 
 test("UK postcode formatting and validation match the production rules", () => {
@@ -128,4 +131,34 @@ test("contact details hidden in the brief fail the clarity gate", () => {
     permission: { confirmed: true, version: permissionVersion },
   });
   assert.equal(readiness.gates.find(({ id }) => id === "description").passed, false);
+});
+
+test("common informal British wording is normalised before matching", () => {
+  assert.equal(
+    normaliseText("loo wont stop fillin; PVC cill is busted and wonky"),
+    "toilet will not stop filling upvc sill is broken and misaligned",
+  );
+});
+
+test("explicit uncertainty produces choices instead of an autonomous route", () => {
+  const result = findServices("A crack is above the window and we cannot tell whether it is plaster, outside render, the window or something structural.", services);
+  assert.equal(result.needsClarification, true);
+  assert.equal(result.suggestedServiceId, null);
+  assert.ok(result.candidates.some(({ id }) => id === "internal-rendering"));
+  assert.ok(result.candidates.some(({ id }) => id === "windows-conservatories"));
+});
+
+test("consumer advice and payment questions are not treated as quote requests", () => {
+  const result = findServices("Is it fair for a roofer to demand a 40 percent deposit, and what should my contract say?", services);
+  assert.equal(result.needsClarification, true);
+  assert.equal(result.suggestedServiceId, null);
+  assert.deepEqual(result.candidates, []);
+});
+
+test("two confidently described unrelated jobs remain separate", () => {
+  const result = findServices("Repair the chimney flashing leak and also replace the broken hinges on two fitted kitchen cupboard doors.", services);
+  assert.ok(result.multiJobMatches.some(({ id }) => id === "leadwork"));
+  assert.ok(result.multiJobMatches.some(({ id }) => id === "bespoke-kitchen-furniture"));
+  assert.equal(result.needsClarification, true);
+  assert.equal(result.suggestedServiceId, null);
 });

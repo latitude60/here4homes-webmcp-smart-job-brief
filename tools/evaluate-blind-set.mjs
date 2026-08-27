@@ -3,7 +3,12 @@ import { readFile } from "node:fs/promises";
 import { findServices } from "../public/core.js";
 
 const catalog = JSON.parse(await readFile(new URL("../public/data/services.json", import.meta.url), "utf8"));
-const raw = await readFile(new URL("../test/blind-evaluation-prompts.jsonl", import.meta.url), "utf8");
+const fileArgument = process.argv.find((argument) => argument.startsWith("--file="));
+const corpusFile = fileArgument?.slice("--file=".length) || "test/blind-evaluation-prompts.jsonl";
+if (!/^test\/[a-z0-9._-]+\.jsonl$/i.test(corpusFile)) {
+  throw new Error(`Corpus must be a JSONL file directly inside test/: ${corpusFile}`);
+}
+const raw = await readFile(new URL(`../${corpusFile}`, import.meta.url), "utf8");
 const cases = raw.split(/\r?\n/).map((line) => line.trim()).filter(Boolean).map((line) => JSON.parse(line));
 const corpusSha256 = createHash("sha256").update(raw).digest("hex");
 
@@ -55,6 +60,7 @@ const cohorts = Object.values(results.reduce((summary, result) => {
 }, {}));
 const report = {
   generatedAt: new Date().toISOString(),
+  corpusFile,
   corpusSha256,
   total: results.length,
   passed: results.filter(({ passed }) => passed).length,
@@ -65,6 +71,7 @@ const report = {
 if (process.argv.includes("--json")) {
   console.log(JSON.stringify({ ...report, results }, null, 2));
 } else {
+  console.log(`Corpus: ${report.corpusFile}`);
   console.log(`Blind set SHA-256: ${report.corpusSha256}`);
   console.log(`Blind result: ${report.passed}/${report.total}`);
   console.table(cohorts);

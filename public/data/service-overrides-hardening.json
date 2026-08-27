@@ -1,0 +1,61 @@
+{
+  "internal-rendering": {"aliases":["make good plaster around door","repair plaster door reveals","plaster around new front door","inside door reveals plaster"]},
+  "flooring": {"aliases":["close gaps around pipes floorboards","holes around radiator pipes floorboards","repair floor around pipes","gaps around heating pipes wooden floor"]},
+  "hard-landscaping": {
+    "aliases":["replace retaining sleepers","sleepers retaining raised garden bed","retaining timber sleepers","raised bed sleepers drainage"],
+    "questions":[
+      {"id":"work","label":"What should be built, replaced or repaired?","placeholder":"Describe the patio, path, retaining feature, steps or other landscaping","minimum":6,"optional":true,"evidence":["\\b(?:patio|path|retaining|sleepers?|steps?|landscap|raised bed|driveway|paving)\\w*\\b"]},
+      {"id":"ground","label":"What preparation, drainage or support is needed?","placeholder":"Mention excavation, a sub-base, drainage, levels or existing foundations","minimum":5,"optional":true,"evidence":["\\b(?:excavat|sub.?base|drain|level|foundation|soil|ground|retain)\\w*\\b"]},
+      {"id":"dimensions","label":"Do you know the approximate size or length?","placeholder":"A rough area, length or number of items is useful","minimum":4,"optional":true,"evidence":["\\b\\d+(?:[.,]\\d+)?\\s*(?:m|cm|mm|metres?|meters?|feet|ft|square metres?|m2|m²)\\b","\\b(?:one|two|three|four|five|six|several)\\b"]}
+    ]
+  },
+  "handyman": {"aliases":["replace microchip cat flap","microchip cat flap timber door","chip cat flap fitted","refit shower rail tiled wall"]},
+  "wooden-doors": {"aliases":["cat flap in timber door","replace cat flap wooden door"]},
+  "velux-and-skylight-window": {"aliases":["repair automated velux","electric velux repair","velux motor rain sensor","roof window opening motor"]},
+  "burglar-security-and-intruder-alarm": {"aliases":["configure alarm timers","texecom alarm schedule","alarm part set timer","scantronic tamper fault","alarm tamper reset"]},
+  "metalworker": {"aliases":["repair cast iron bench","cast iron garden furniture","weld cast iron bench","broken metal bench leg"]},
+  "decorative-ironmongery-and-metalwork": {
+    "aliases":["cast iron garden bench repair","refinish cast iron furniture"],
+    "questions":[
+      {"id":"item","label":"Which metal item is involved?","placeholder":"For example, a bench, railing, gate or decorative fitting","minimum":5,"optional":true,"evidence":["\\b(?:bench|furniture|railing|rail|gate|balustrade|frame|ironwork|metalwork)\\w*\\b"]},
+      {"id":"repair","label":"What damage or movement needs repairing?","placeholder":"Mention cracks, broken joints, corrosion, looseness or missing pieces","minimum":5,"optional":true,"evidence":["\\b(?:crack|break|broken|snap|loose|wobbl|joint|rust|corro|weld|repair)\\w*\\b"]},
+      {"id":"finish","label":"What finish should be restored or applied?","placeholder":"For example, cleaning and an exterior painted or protective finish","minimum":5,"optional":true,"evidence":["\\b(?:clean|refinish|paint|coat|protect|finish|outdoor|exterior)\\w*\\b"]}
+    ]
+  },
+  "domestic-house-cleaning": {
+    "aliases":["clean exterior windows frames sills","outside window cleaning","upstairs exterior window cleaning","reach pole window cleaning"],
+    "questions":[
+      {"id":"areas","label":"Which rooms, windows or outside areas should be cleaned?","placeholder":"List only areas not already included in the description","minimum":5,"optional":true,"evidence":["\\b(?:room|kitchen|bathroom|bedroom|house|window|frame|sill|outside|exterior|upstairs|downstairs)\\w*\\b"]},
+      {"id":"condition","label":"Is any specialist or deep cleaning needed?","placeholder":"Mention staining, grease, limescale, building dust or ordinary maintenance","minimum":5,"optional":true,"evidence":["\\b(?:deep clean|stain|grease|limescale|dust|mould|dirty|scrub|reach system)\\w*\\b"]},
+      {"id":"frequency","label":"Is this a one-off clean or an ongoing service?","placeholder":"For example, one visit, monthly or another schedule","minimum":4,"optional":true,"evidence":["\\b(?:one.?off|weekly|fortnightly|monthly|regular|ongoing|single visit)\\b"]}
+    ]
+  },
+  "external-painting-wall": {"aliases":["clean repair repaint roughcast","repaint roughcast textured wall"]},
+  "external-rendering": {"aliases":["hair cracks front render","repair hairline render cracks","weatherproof cracked render","patch exterior render"]},
+  "bathroom-repair": {
+    "aliases":["refit shower rail","shower rail pulled off tiled wall","seal shower rail holes","redo shower grout silicone"],
+    "questions":[
+      {"id":"item","label":"Which bathroom fitting or surface needs repairing?","placeholder":"For example, a shower rail, screen, bath panel, seal or damaged tile area","minimum":5,"optional":true,"evidence":["\\b(?:shower|rail|screen|bath|panel|seal|silicone|tile|grout|toilet|basin|vanity)\\w*\\b"]},
+      {"id":"damage","label":"What is damaged, loose or allowing water through?","placeholder":"Mention movement, holes, failed seals, cracks or leaks","minimum":5,"optional":true,"evidence":["\\b(?:damage|loose|rip|pull|hole|seal|crack|leak|water|failed|come off)\\w*\\b"]},
+      {"id":"access","label":"Is there an access panel or anything that must be preserved?","placeholder":"Mention concealed fittings, tiles to retain or known access","minimum":5,"optional":true,"evidence":["\\b(?:access|concealed|behind|retain|preserve|without removing|tiled wall)\\w*\\b"]}
+    ]
+  },
+  "upvc-windows-and-door": {"aliases":["upvc door sill repair","upvc door sill step","replace door sill step","damaged upvc threshold"]},
+  "bathroom-kitchen-and-wc-plumbing": {"aliases":["hidden cistern keeps filling","concealed cistern repair","flush button hidden cistern","toilet keeps filling","toilet will not stop filling"]},
+  "standard-coving": {"aliases":["repair coving gaps","coving pulling away","refit loose coving","coving gaps corners"]},
+  "lock-fitting": {"aliases":["change thumbturn to handles","multipoint lock handle conversion","door handles both sides multipoint"]},
+  "fitted-bedroom": {"aliases":["wardrobe sliding doors","replacement wardrobe doors","wardrobe sliding door tracks"]},
+  "general-fitted-furniture": {"aliases":["repair wardrobe sliding doors","make replacement wardrobe doors"]},
+  "tile-grout-cleaning": {"aliases":["shower grout dark patchy","redo shower grout silicone","regrout shower and silicone"]},
+  "wall-tiling": {"aliases":["replace shower wall tiles renew seals","remove failed shower tiles waterproof tanking"]},
+  "appliance-installation": {"aliases":["integrated dishwasher door slider","dishwasher door catches cupboard front"]},
+  "slate-and-tiled-roof": {"aliases":["slipped roof slates","repair slipped slates hooks"]},
+  "electrician-sockets-fittings": {"aliases":["buzzing warm kitchen socket","socket gets warm and buzzes","replace scorched sockets"]},
+  "guttering-and-rainwater-pipe": {"aliases":["gutter overflow leaking joint","overflowing gutter joint","gutter drips down wall"]},
+  "laminate-flooring": {"aliases":["lifting laminate doorway","loose laminate threshold","laminate trim popping off"]},
+  "gas-boiler": {"aliases":["boiler losing pressure radiators cold","boiler keeps losing pressure"]},
+  "bespoke-kitchen-furniture": {"aliases":["replace kitchen cupboard hinges","broken cupboard door hinges","repair fitted kitchen cupboard doors"]},
+  "drainage": {"aliases":["outside drain backing up","drain backs up when washing machine empties"]},
+  "drains-and-sewerage": {"aliases":["repair cracked outside gully","outside gully waste water leak"]},
+  "plaster-skimming": {"aliases":["repair and skim cracked plasterboard ceiling","skim cracked hallway ceiling"]}
+}

@@ -51,33 +51,47 @@ not discoverable before it is safe to use.
 
 ## Real-world routing and blind evaluation
 
-The development regression corpus now contains 400 independently written
+The main development regression corpus contains 400 independently written
 homeowner scenarios inspired by public DIYnot topic themes. The original
 50-case set is joined by expansions of 150 and 200 cases. Together they cover
 17 source sections and route against all 222 published Here4Homes services.
 They include easily confused jobs across appliances, security, audio visual,
 planning, home networking, carpentry, building, decorating, electrics,
 flooring, gardens, plastering, plumbing, roofing, tiling, windows and broader
-renovation work. Each case keeps its source URL and one or more human-reviewed
-acceptable routes.
+renovation work.
 
-A separate, frozen 50-case blind set was not used for routing improvements.
-Its one pre-tuning run scored 28/50 overall: 17/25 unseen clean routes, 1/10
-messy routes, 2/5 ambiguous requests, 4/5 multi-job requests and 4/5
-out-of-scope requests. That result is intentionally retained as honest evidence
-of current generalisation limits rather than folded into the passing
-development suite.
+The first frozen blind round originally scored 28/50. Once revealed, its 22
+failures were no longer unbiased, so they became part of a focused 64-case
+development hardening set alongside 42 new adversarial variants. That set rose
+from a frozen 11/64 baseline to 64/64. The current matcher also passes the old
+blind round's 22 original failures and scores 48/50 on the complete old file.
+That is regression evidence, not a new blind result; the immutable first-run
+28/50 remains the only honest score for that round. Two previously passing
+synthetic multi-job forms remain a documented trade-off in the more
+conservative independent-action safeguard.
 
-Run `npm run audit:expanded` and `npm run audit:second` for the two development
-expansions. `npm run audit:blind` reproduces the separately reported blind
-measurement. The normal `npm test` command treats all 400 development scenarios
-as permanent regressions and checks the frozen blind file's integrity without
-tuning against its outcome.
+A fresh round-two blind set was then written from 45 unused DIYnot topics plus
+five synthetic multi-job cases, checked for zero source overlap, frozen at
+SHA-256 `125a9226762ca07b9d8f87c21713b6962a0d62c134bbbcf801a37d101bb8fa57`
+and run once. It scored 37/50 overall: 18/25 unseen routes, 6/10 messy routes,
+5/5 ambiguous requests, 4/5 multi-job requests and 4/5 out-of-scope requests.
+No matcher rule was changed after that result. The 74% score is the current
+untouched measure and remains below the predeclared 80% target.
+
+Run `npm run audit:expanded`, `npm run audit:second` and
+`npm run audit:hardening` for development regressions. `npm run audit:blind`
+and `npm run audit:blind:round2` evaluate the two sealed corpora against the
+current matcher; their historical first-run scores are fixed in the reports,
+not recomputed claims. The normal `npm test` command treats 464 development
+scenarios as behavioural regressions while checking both blind files for
+integrity only.
 
 See [`docs/REAL_WORLD_PROMPT_TESTING.md`](docs/REAL_WORLD_PROMPT_TESTING.md)
-for the methodology, baselines and browser verification, and
+for the full methodology and browser verification,
 [`docs/BLIND_EVALUATION_2026-08-27.md`](docs/BLIND_EVALUATION_2026-08-27.md)
-for the immutable first blind result and failure analysis.
+for the immutable first blind result, and
+[`docs/BLIND_EVALUATION_ROUND_2_2026-08-27.md`](docs/BLIND_EVALUATION_ROUND_2_2026-08-27.md)
+for the sealed 37/50 round-two result and failure analysis.
 
 ## Optional MyJobQuote test connection
 

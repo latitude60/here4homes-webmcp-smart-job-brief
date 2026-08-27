@@ -94,7 +94,9 @@
         "washing machine door seal",
         "fridge not cold enough",
         "washing machine scraping noise",
-        "washing machine knocking noise"
+        "washing machine knocking noise",
+        "integrated dishwasher door slider",
+        "dishwasher door catches cupboard front"
       ],
       "questions": [
         {
@@ -304,9 +306,44 @@
       "summary": "Compare quotes for bathroom repair and read practical tips on what to check before choosing a provider for bathroom repairs, fitting, plumbing, tiling and design.",
       "aliases": [
         "shower valve cover seal",
-        "water behind shower trim"
+        "water behind shower trim",
+        "refit shower rail",
+        "shower rail pulled off tiled wall",
+        "seal shower rail holes",
+        "redo shower grout silicone"
       ],
-      "questions": []
+      "questions": [
+        {
+          "id": "item",
+          "label": "Which bathroom fitting or surface needs repairing?",
+          "placeholder": "For example, a shower rail, screen, bath panel, seal or damaged tile area",
+          "minimum": 5,
+          "optional": true,
+          "evidence": [
+            "\\b(?:shower|rail|screen|bath|panel|seal|silicone|tile|grout|toilet|basin|vanity)\\w*\\b"
+          ]
+        },
+        {
+          "id": "damage",
+          "label": "What is damaged, loose or allowing water through?",
+          "placeholder": "Mention movement, holes, failed seals, cracks or leaks",
+          "minimum": 5,
+          "optional": true,
+          "evidence": [
+            "\\b(?:damage|loose|rip|pull|hole|seal|crack|leak|water|failed|come off)\\w*\\b"
+          ]
+        },
+        {
+          "id": "access",
+          "label": "Is there an access panel or anything that must be preserved?",
+          "placeholder": "Mention concealed fittings, tiles to retain or known access",
+          "minimum": 5,
+          "optional": true,
+          "evidence": [
+            "\\b(?:access|concealed|behind|retain|preserve|without removing|tiled wall)\\w*\\b"
+          ]
+        }
+      ]
     },
     {
       "id": "bathroom-kitchen-and-wc-plumbing",
@@ -331,7 +368,12 @@
         "concealed waste pipe",
         "shower waste pipe through wall",
         "kitchen tap tails fittings",
-        "washing machine waste connection"
+        "washing machine waste connection",
+        "hidden cistern keeps filling",
+        "concealed cistern repair",
+        "flush button hidden cistern",
+        "toilet keeps filling",
+        "toilet will not stop filling"
       ],
       "questions": []
     },
@@ -357,7 +399,10 @@
       "summary": "Compare quotes for bespoke kitchen furniture and read practical tips on what to check before choosing a provider for kitchen fitting, repairs, worktops and related trades.",
       "aliases": [
         "repair kitchen cabinet hinges",
-        "damaged cabinet hinge mounting"
+        "damaged cabinet hinge mounting",
+        "replace kitchen cupboard hinges",
+        "broken cupboard door hinges",
+        "repair fitted kitchen cupboard doors"
       ],
       "questions": []
     },
@@ -496,7 +541,12 @@
         "pyronix deltabell sounder",
         "pyronix alarm programming",
         "second texecom keypad",
-        "recommission euro 46 alarm"
+        "recommission euro 46 alarm",
+        "configure alarm timers",
+        "texecom alarm schedule",
+        "alarm part set timer",
+        "scantronic tamper fault",
+        "alarm tamper reset"
       ],
       "questions": [
         {
@@ -816,8 +866,42 @@
       "title": "Decorative Ironmongers & Metalworkers Quotes",
       "url": "https://here4homes.uk/trades/metalworker/decorative-ironmongery-and-metalwork/",
       "summary": "Compare quotes for decorative ironmongers & metalworkers and read practical tips on what to check before choosing a provider for metal fabrication, gates, railings and repairs.",
-      "aliases": [],
-      "questions": []
+      "aliases": [
+        "cast iron garden bench repair",
+        "refinish cast iron furniture"
+      ],
+      "questions": [
+        {
+          "id": "item",
+          "label": "Which metal item is involved?",
+          "placeholder": "For example, a bench, railing, gate or decorative fitting",
+          "minimum": 5,
+          "optional": true,
+          "evidence": [
+            "\\b(?:bench|furniture|railing|rail|gate|balustrade|frame|ironwork|metalwork)\\w*\\b"
+          ]
+        },
+        {
+          "id": "repair",
+          "label": "What damage or movement needs repairing?",
+          "placeholder": "Mention cracks, broken joints, corrosion, looseness or missing pieces",
+          "minimum": 5,
+          "optional": true,
+          "evidence": [
+            "\\b(?:crack|break|broken|snap|loose|wobbl|joint|rust|corro|weld|repair)\\w*\\b"
+          ]
+        },
+        {
+          "id": "finish",
+          "label": "What finish should be restored or applied?",
+          "placeholder": "For example, cleaning and an exterior painted or protective finish",
+          "minimum": 5,
+          "optional": true,
+          "evidence": [
+            "\\b(?:clean|refinish|paint|coat|protect|finish|outdoor|exterior)\\w*\\b"
+          ]
+        }
+      ]
     },
     {
       "id": "demolition",
@@ -909,9 +993,44 @@
         "clean my house",
         "regular cleaner",
         "deep clean",
-        "domestic cleaner"
+        "domestic cleaner",
+        "clean exterior windows frames sills",
+        "outside window cleaning",
+        "upstairs exterior window cleaning",
+        "reach pole window cleaning"
       ],
-      "questions": []
+      "questions": [
+        {
+          "id": "areas",
+          "label": "Which rooms, windows or outside areas should be cleaned?",
+          "placeholder": "List only areas not already included in the description",
+          "minimum": 5,
+          "optional": true,
+          "evidence": [
+            "\\b(?:room|kitchen|bathroom|bedroom|house|window|frame|sill|outside|exterior|upstairs|downstairs)\\w*\\b"
+          ]
+        },
+        {
+          "id": "condition",
+          "label": "Is any specialist or deep cleaning needed?",
+          "placeholder": "Mention staining, grease, limescale, building dust or ordinary maintenance",
+          "minimum": 5,
+          "optional": true,
+          "evidence": [
+            "\\b(?:deep clean|stain|grease|limescale|dust|mould|dirty|scrub|reach system)\\w*\\b"
+          ]
+        },
+        {
+          "id": "frequency",
+          "label": "Is this a one-off clean or an ongoing service?",
+          "placeholder": "For example, one visit, monthly or another schedule",
+          "minimum": 4,
+          "optional": true,
+          "evidence": [
+            "\\b(?:one.?off|weekly|fortnightly|monthly|regular|ongoing|single visit)\\b"
+          ]
+        }
+      ]
     },
     {
       "id": "door-replacement",
@@ -945,7 +1064,9 @@
         "cracked drain",
         "overflowing drain",
         "blocked drain",
-        "drainage problem"
+        "drainage problem",
+        "outside drain backing up",
+        "drain backs up when washing machine empties"
       ],
       "questions": []
     },
@@ -960,7 +1081,9 @@
         "sewer pipe",
         "drain repair",
         "underground drain",
-        "sewerage"
+        "sewerage",
+        "repair cracked outside gully",
+        "outside gully waste water leak"
       ],
       "questions": []
     },
@@ -1163,7 +1286,9 @@
         "paint outside render",
         "external rendered wall painting",
         "repaint roughcast",
-        "paint roughcast house front"
+        "paint roughcast house front",
+        "clean repair repaint roughcast",
+        "repaint roughcast textured wall"
       ],
       "questions": []
     },
@@ -1187,7 +1312,11 @@
         "render beneath overhang",
         "repair cracked exterior render",
         "rendered window sills repair",
-        "external render window sill"
+        "external render window sill",
+        "hair cracks front render",
+        "repair hairline render cracks",
+        "weatherproof cracked render",
+        "patch exterior render"
       ],
       "questions": [
         {
@@ -1397,7 +1526,11 @@
       "title": "Fitted Bedroom Quotes",
       "url": "https://here4homes.uk/trades/carpenters-and-joiners/fitted-bedroom/",
       "summary": "Compare quotes for fitted bedroom and read practical tips on what to check before choosing a provider for woodwork, fitting, repairs and bespoke joinery.",
-      "aliases": [],
+      "aliases": [
+        "wardrobe sliding doors",
+        "replacement wardrobe doors",
+        "wardrobe sliding door tracks"
+      ],
       "questions": []
     },
     {
@@ -1410,7 +1543,9 @@
       "aliases": [
         "alcove shelving",
         "fitted mdf shelves",
-        "sliding alcove doors"
+        "sliding alcove doors",
+        "repair wardrobe sliding doors",
+        "make replacement wardrobe doors"
       ],
       "questions": []
     },
@@ -1513,7 +1648,11 @@
         "remove old ceramic floor tiles",
         "concrete threshold flexible joint",
         "tile carpet transition",
-        "wide flooring transition"
+        "wide flooring transition",
+        "close gaps around pipes floorboards",
+        "holes around radiator pipes floorboards",
+        "repair floor around pipes",
+        "gaps around heating pipes wooden floor"
       ],
       "questions": []
     },
@@ -1600,9 +1739,45 @@
         "patio drainage falls",
         "retaining work driveway",
         "concrete base on soil beside shed",
-        "storage unit concrete base"
+        "storage unit concrete base",
+        "replace retaining sleepers",
+        "sleepers retaining raised garden bed",
+        "retaining timber sleepers",
+        "raised bed sleepers drainage"
       ],
-      "questions": []
+      "questions": [
+        {
+          "id": "work",
+          "label": "What should be built, replaced or repaired?",
+          "placeholder": "Describe the patio, path, retaining feature, steps or other landscaping",
+          "minimum": 6,
+          "optional": true,
+          "evidence": [
+            "\\b(?:patio|path|retaining|sleepers?|steps?|landscap|raised bed|driveway|paving)\\w*\\b"
+          ]
+        },
+        {
+          "id": "ground",
+          "label": "What preparation, drainage or support is needed?",
+          "placeholder": "Mention excavation, a sub-base, drainage, levels or existing foundations",
+          "minimum": 5,
+          "optional": true,
+          "evidence": [
+            "\\b(?:excavat|sub.?base|drain|level|foundation|soil|ground|retain)\\w*\\b"
+          ]
+        },
+        {
+          "id": "dimensions",
+          "label": "Do you know the approximate size or length?",
+          "placeholder": "A rough area, length or number of items is useful",
+          "minimum": 4,
+          "optional": true,
+          "evidence": [
+            "\\b\\d+(?:[.,]\\d+)?\\s*(?:m|cm|mm|metres?|meters?|feet|ft|square metres?|m2|m²)\\b",
+            "\\b(?:one|two|three|four|five|six|several)\\b"
+          ]
+        }
+      ]
     },
     {
       "id": "garden-maintenance",
@@ -1672,7 +1847,9 @@
       "summary": "Compare quotes for gas boiler and read practical tips on what to check before choosing a provider for heating, boilers, radiators and hot water systems.",
       "aliases": [
         "boiler condensate pipe lockout",
-        "condensate pipe boiler leak"
+        "condensate pipe boiler leak",
+        "boiler losing pressure radiators cold",
+        "boiler keeps losing pressure"
       ],
       "questions": []
     },
@@ -1783,7 +1960,10 @@
         "downpipe",
         "surface water downpipe repair",
         "replace undersized guttering",
-        "rainwater pipe leak"
+        "rainwater pipe leak",
+        "gutter overflow leaking joint",
+        "overflowing gutter joint",
+        "gutter drips down wall"
       ],
       "questions": []
     },
@@ -1803,7 +1983,11 @@
         "secure sliding rugs",
         "hallway rugs",
         "rugs that slide",
-        "install microchip cat flap"
+        "install microchip cat flap",
+        "replace microchip cat flap",
+        "microchip cat flap timber door",
+        "chip cat flap fitted",
+        "refit shower rail tiled wall"
       ],
       "questions": []
     },
@@ -1933,7 +2117,11 @@
         "paint lifts from newly plastered walls",
         "repair exposed angle bead",
         "insulated plasterboard window reveals",
-        "fill electrical chases plaster"
+        "fill electrical chases plaster",
+        "make good plaster around door",
+        "repair plaster door reveals",
+        "plaster around new front door",
+        "inside door reveals plaster"
       ],
       "questions": []
     },
@@ -2052,7 +2240,10 @@
         "lay laminate",
         "laminate floor",
         "fit laminate flooring",
-        "oak effect laminate"
+        "oak effect laminate",
+        "lifting laminate doorway",
+        "loose laminate threshold",
+        "laminate trim popping off"
       ],
       "questions": []
     },
@@ -2158,7 +2349,10 @@
         "thumb turn lock",
         "replacement door lock",
         "composite door offset pad handle",
-        "replace offset pad handle"
+        "replace offset pad handle",
+        "change thumbturn to handles",
+        "multipoint lock handle conversion",
+        "door handles both sides multipoint"
       ],
       "questions": []
     },
@@ -2246,7 +2440,12 @@
       "title": "Metalworker Quotes",
       "url": "https://here4homes.uk/trades/metalworker/metalworker/",
       "summary": "Compare quotes for metalworker and read practical tips on what to check before choosing a provider for metal fabrication, gates, railings and repairs.",
-      "aliases": [],
+      "aliases": [
+        "repair cast iron bench",
+        "cast iron garden furniture",
+        "weld cast iron bench",
+        "broken metal bench leg"
+      ],
       "questions": []
     },
     {
@@ -2348,7 +2547,9 @@
         "smooth walls",
         "plastering walls",
         "plasterboard patch",
-        "plasterboard repair"
+        "plasterboard repair",
+        "repair and skim cracked plasterboard ceiling",
+        "skim cracked hallway ceiling"
       ],
       "questions": [
         {
@@ -2790,7 +2991,9 @@
         "renew tiled roof covering",
         "renew worn tiled covering",
         "repair roof tiles with hooks",
-        "slipped natural slates"
+        "slipped natural slates",
+        "slipped roof slates",
+        "repair slipped slates hooks"
       ],
       "questions": []
     },
@@ -2824,7 +3027,10 @@
         "blanking plate double socket",
         "inline smart switch",
         "smart wall switch",
-        "smart wall switch fault"
+        "smart wall switch fault",
+        "buzzing warm kitchen socket",
+        "socket gets warm and buzzes",
+        "replace scorched sockets"
       ],
       "questions": []
     },
@@ -3021,7 +3227,11 @@
         "fit coving",
         "plain coving",
         "replace coving",
-        "new coving"
+        "new coving",
+        "repair coving gaps",
+        "coving pulling away",
+        "refit loose coving",
+        "coving gaps corners"
       ],
       "questions": []
     },
@@ -3279,7 +3489,10 @@
         "reseal shower tiles",
         "remove stained grout",
         "regrout bathroom tiles",
-        "renew tile grout"
+        "renew tile grout",
+        "shower grout dark patchy",
+        "redo shower grout silicone",
+        "regrout shower and silicone"
       ],
       "questions": []
     },
@@ -3428,7 +3641,11 @@
         "replace upvc window hinges",
         "adjust dropped upvc door",
         "realign upvc windows",
-        "upvc garage door and window"
+        "upvc garage door and window",
+        "upvc door sill repair",
+        "upvc door sill step",
+        "replace door sill step",
+        "damaged upvc threshold"
       ],
       "questions": []
     },
@@ -3439,7 +3656,12 @@
       "title": "Velux & Skylight Window Quotes",
       "url": "https://here4homes.uk/trades/windows-and-conservatories/velux-and-skylight-window/",
       "summary": "Compare quotes for velux & skylight window and read practical tips on what to check before choosing a provider for windows, doors, glazing and conservatory work.",
-      "aliases": [],
+      "aliases": [
+        "repair automated velux",
+        "electric velux repair",
+        "velux motor rain sensor",
+        "roof window opening motor"
+      ],
       "questions": []
     },
     {
@@ -3460,7 +3682,9 @@
         "retile shower enclosure",
         "loose large format wall tiles",
         "complete walk in shower tiling",
-        "xps backer board joints"
+        "xps backer board joints",
+        "replace shower wall tiles renew seals",
+        "remove failed shower tiles waterproof tanking"
       ],
       "questions": []
     },
@@ -3623,7 +3847,9 @@
         "fit timber fire door",
         "heavy external timber door hinges",
         "timber outbuilding door",
-        "hang internal solid core doors"
+        "hang internal solid core doors",
+        "cat flap in timber door",
+        "replace cat flap wooden door"
       ],
       "questions": []
     },

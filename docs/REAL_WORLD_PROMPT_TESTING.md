@@ -89,7 +89,24 @@ for facts that already answer a prompt before it is shown, no more than three
 unresolved prompts are exposed, and none of the 350 expansion cases falls back
 to the original generic size/condition/access trio.
 
-## Frozen blind evaluation: 50 cases
+## Focused hardening after the first blind round
+
+After the first blind result had been recorded, its 22 failures were explicitly
+reclassified as development material. They were combined with 42 newly written
+adversarial variants covering informal British wording, ambiguity, multi-job
+requests and advice-only questions. This 64-case hardening corpus was frozen at
+an 11/64 pre-improvement baseline and now passes 64/64.
+
+The improvements are general rather than prompt-ID exceptions. They include a
+small transparent normalisation map for common colloquial spellings, explicit
+uncertainty groups, advice-only detection, independent-action checks for
+multi-job separators, and reusable service aliases and question sets. The old
+50-case blind file now scores 48/50: all 22 original failures pass, while the
+conservative independent-action safeguard no longer recognises two previously
+passing synthetic multi-job forms. That readback is regression evidence only;
+it does not replace the immutable first-run 28/50.
+
+## First frozen blind evaluation: 50 cases
 
 Only after development tuning finished, a separate 50-case set was created:
 
@@ -111,11 +128,38 @@ and run once before any blind-informed tuning. The first result was 28/50:
 | Multi-job | 4 | 5 |
 | Out of scope | 4 | 5 |
 
-No routing or confidence rules were changed after seeing that score in this
-cycle. The result shows that clean unseen jobs, multi-job requests and obvious
-out-of-scope requests are substantially stronger than colloquial wording and
-uncertainty calibration. The exact cohort definition and all 22 failures are
+The result shows that clean unseen jobs, multi-job requests and obvious
+out-of-scope requests were substantially stronger than colloquial wording and
+uncertainty calibration. The exact cohort definition and all 22 failures remain
 recorded in `docs/BLIND_EVALUATION_2026-08-27.md`.
+
+## Second frozen blind evaluation: 50 cases
+
+After the focused hardening work and browser verification were complete, a new
+set was written without invoking the matcher. It contains the same 25/10/5/5/5
+cohort split. Forty-five cases are independently written from unused DIYnot
+page-3 topic themes and five are synthetic multi-job requests. All 45 public
+source URLs are unique and none overlaps any earlier development or blind
+corpus.
+
+The set was frozen at SHA-256
+`125a9226762ca07b9d8f87c21713b6962a0d62c134bbbcf801a37d101bb8fa57`
+and run once. No matcher or expectation was changed after the result:
+
+| Cohort | Passed | Total |
+| --- | ---: | ---: |
+| Unseen route | 18 | 25 |
+| Messy route | 6 | 10 |
+| Ambiguous | 5 | 5 |
+| Multi-job | 4 | 5 |
+| Out of scope | 4 | 5 |
+| **Overall** | **37** | **50** |
+
+The 74% overall result is below the predeclared 80% target. It nevertheless
+shows substantial genuine progress: messy routes improved from 1/10 to 6/10,
+and explicit ambiguity improved from 2/5 to 5/5. The 13 untouched failures are
+recorded in `docs/BLIND_EVALUATION_ROUND_2_2026-08-27.md`; they remain future
+development material and were not tuned in this cycle.
 
 ## Browser and WebMCP verification
 
@@ -160,15 +204,26 @@ five after a route is selected, matching the progressive discovery model. A
 fresh empty-page check after the second expansion reconfirmed that the Shape
 panel is absent and only `find_home_service` is discoverable initially.
 
+The hardening browser pass then exercised a colloquial concealed-cistern fault,
+cast-iron furniture repair, an explicitly uncertain crack, a builder-deposit
+advice question and a chimney-plus-kitchen two-job request. It caught one real
+integration defect that unit tests alone did not make visible: the page was
+still auto-selecting the kitchen route for the two-job request. Multi-job
+results now deliberately withhold a suggested route, keep the Shape panel
+closed and expose only the two route-resolution tools. The refreshed browser
+showed Leadwork and Bespoke Kitchen Furniture as separate choices with the
+warning visible to the homeowner.
+
 ## Automated scope and limits
 
 The suite also verifies invalid and valid UK postcode handling, server
 reconstruction of canonical routes, provider test-only boundaries, permission
-sequencing and staged WebMCP discovery. It currently contains 426 passing tests:
-all 400 development cases are behavioural regressions, while one integrity-only
-test freezes the blind set without requiring its failures to pass.
+sequencing and staged WebMCP discovery. It currently contains 496 passing tests.
+The 400 main scenarios and 64 focused hardening cases are behavioural
+regressions; each 50-case blind file has an integrity-only test, so an untouched
+failure is never made a requirement merely to turn the suite green.
 
 This is not a claim that every way of describing 222 services is solved. The
-blind result explicitly shows remaining limits. In a future development cycle,
-these 22 blind failures can become versioned regressions, but a new untouched
-blind set must then be created before measuring again.
+round-two blind result explicitly shows remaining limits. In a future
+development cycle, its 13 failures can become versioned regressions, but a new
+untouched blind set must then be created before measuring again.

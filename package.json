@@ -9,6 +9,8 @@
     "audit:expanded": "node tools/audit-expanded-prompts.mjs --summary",
     "audit:second": "node tools/audit-expanded-prompts.mjs --file=test/second-expansion-prompts.jsonl --summary",
     "audit:blind": "node tools/evaluate-blind-set.mjs",
+    "audit:blind:round2": "node tools/evaluate-blind-set.mjs --file=test/blind-evaluation-round-2.jsonl",
+    "audit:hardening": "node tools/evaluate-blind-set.mjs --file=test/hardening-prompts.jsonl",
     "start": "node server/index.mjs",
     "test": "node --test",
     "check": "node --check server/index.mjs && node --check public/app.js && node --check public/webmcp.js"

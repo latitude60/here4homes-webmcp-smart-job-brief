@@ -69,12 +69,19 @@ expansion began at 79 acceptable routes and now reaches 150; the new 200-case
 expansion began at 98 and now reaches 200. Both also check route confidence,
 canonical URLs, description readiness and optional follow-ups.
 
-To avoid presenting tuned regression performance as unseen performance, a
-separate 50-case blind set was frozen only after that work finished. Its first
-run scored 28/50 and remains unchanged in the public repository, with the hash,
-cohort scores and failures documented. It shows strong opportunities around
-messy wording and ambiguity while giving a reproducible baseline for the next
-iteration.
+To avoid presenting tuned regression performance as unseen performance, the
+first separate 50-case blind set was frozen only after that work finished. Its
+first run scored 28/50. Once revealed, those failures became a transparent
+64-case hardening programme with new adversarial variants; that development set
+moved from 11/64 to 64/64.
+
+A second untouched 50-case set was then sourced, checked for zero overlap,
+hashed and run once without post-result tuning. It scored 37/50 overall: 18/25
+unseen routes, 6/10 messy routes, 5/5 ambiguous requests, 4/5 multi-job requests
+and 4/5 out-of-scope questions. The public repository preserves both rounds,
+their hashes and every failure. This is useful evidence of genuine progress—
+especially the perfect ambiguity sample—without pretending that 74% is already
+enough for unrestricted production autonomy.
 
 ## How WebMCP was implemented
 
