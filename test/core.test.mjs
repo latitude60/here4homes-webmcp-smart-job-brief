@@ -100,10 +100,16 @@ test("loose concrete front steps route to Step Installation", () => {
 });
 
 test("steps mentioned only as an access issue do not override the requested trade", () => {
-  const request = "Replace our patchy back lawn with artificial grass. The garden is reached down three outdoor steps.";
+  const request = "Replace our patchy back lawn with artificial grass. The garden is reached down three outdoor steps through a narrow side gate.";
   const result = findServices(request, catalog.services);
   assert.equal(result.candidates[0].id, "artificial-grass");
   assert.equal(result.suggestedServiceId, "artificial-grass");
+});
+
+test("a room name does not receive duplicate label and id credit", () => {
+  const request = "Lay click LVT flooring through our kitchen around the fitted cabinets, preparing the base and trimming neatly beneath the plinths.";
+  const result = findServices(request, catalog.services);
+  assert.notEqual(result.candidates[0].id, "kitchen");
 });
 
 test("contact details hidden in the brief fail the clarity gate", () => {

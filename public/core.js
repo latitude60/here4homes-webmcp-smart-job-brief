@@ -46,6 +46,81 @@ const TAXONOMY_QUESTIONS = {
     question("permissions", "Are drawings or permissions already in place?", "For example, not yet, drawings complete or planning approved", 4, ["\\b(?:planning|building regulations?|building control|drawings?|architect|approved|permitted development)\\b"]),
     question("access", "Are there access or occupation constraints?", "Mention parking, shared access, children, pets or living on site", 4, ["\\b(?:access|parking|shared|occupied|living on site|children|pets?)\\b"]),
   ],
+  "painters-and-decorators": [
+    question("surfaces", "Which rooms or outside surfaces need decorating?", "Mention walls, ceilings, woodwork, doors or elevations not already described", 6, ["\\b(?:bedroom|lounge|hall|kitchen|room|wall|ceiling|woodwork|door|window|elevation|outside|external)\\w*\\b"]),
+    question("condition", "What preparation or repairs are needed first?", "For example, cracks, stains, peeling paint or sound clean surfaces", 5, ["\\b(?:crack|stain|peel|flak|patch|mould|damp|chip|strip|repair|prepare)\\w*\\b"]),
+    question("finish", "Do you have a colour or finish in mind?", "Include any paint type, colour or sheen preference", 4, ["\\b(?:colour|color|white|emulsion|gloss|satin|matt|matte|oil|finish|paint)\\w*\\b"]),
+    question("access", "Could height, furniture or access affect the work?", "Mention scaffolding, high ceilings, occupied rooms or no known issue", 4, ["\\b(?:access|scaffold|two[- ]storey|high ceiling|furniture|occupied)\\w*\\b"]),
+  ],
+  flooring: [
+    question("area", "Which rooms and roughly how much floor are involved?", "A room list or approximate square-metre area is useful", 5, ["\\b(?:kitchen|bathroom|lounge|hall|bedroom|room|ground floor|upstairs|downstairs)\\w*\\b", "\\b\\d+(?:[.,]\\d+)?\\s*(?:m|metres?|square metres?|m2|m²)\\b"]),
+    question("existing", "What floor or subfloor is there now?", "Mention timber, concrete, tiles, carpet or anything to remove", 5, ["\\b(?:timber|wood|concrete|tile|carpet|vinyl|laminate|lvt|screed|subfloor|plywood|remove|existing)\\w*\\b"]),
+    question("condition", "Does the base need levelling or repair?", "Mention damp, movement, cracks, slopes or uneven areas", 5, ["\\b(?:damp|bounce|movement|crack|slope|uneven|level|damage|repair)\\w*\\b"]),
+    question("finish", "What finished flooring would you like?", "For example, vinyl, timber, laminate, carpet or advice", 4, ["\\b(?:vinyl|lvt|timber|wood|laminate|carpet|linoleum|rubber|tile|finish)\\w*\\b"]),
+  ],
+  "heating-engineers": [
+    question("system", "Which heating equipment or controls are involved?", "Mention the boiler, radiator, thermostat, programmer, cylinder or fire", 5, ["\\b(?:boiler|radiator|thermostat|programmer|receiver|cylinder|gas fire|stove|heating|hive|eph)\\w*\\b"]),
+    question("problem", "What is happening now, or what result do you want?", "Include faults, noises, cold rooms or the installation you want", 6, ["\\b(?:fault|noise|not working|wont|will not|cold|replace|install|repair|set up|configure|balance)\\w*\\b"]),
+    question("property", "Which rooms or property type should be allowed for?", "For example, four bedrooms in a two-storey semi", 5, ["\\b(?:bedroom|room|flat|bungalow|terrace|semi|detached|storey)\\w*\\b"]),
+    question("access", "Is any equipment boxed in or difficult to reach?", "Mention loft, cupboard, flooring or no known restriction", 4, ["\\b(?:access|boxed|cupboard|loft|underfloor|beneath|concealed)\\w*\\b"]),
+  ],
+  roofers: [
+    question("roof", "Which roof area and covering are involved?", "For example, a pitched tiled house roof, flat garage or dormer junction", 6, ["\\b(?:pitched|flat|garage|dormer|main roof|extension|tile|slate|felt|single ply|chimney|gable)\\w*\\b"]),
+    question("problem", "What damage or water entry have you noticed?", "Mention leaks, missing pieces, mould, movement or worn surfaces", 5, ["\\b(?:leak|water|mould|missing|broken|crack|worn|loose|damage|blister)\\w*\\b"]),
+    question("extent", "Do you know the rough extent of the work?", "A tile count, elevation or approximate area is useful", 4, ["\\b(?:one|two|three|four|five|six|seven|eight|nine|ten|twelve|several|rear|front|side|whole|section|\\d+)\\b"]),
+    question("access", "Could roof access or height be difficult?", "Mention conservatories, narrow access, scaffolding or no known issue", 4, ["\\b(?:access|scaffold|height|two[- ]storey|three[- ]storey|conservatory|narrow)\\w*\\b"]),
+  ],
+  tilers: [
+    question("surfaces", "Which floors, walls or outside areas need tiling?", "Mention any surface not already included", 5, ["\\b(?:floor|wall|shower|bathroom|kitchen|splashback|patio|terrace|outside|external)\\w*\\b"]),
+    question("tiles", "Do you know the tile material, size or pattern?", "For example, porcelain slabs, patterned ceramic tiles or no choice yet", 5, ["\\b(?:porcelain|ceramic|stone|slab|pattern|mosaic|large format|tile)\\w*\\b"]),
+    question("preparation", "What preparation or waterproofing is needed?", "Mention old tiles, levelling, backer boards, membranes or sound surfaces", 5, ["\\b(?:remove|old tile|level|backer|board|membrane|waterproof|primer|slurry|crack|damage)\\w*\\b"]),
+    question("area", "Do you know the approximate area?", "A rough square-metre estimate or room size is fine", 4, ["\\b\\d+(?:[.,]\\d+)?\\s*(?:m|metres?|square metres?|m2|m²)\\b"]),
+  ],
+  "windows-and-conservatories": [
+    question("openings", "How many windows or doors are involved?", "Include a rough quantity and locations", 4, ["\\b(?:one|two|three|four|five|six|several|\\d+)\\s+(?:upvc |wooden |timber |sash |casement )?(?:window|door)s?\\b"]),
+    question("type", "What are they made from or what style are they?", "For example, uPVC French doors, wooden sash windows or leaded glass", 4, ["\\b(?:upvc|pvc|timber|wooden|sash|casement|french|leaded|decorative|double glazed)\\w*\\b"]),
+    question("problem", "What is wrong now, or what should change?", "Mention draughts, movement, broken glass, locks or replacement work", 5, ["\\b(?:draught|drop|catch|bind|broken|crack|lock|hinge|replace|repair|adjust|realign)\\w*\\b"]),
+    question("access", "Could height or access affect the work?", "Mention upper floors, restricted access or no known issue", 4, ["\\b(?:access|upstairs|upper floor|first floor|second floor|scaffold|height)\\w*\\b"]),
+  ],
+  "carpenters-and-joiners": [
+    question("item", "What timber item or fitted feature is involved?", "Mention stairs, doors, worktops, shelving, furniture or another item", 5, ["\\b(?:stair|stringer|newel|door|worktop|shelf|shelves|furniture|panel|bridge|timber|wood)\\w*\\b"]),
+    question("dimensions", "Do you know the approximate size or quantity?", "A rough measurement or number of items is useful", 4, ["\\b\\d+(?:[.,]\\d+)?\\s*(?:m|cm|mm|metres?|meters?|feet|ft)\\b", "\\b(?:one|two|three|four|five|six|pair|several)\\b"]),
+    question("condition", "Is anything damaged or being replaced?", "Mention cracks, rot, movement, wear or existing items to remove", 5, ["\\b(?:damage|crack|split|rot|movement|worn|repair|replace|remove|scratch|sag)\\w*\\b"]),
+    question("finish", "What material or finish would you like?", "For example, oak, painted MDF, matching timber or no preference", 4, ["\\b(?:oak|mdf|hardwood|softwood|timber|wood|painted|oiled|finish|match)\\w*\\b"]),
+  ],
+  handymen: [
+    question("tasks", "Is there any other small repair or fitting to include?", "List only related tasks not already covered", 6, ["\\b(?:fit|install|repair|replace|box in|shelf|skirting|cabinet|pipe|appliance|key safe)\\w*\\b"]),
+    question("quantity", "How many items or areas are involved?", "A rough count or measurement is enough", 4, ["\\b(?:one|two|three|four|five|six|pair|several|\\d+)\\b"]),
+    question("materials", "Are materials already available?", "Say whether items are supplied or should be included", 4, ["\\b(?:supplied|already have|materials?|replacement|new|matching)\\w*\\b"]),
+    question("access", "Could access or occupied rooms affect the work?", "Mention parking, furniture, pets or no known issue", 4, ["\\b(?:access|parking|furniture|occupied|pets?)\\w*\\b"]),
+  ],
+  locksmiths: [
+    question("door", "Which door and lock type are involved?", "Mention timber, uPVC, multipoint, night latch or anything known", 5, ["\\b(?:front|back|side|garage|timber|wooden|upvc|multipoint|mortice|night latch|lock|key safe)\\w*\\b"]),
+    question("problem", "What is the current problem or requested change?", "Mention stiffness, damage, lost access or the new arrangement wanted", 5, ["\\b(?:stiff|stuck|damage|broken|lost|replace|fit|install|convert|split spindle|thumb turn)\\w*\\b"]),
+    question("access", "Can the property currently be secured and accessed?", "Say whether the door opens and locks, or if this is urgent", 4, ["\\b(?:opens?|locks?|secure|locked out|urgent|emergency|access)\\w*\\b"]),
+  ],
+  "loft-conversion": [
+    question("use", "What would you like the loft to become?", "For example, a bedroom, office, games room or storage area", 5, ["\\b(?:bedroom|office|games room|bathroom|storage|living space|room)\\w*\\b"]),
+    question("current", "What is already present in the loft?", "Mention boarding, insulation, stairs, windows or an existing partial conversion", 5, ["\\b(?:existing|partial|board|insulat|stair|ladder|window|velux|rooflight)\\w*\\b"]),
+    question("property", "What type of property and roof is it?", "For example, a 1930s bungalow with a hipped roof", 5, ["\\b(?:bungalow|terrace|semi|detached|cottage|flat|pitched|hipped|trussed)\\w*\\b"]),
+    question("permissions", "Are drawings or approvals already in place?", "Mention planning, building control or drawings if known", 4, ["\\b(?:planning|building control|building regulations?|drawings?|architect|approved)\\w*\\b"]),
+  ],
+  "aerial-network": [
+    question("areas", "Which rooms or outside areas need a connection?", "Include a rough room count and any detached buildings", 5, ["\\b(?:room|study|office|garden|garage|loft|outside|outdoor)\\w*\\b"]),
+    question("connection", "What signal, network or equipment is involved?", "Mention Ethernet, fibre, Wi-Fi, aerial, satellite or audio equipment", 5, ["\\b(?:ethernet|fibre|fttp|wi-?fi|router|network|aerial|satellite|speaker|audio)\\w*\\b"]),
+    question("existing", "What cabling or equipment is already present?", "Say what you know, or leave this blank for a survey", 5, ["\\b(?:existing|current|cable|socket|router|dish|aerial|backhaul)\\w*\\b"]),
+  ],
+  drainage: [
+    question("location", "Where is the drainage problem?", "Mention an outside drain, underground pipe, sewer, soakaway or surface-water connection", 5, ["\\b(?:outside|garden|drive|kitchen|bathroom|underground|sewer|soakaway|surface water|downpipe|drain)\\w*\\b"]),
+    question("problem", "What is the drain or pipe doing now?", "Mention blockage, overflow, smells, cracks, sinking or leakage", 5, ["\\b(?:block|overflow|smell|crack|sink|leak|slow|back up|collapse)\\w*\\b"]),
+    question("urgency", "Is sewage or water currently escaping?", "Say whether it is active, contained or intermittent", 4, ["\\b(?:active|currently|escaping|overflowing|contained|intermittent|heavy rain)\\w*\\b"]),
+    question("access", "Are covers or pipe routes accessible?", "Mention covers, excavation, shared drains or restricted access", 4, ["\\b(?:access|cover|excavat|shared|beneath|under|restricted)\\w*\\b"]),
+  ],
+  kitchen: [
+    question("scope", "Which parts of the kitchen work are included?", "Mention cabinets, worktops, flooring, appliances, plumbing or electrics", 6, ["\\b(?:cabinet|cupboard|worktop|floor|appliance|sink|tap|plumb|electric|oven|hob)\\w*\\b"]),
+    question("layout", "Is the layout staying the same?", "Say whether units or services are moving, or if the existing layout is retained", 5, ["\\b(?:layout|moving|move|same position|reconfigure|island|extension)\\w*\\b"]),
+    question("supply", "Are units and appliances already supplied?", "Mention any chosen kitchen, worktops or appliances", 5, ["\\b(?:supplied|ordered|already have|chosen|new cabinets?|new kitchen|appliance)\\w*\\b"]),
+  ],
 };
 
 const DEFAULT_QUESTIONS = [
@@ -98,21 +173,31 @@ function scoreService(query, service) {
 
   let score = 0;
   const reasons = [];
+  let bestAliasScore = 0;
+  let bestAliasReason = "";
   for (const alias of aliases) {
+    let aliasScore = 0;
+    let aliasReason = "";
     if (normalQuery === alias) {
-      score += 150;
-      reasons.push(`exactly matches “${alias}”`);
+      aliasScore = 150;
+      aliasReason = `exactly matches “${alias}”`;
     } else if (alias.length >= 5 && normalQuery.includes(alias)) {
-      score += 112 + Math.min(alias.length, 30);
-      reasons.push(`mentions “${alias}”`);
+      aliasScore = 112 + Math.min(alias.length, 30);
+      aliasReason = `mentions “${alias}”`;
     } else {
       const aliasStems = meaningfulTokens(alias).map(stem);
       if (aliasStems.length >= 2 && aliasStems.every((token) => queryStems.has(token))) {
-        score += 82 + aliasStems.length * 7;
-        reasons.push(`means “${alias}”`);
+        aliasScore = 82 + aliasStems.length * 7;
+        aliasReason = `means “${alias}”`;
       }
     }
+    if (aliasScore > bestAliasScore) {
+      bestAliasScore = aliasScore;
+      bestAliasReason = aliasReason;
+    }
   }
+  score += bestAliasScore;
+  if (bestAliasReason) reasons.push(bestAliasReason);
   if (normalQuery === label || normalQuery === id) {
     score += 140;
     reasons.push("uses the service name");
@@ -121,7 +206,10 @@ function scoreService(query, service) {
       score += 95;
       reasons.push(`mentions “${service.label}”`);
     }
-    if (id.length >= 4 && normalQuery.includes(id)) score += 88;
+    // Many broad catalogue routes use the same single word for both their ID
+    // and label (for example, Kitchen or Driveway). Counting that occurrence
+    // twice makes a room or location look like the requested trade.
+    if (id !== label && id.length >= 4 && normalQuery.includes(id)) score += 88;
   }
 
   let matches = 0;

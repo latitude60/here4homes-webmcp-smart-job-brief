@@ -7,15 +7,15 @@ import {
   permissionVersion,
   questionsFor,
   suggestedQuestionsFor,
-} from "./core.js?v=20260827j";
-import { installWebMCP } from "./webmcp.js?v=20260827j";
+} from "./core.js?v=20260827l";
+import { installWebMCP } from "./webmcp.js?v=20260827l";
 
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
 const escapeHtml = (value = "") => String(value).replace(/[&<>'"]/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" }[char]));
 
 const [catalogResponse, bootstrapResponse] = await Promise.all([
-  fetch("/data/services.json?v=20260827j"),
+  fetch("/data/services.json?v=20260827l"),
   fetch("/api/bootstrap", { credentials: "same-origin" }),
 ]);
 if (!catalogResponse.ok || !bootstrapResponse.ok) {

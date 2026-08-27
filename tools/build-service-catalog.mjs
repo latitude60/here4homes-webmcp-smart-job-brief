@@ -11,15 +11,30 @@ const sourcePath = resolve(
   "public_trade_inventory_raw.json",
 );
 const overridesPath = resolve(projectRoot, "public", "data", "service-overrides.json");
+const expandedOverridesPath = resolve(projectRoot, "public", "data", "service-overrides-expanded.json");
 const outputPath = resolve(projectRoot, "public", "data", "services.json");
 
-const [sourceText, overridesText] = await Promise.all([
+const [sourceText, overridesText, expandedOverridesText] = await Promise.all([
   readFile(sourcePath, "utf8"),
   readFile(overridesPath, "utf8"),
+  readFile(expandedOverridesPath, "utf8"),
 ]);
 
 const source = JSON.parse(sourceText);
-const overrides = JSON.parse(overridesText);
+const baseOverrides = JSON.parse(overridesText);
+const expandedOverrides = JSON.parse(expandedOverridesText);
+const overrides = Object.fromEntries(
+  [...new Set([...Object.keys(baseOverrides), ...Object.keys(expandedOverrides)])].map((id) => {
+    const base = baseOverrides[id] || {};
+    const expanded = expandedOverrides[id] || {};
+    return [id, {
+      ...base,
+      ...expanded,
+      aliases: [...new Set([...(base.aliases || []), ...(expanded.aliases || [])])],
+      questions: expanded.questions || base.questions || [],
+    }];
+  }),
+);
 
 function cleanHtml(value = "") {
   return value

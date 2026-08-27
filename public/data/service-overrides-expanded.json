@@ -1,0 +1,142 @@
+{
+  "burglar-security-and-intruder-alarm": {
+    "aliases": ["alarm engineer", "alarm app offline", "alarm panel fault", "repair house alarm", "repair home alarm", "wired alarm panel", "alarm keypad fault", "alarm fuse blowing", "service burglar alarm", "replace alarm system"],
+    "questions": [
+      {"id": "system", "label": "What alarm system or equipment is involved?", "placeholder": "Include a make or model if known, or describe the panel, keypad or sensors", "minimum": 4, "optional": true, "evidence": ["\\b(?:alarm|panel|keypad|sensor|door contact|bell box|texecom|pyronix|scantronic|honeywell|acenta)\\w*\\b"]},
+      {"id": "problem", "label": "What is the alarm doing now?", "placeholder": "For example, offline, sounding, unresponsive or showing a fault code", "minimum": 5, "optional": true, "evidence": ["\\b(?:offline|fault|error|unresponsive|not (?:working|silenc)|blow|tamper|trigger|disconnect)\\w*\\b"]},
+      {"id": "result", "label": "Would you like a repair, service or replacement?", "placeholder": "Say what you prefer, or leave this blank if you want the engineer to advise", "minimum": 4, "optional": true, "evidence": ["\\b(?:repair|service|replace|new|restore|diagnos|check)\\w*\\b"]}
+    ]
+  },
+  "security": {"aliases": ["home security repair", "security system repair", "security installer"]},
+  "cctv": {
+    "aliases": ["video doorbell camera", "camera cable protection", "protect cctv cables", "cctv engineer", "repair security cameras"],
+    "questions": [
+      {"id": "coverage", "label": "Which areas should the cameras cover?", "placeholder": "For example, the drive, front door and rear garden", "minimum": 5, "optional": true, "evidence": ["\\b(?:drive|driveway|front door|rear|back garden|side|garage|entrance|camera)\\w*\\b"]},
+      {"id": "system", "label": "Is there an existing camera or recording system?", "placeholder": "Mention any existing cameras, recorder, cabling or app", "minimum": 5, "optional": true, "evidence": ["\\b(?:existing|camera|recorder|nvr|dvr|cable|app|phone viewing)\\w*\\b"]},
+      {"id": "features", "label": "Are any features particularly important?", "placeholder": "For example, night vision, phone alerts or no preference", "minimum": 4, "optional": true, "evidence": ["\\b(?:night vision|phone|alert|motion|record|audio|doorbell)\\w*\\b"]}
+    ]
+  },
+  "access-control-and-door-entry": {"aliases": ["wired video doorbell", "install video doorbell", "smart door lock", "install smart lock", "door entry system", "gate remote control", "electric gate remote"]},
+  "security-gates-and-bollard": {"aliases": ["electric driveway gate", "electric gate remote", "automated gates", "composite driveway gates"]},
+  "lock-fitting": {"aliases": ["fit key safe", "install key safe", "fit smart lock", "split spindle lock", "thumb turn lock", "replacement door lock"]},
+  "locksmith": {"aliases": ["multipoint lock repair", "door lock conversion", "repair door lock"]},
+
+  "appliance-installation": {
+    "aliases": ["appliance repair", "appliance engineer", "washer dryer repair", "washing machine repair", "washing machine drain fault", "washing machine stops with water", "dishwasher repair", "dishwasher heating fault", "fridge freezer repair", "freezer repair", "freezer defrost heater", "built in microwave replacement", "induction hob fault", "induction hob will no longer switch on", "replace appliance", "washing machine door seal"],
+    "questions": [
+      {"id": "appliance", "label": "Which appliance needs attention?", "placeholder": "Include the type, make and model if known", "minimum": 4, "optional": true, "evidence": ["\\b(?:washing machine|washer dryer|dishwasher|fridge|freezer|microwave|hob|oven|appliance|electrolux|bosch|hoover|lg|siemens|zanussi)\\b"]},
+      {"id": "fault", "label": "What is the appliance doing or failing to do?", "placeholder": "Mention any error code, leak, unusual noise or failed cycle", "minimum": 5, "optional": true, "evidence": ["\\b(?:fault|error|failed?|wont|will not|not (?:heat|drain|cool|switch)|defrost|leak|cycle|torn|broken)\\w*\\b"]},
+      {"id": "installation", "label": "Is it built in or difficult to access?", "placeholder": "For example, integrated between kitchen cabinets or freestanding", "minimum": 4, "optional": true, "evidence": ["\\b(?:built[- ]in|integrated|freestanding|cabinet|housing|access)\\w*\\b"]}
+    ]
+  },
+  "gas-ovens-and-hob": {"aliases": ["gas grill installation", "reinstall gas grill", "gas oven connection", "gas hob installation"]},
+  "electric-shower-installation": {"aliases": ["electric shower repair", "replace electric shower", "triton electric shower", "electric shower fault"]},
+  "electric-cooker-installation": {
+    "aliases": ["induction hob installation", "induction hob will no longer switch on", "electric hob fault", "electric oven induction hob", "oven isolation switch", "oven and hob connection", "electric cooker outlet"],
+    "questions": [
+      {"id": "appliance", "label": "Which cooker, oven or hob is being connected?", "placeholder": "Include the appliance type, make, model or electrical rating if known", "minimum": 4, "optional": true, "evidence": ["\\b(?:cooker|oven|hob|range|induction|ceramic)\\w*\\b"]},
+      {"id": "supply", "label": "Is a suitable cooker circuit and isolation point already present?", "placeholder": "Mention any existing cooker outlet, circuit, cable or isolation switch", "minimum": 4, "optional": true, "evidence": ["\\b(?:circuit|cable|outlet|isolation|isolator|cooker switch|supply)\\w*\\b"]},
+      {"id": "removal", "label": "Does an old appliance need disconnecting or removing?", "placeholder": "Say what is there now, or leave this blank if nothing needs removing", "minimum": 3, "optional": true, "evidence": ["\\b(?:remove|disconnect|replace|old|existing|take away)\\w*\\b"]}
+    ]
+  },
+
+  "builder": {"aliases": ["remove internal brick wall", "remove part of an internal brick wall", "widen wall opening", "alter masonry opening", "garage door lintel", "external threshold repair"]},
+  "demolition": {"aliases": ["remove brick wall", "remove internal brickwork", "demolish internal wall"]},
+  "structural-steelwork": {"aliases": ["fit new lintel", "garage lintel", "steel beam support", "strengthen steel beam", "structural wall opening"]},
+  "damp-proofing": {"aliases": ["repair damp proof membrane", "damp proof membrane", "ground floor dpm", "damp course bridging", "damp inside plaster", "old damp proof holes"]},
+  "garage-and-outbuilding-construction": {"aliases": ["brick storage building", "garden storage building", "build brick store"]},
+  "bricklayer": {"aliases": ["blockwork pier", "reshape blockwork", "make good brick opening", "repair external brickwork"]},
+  "paving": {"aliases": ["relay cracked patio", "relay patio slabs", "correct patio falls", "repoint block paving", "stabilise block paving", "porcelain patio slabs"]},
+  "hard-landscaping": {"aliases": ["convert front garden to driveway", "patio drainage falls", "retaining work driveway"]},
+  "leadwork": {"aliases": ["lead flashing repair", "refit lead flashing", "flashing chase", "chimney flashing leak"]},
+  "repointing": {"aliases": ["repoint flashing chase", "repair mortar joints", "repoint brick chase"]},
+
+  "internal-painting-and-decorating": {"aliases": ["paint bleeding through", "patchy wall paint", "repaint lounge", "paint kitchen cupboards", "repaint kitchen cupboard doors", "strip old paint", "paint staircase woodwork", "repaint room walls"]},
+  "external-painting-wall": {"aliases": ["paint tyrolean render", "repaint rendered elevation", "paint outside render", "external rendered wall painting"]},
+  "external-painting-windows-and-door": {"aliases": ["repair and paint front door", "repaint wooden front door", "refinish front door"]},
+  "brick-and-stone-cleaning": {"aliases": ["remove bitumen from brickwork", "clean exposed brickwork", "strip coating from bricks"]},
+
+  "solar-panels": {"aliases": ["install solar panel system", "house solar panels", "roof solar installation", "solar pv system"]},
+  "electrician": {"aliases": ["electric towel rail", "electrical fault diagnosis", "test electrical supply"]},
+  "electrician-sockets-fittings": {"aliases": ["external sockets", "weatherproof sockets", "replace cracked sockets", "double sockets outside"]},
+  "lighting-and-power": {"aliases": ["flickering led spotlights", "replace led dimmer", "kitchen downlights", "fire rated downlights", "smart pir sensor", "driveway lights", "garden pir light"]},
+
+  "screeding": {"aliases": ["level uneven subfloor", "sand cement screed", "floor screed", "smooth concrete floor", "level mixed subfloor"]},
+  "flooring": {"aliases": ["prepare subfloor", "replace kitchen floor", "damaged kitchen floor covering", "repair bouncy floor", "general flooring work"]},
+  "thermal-insulation": {"aliases": ["suspended floor insulation", "insulate ground floor", "external wall insulation repair", "insulate between joists"]},
+  "loft-conversion": {"aliases": ["games room in loft", "convert unused loft into games room", "partial loft conversion", "convert loft room", "loft conversion airflow"]},
+  "linoleum-flooring": {"aliases": ["sheet vinyl flooring", "fit sheet vinyl"]},
+  "plastic-and-rubber-flooring": {"aliases": ["click lvt flooring", "lay lvt floor", "luxury vinyl tiles"]},
+  "staircases-wooden": {"aliases": ["replacement timber balustrade", "replace stair balustrade", "stair stringer repair", "newel post and stringer", "repair timber staircase"]},
+  "carpenter-and-joiner": {"aliases": ["timber balustrade", "repair wooden bridge", "hardwood plug repair", "repair stair stringer", "join newel post", "general carpentry"]},
+  "handymen-curtains-shelving": {"aliases": ["build mdf shelves", "fit alcove shelves", "install shelving"]},
+  "general-fitted-furniture": {"aliases": ["alcove shelving", "fitted mdf shelves", "sliding alcove doors"]},
+  "carpenters-joiners-skirting": {"aliases": ["utility room skirting", "fit moisture resistant skirting", "replace skirting boards"]},
+  "solid-timber-flooring": {"aliases": ["repair oak floor", "solid oak floor repair"]},
+  "kitchen-worktops-wood-and-laminate": {"aliases": ["fit oak worktops", "cut oak worktop", "solid wood kitchen worktop"]},
+
+  "lawns-turfing-and-seeding": {"aliases": ["restore damaged lawn", "reseed dry lawn", "returf damaged lawn"]},
+  "log-cabins-and-timber-framed-building": {"aliases": ["repair log cabin", "garden log cabin repair", "log cabin water ingress"]},
+  "rainwater-harvesting": {
+    "aliases": ["connect rainwater tanks", "garden rainwater tanks", "rainwater tank overflow"],
+    "questions": [
+      {"id": "storage", "label": "What rainwater storage is already there or planned?", "placeholder": "For example, two water butts, linked tanks or an underground tank; include capacity if known", "minimum": 4, "optional": true, "evidence": ["\\b(?:tank|water butt|storage|litre|underground)\\w*\\b"]},
+      {"id": "source", "label": "Where should the rainwater be collected from?", "placeholder": "Mention the roof, gutter or downpipe and roughly where it is", "minimum": 4, "optional": true, "evidence": ["\\b(?:roof|gutter|downpipe|collection point|rainwater pipe)\\w*\\b"]},
+      {"id": "use", "label": "How would you like to use or deliver the stored water?", "placeholder": "For example, a hose, greenhouse irrigation, gravity feed or pump", "minimum": 4, "optional": true, "evidence": ["\\b(?:watering|irrigation|greenhouse|hose|pump|gravity|toilet|washing machine|supply)\\w*\\b"]}
+    ]
+  },
+  "soil-irrigation-and-drainage": {"aliases": ["garden irrigation tanks", "water lawn from tanks", "garden watering system"]},
+  "pond-and-water-feature": {"aliases": ["bridge over garden stream", "repair pond bridge"]},
+  "pest-control": {"aliases": ["mole control", "remove moles", "moles damaging lawn"]},
+  "residential": {"aliases": ["residential mole control", "home pest control"]},
+
+  "digital-home-network": {
+    "aliases": ["ethernet cabling", "wired home network", "fibre broadband connection", "outdoor wifi access point", "improve wifi coverage", "smart home device network", "home automation network"],
+    "questions": [
+      {"id": "areas", "label": "Which rooms or outdoor areas need a connection?", "placeholder": "For example, four rooms and a detached garden office", "minimum": 5, "optional": true, "evidence": ["\\b(?:room|study|office|garden|garage|loft|upstairs|downstairs|outdoor)\\w*\\b"]},
+      {"id": "connection", "label": "What connection or devices are involved?", "placeholder": "Mention Ethernet, fibre, Wi-Fi, access points or smart devices", "minimum": 5, "optional": true, "evidence": ["\\b(?:ethernet|fibre|fttp|wi-?fi|router|network|access point|smartlife|zigbee|device)\\w*\\b"]},
+      {"id": "existing", "label": "What equipment or cabling is already present?", "placeholder": "Say what you know, or leave this blank if a survey is needed", "minimum": 5, "optional": true, "evidence": ["\\b(?:existing|current|router|cable|socket|switch|sensor|backhaul)\\w*\\b"]}
+    ]
+  },
+  "aerial-networking": {"aliases": ["network cable installation", "fibre network point", "ethernet wall sockets", "home data cabling"]},
+  "air-conditioning": {"aliases": ["air conditioning wifi module", "aircon app control", "wifi control air conditioning"]},
+  "heating-engineer": {"aliases": ["smart heating controls", "heating programmer fault", "hive receiver wiring", "gas stove flue noise", "central heating controls"]},
+  "central-heating-installation": {"aliases": ["replace heating programmer", "install smart heating controls", "hive dual channel"]},
+  "radiator": {"aliases": ["replace bedroom radiators", "supply new radiators", "balance radiators"]},
+
+  "internal-rendering": {"aliases": ["insulate and dry line wall", "thin plasterboard wall", "repair internal plaster cracks"]},
+  "external-rendering": {"aliases": ["lime render cracks", "external insulation render repair", "render beneath overhang", "repair cracked exterior render"]},
+
+  "plumbing-repair-and-maintenance": {"aliases": ["mains water pipe repair", "replace stopcock", "noisy mains pipes", "toilet fill valve", "dripping shower valve", "washing machine supply valve"]},
+  "bathroom-kitchen-and-wc-plumbing": {"aliases": ["replace toilet fill valve", "fit basin bottle trap", "washing machine water valve", "concealed waste pipe"]},
+  "gas-fire": {"aliases": ["gas stove flue", "gas fire flue noise", "service gas stove"]},
+
+  "roofer": {"aliases": ["roof insulation repair", "chimney roof junction", "repair hanging tiles", "general pitched roof repair"]},
+  "slate-and-tiled-roof": {"aliases": ["replace garage roof tiles", "worn concrete roof tiles", "replace dry verge", "vertical hanging tiles", "damaged hanging tiles"]},
+  "guttering-and-rainwater-pipe": {"aliases": ["surface water downpipe repair", "replace undersized guttering", "rainwater pipe leak"]},
+
+  "floor-tiling": {"aliases": ["wet room floor tiling", "porcelain kitchen floor", "prepare bathroom subfloor tiles"]},
+  "wall-tiling": {"aliases": ["waterproof shower boards", "patterned kitchen splashback", "replace cracked shower tiles", "retile shower enclosure"]},
+  "external-tiling": {"aliases": ["porcelain patio slabs", "twenty millimetre porcelain slabs patio", "outdoor porcelain grout", "tile concrete terrace", "external porcelain tiling"]},
+  "tile-grout-cleaning": {"aliases": ["remove stained grout", "regrout bathroom tiles", "renew tile grout"]},
+
+  "wooden-doors": {"aliases": ["certified timber fire door", "fit timber fire door"]},
+  "upvc-windows-and-door": {"aliases": ["toe and heel french doors", "replace upvc window hinges", "adjust dropped upvc door", "realign upvc windows", "upvc garage door and window"]},
+  "wooden-sash-window": {"aliases": ["repair wooden sash windows", "sash window glazing bars"]},
+  "decorative-glazing": {"aliases": ["repair leaded door glass", "replace decorative glass panel", "damaged lead cames"]},
+
+  "sound-and-audio-visual-installation": {"aliases": ["conceal speaker cables", "surround sound wiring", "speaker cable installation"]},
+  "whole-internal-refurbishment": {
+    "aliases": ["renovate ground floor", "whole ground floor renovation", "coordinated internal refurbishment"],
+    "questions": [
+      {"id": "scope", "label": "Which rooms and types of work should the refurbishment include?", "placeholder": "List the rooms and main work, such as layout changes, plastering, flooring or decorating", "minimum": 8, "optional": true, "evidence": ["\\b(?:ground floor|whole house|room|kitchen|bathroom|lounge|bedroom|hall|flooring|plaster|joinery|decorat|renovat|refurbish)\\w*\\b"]},
+      {"id": "structure", "label": "Are structural changes, drawings or approvals involved?", "placeholder": "Mention walls, openings, plans, building control or anything still to be confirmed", "minimum": 4, "optional": true, "evidence": ["\\b(?:structural|non-structural|partition|wall|opening|drawing|plan|approval|building control)\\w*\\b"]},
+      {"id": "occupation", "label": "Will the property be occupied while the work is done?", "placeholder": "Say whether rooms need to stay usable or the work needs phasing", "minimum": 3, "optional": true, "evidence": ["\\b(?:occupied|vacant|living in|stay usable|phased|phase the work|access)\\w*\\b"]}
+    ]
+  },
+  "internal-renovation-and-reconfiguration": {"aliases": ["remove partitions and renovate", "ground floor reconfiguration"]},
+  "under-floor-heating": {"aliases": ["underfloor heating beneath flooring", "electric underfloor heating floor"]},
+  "underfloor-heating-installation": {"aliases": ["install underfloor heating system", "ground floor underfloor heating"]},
+  "general-maintenance": {"aliases": ["fit key safe", "repair cabinet hinges", "box in exposed pipes", "small timber repair", "general home repairs"]},
+  "handyman": {"aliases": ["pipe boxing", "small household repair", "utility room boxing"]}
+}

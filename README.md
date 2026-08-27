@@ -51,12 +51,18 @@ not discoverable before it is safe to use.
 
 ## Real-world routing regression suite
 
-`test/real-world-prompts.json` contains 50 paraphrased homeowner scenarios
-sampled across public DIYnot forum categories, including fencing, plastering,
-plumbing, roofing, windows, building, tiling, electrics, decorating, flooring,
-bathrooms, kitchens and security. Each case keeps its source URL and expected
-Here4Homes route. The suite prevents routing improvements for one trade from
-quietly breaking another.
+The regression corpus now contains 200 independently written homeowner
+scenarios inspired by public DIYnot topic themes. The original 50-case set is
+joined by a 150-case expansion across 15 categories, including appliances,
+security, home networking, carpentry, building, decorating, electrics,
+flooring, gardens, plastering, plumbing, roofing, tiling, windows and broader
+renovation jobs. Each case keeps its source URL and one or more human-reviewed
+acceptable Here4Homes routes.
+
+Run `npm run audit:expanded` for the category-by-category routing summary. The
+normal `npm test` command treats every one of the 200 scenarios as a permanent
+regression, including route confidence, canonical URLs, description readiness
+and optional-question behaviour.
 
 See [`docs/REAL_WORLD_PROMPT_TESTING.md`](docs/REAL_WORLD_PROMPT_TESTING.md)
 for the methodology, baseline and browser verification results.

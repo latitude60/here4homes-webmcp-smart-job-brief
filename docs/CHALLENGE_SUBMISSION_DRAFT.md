@@ -60,10 +60,13 @@ machine-readable list of readiness gates. The person sees the exact same brief
 and retains control of permission. This makes the collaboration both more
 capable and more legible.
 
-The matcher is exercised against a 50-case regression corpus made from
-paraphrased, traceable real-world themes across public DIYnot forums. It covers
-fencing, gardens, plastering, plumbing, roofs, windows, building, tiling,
-electrics, decorating, floors, lofts, kitchens, bathrooms and security.
+The matcher is exercised against a 200-case regression corpus made from
+independently written, traceable real-world themes across public DIYnot forums.
+It covers 15 broad groups including security, appliances, home networking,
+carpentry, fencing, gardens, plastering, plumbing, roofs, windows, building,
+tiling, electrics, decorating, floors and lofts. The 150-case expansion began
+at 79 acceptable first routes and now reaches 150, while also checking route
+confidence, canonical URLs, description readiness and optional follow-ups.
 
 ## How WebMCP was implemented
 

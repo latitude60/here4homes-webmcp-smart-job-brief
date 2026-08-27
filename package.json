@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "build:catalog": "node tools/build-service-catalog.mjs",
+    "audit:expanded": "node tools/audit-expanded-prompts.mjs --summary",
     "start": "node server/index.mjs",
     "test": "node --test",
     "check": "node --check server/index.mjs && node --check public/app.js && node --check public/webmcp.js"
