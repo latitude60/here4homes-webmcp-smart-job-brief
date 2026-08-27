@@ -91,6 +91,21 @@ test("a detailed gate request gets fencing prompts and recognises facts already 
   assert.equal(analysis.find(({ id }) => id === "dimensions").resolved, false);
 });
 
+test("loose concrete front steps route to Step Installation", () => {
+  const request = "We have these steps at the front of our house and they are kind of really heavy concrete slabs on concrete edges, but the middle is kind of empty, although there's maybe some earth piled up in there. Anyway, these slabs overhang the edge of the step each time and they're always coming loose. The mortar comes out from in between each one and they're really quite dangerous sometimes. So I either want somebody to repair them or maybe just completely replace them.";
+  const result = findServices(request, catalog.services);
+  assert.equal(result.candidates[0].id, "step-installation");
+  assert.equal(result.suggestedServiceId, "step-installation");
+  assert.ok(result.candidates.every(({ id }) => ["step-installation", "paving", "bricklayer", "builder"].includes(id)));
+});
+
+test("steps mentioned only as an access issue do not override the requested trade", () => {
+  const request = "Replace our patchy back lawn with artificial grass. The garden is reached down three outdoor steps.";
+  const result = findServices(request, catalog.services);
+  assert.equal(result.candidates[0].id, "artificial-grass");
+  assert.equal(result.suggestedServiceId, "artificial-grass");
+});
+
 test("contact details hidden in the brief fail the clarity gate", () => {
   const service = services.find(({ id }) => id === "artificial-grass");
   const answers = Object.fromEntries(questionsFor(service).map(({ id }) => [id, "A sufficiently detailed answer"]));

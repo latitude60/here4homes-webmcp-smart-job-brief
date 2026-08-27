@@ -68,10 +68,18 @@ or relocation and the nearby wall, and asks only for missing dimensions and
 material/style when those facts are absent. Generic lawn and garden-maintenance
 questions no longer appear.
 
+A subsequent live homeowner example about loose concrete slabs and failing
+mortar on dangerous front steps exposed another useful edge case. It now routes
+directly to the published `step-installation` page. If the homeowner opens the
+alternatives, the other three choices are Builders, Bricklayers and Brick &
+Block Paving rather than unrelated bathroom, roofing or lawn services. A
+separate regression ensures that steps mentioned only as access to an
+artificial-lawn job do not take over the route.
+
 The automated suite also verifies invalid and valid UK postcode handling,
 server reconstruction of canonical routes, provider test-only boundaries,
 permission sequencing and staged WebMCP discovery. The full suite currently
-contains 70 passing tests.
+contains 72 passing tests.
 
 ## Limits and next expansion
 

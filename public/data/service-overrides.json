@@ -20,6 +20,15 @@
   "lawns-turfing-and-seeding": {"aliases": ["lay fresh turf", "new turf", "returf lawn", "re-turf lawn", "turf the garden", "lawn seeding", "seed a lawn"]},
   "garden-shed-and-playhouse": {"aliases": ["garden shed", "timber shed", "build a shed", "shed base", "shed installation", "playhouse"]},
   "wooden-decking": {"aliases": ["wooden decking", "timber decking", "decking repair", "rotten deck", "decking steps"]},
+  "step-installation": {
+    "aliases": ["install outdoor steps", "build outdoor steps", "repair outdoor steps", "replace outdoor steps", "repair front steps", "replace front steps", "rebuild front steps", "repair steps", "replace steps", "rebuild steps", "cracked concrete steps", "loose concrete steps", "dangerous concrete steps", "damaged stone steps", "repair brick steps", "loose step slabs", "mortar between steps", "dangerous front steps"],
+    "questions": [
+      {"id": "dimensions", "label": "Do you know roughly how many steps there are or their approximate size?", "placeholder": "A rough count, width or overall height is useful, but it is fine if they need measuring", "minimum": 3, "optional": true, "evidence": ["\\b(?:one|two|three|four|five|six|seven|eight|nine|ten|several|\\d+)\\s+(?:outdoor |outside |front |entrance |concrete |stone |brick )?steps?\\b", "\\b\\d+(?:[.,]\\d+)?\\s*(?:m|cm|mm|metres?|meters?|feet|ft)\\b"]},
+      {"id": "approach", "label": "Would you prefer a repair, a rebuild or whichever is safest?", "placeholder": "For example, repair if practical, otherwise replace the steps", "minimum": 5, "optional": true, "evidence": ["\\b(?:repair|replace|rebuild|renew|remove|either|whichever)\\w*\\b"]},
+      {"id": "material", "label": "What are the existing steps made from, and is there a finish you prefer?", "placeholder": "For example, concrete with paving slabs, brick, stone or no preference", "minimum": 5, "optional": true, "evidence": ["\\b(?:concrete|paving slabs?|stone|brick|mortar|timber|wooden|tile|slate)\\b"]},
+      {"id": "condition", "label": "What is loose, damaged or unsafe?", "placeholder": "Mention movement, cracks, missing mortar, uneven edges or any handrail issue", "minimum": 5, "optional": true, "evidence": ["\\b(?:loose|dangerous|unsafe|crack|broken|damage|movement|mortar|overhang|uneven|handrail)\\w*\\b"]}
+    ]
+  },
   "plaster-skimming": {
     "aliases": ["skim walls", "skim ceiling", "skim my ceiling", "reskim", "re-skim", "plaster over artex", "smooth walls", "plastering walls", "plasterboard patch", "plasterboard repair"],
     "questions": [
@@ -64,7 +73,9 @@
   "wooden-doors": {"aliases": ["wooden internal doors", "timber internal doors", "hang internal doors", "fit internal doors", "solid timber door"]},
   "garage-and-outbuilding-construction": {"aliases": ["brick garden store", "brick outbuilding", "build an outbuilding", "garden store building", "garage construction"]},
   "structural-steelwork": {"aliases": ["steel beam", "structural beam", "rsj", "repair beam support"]},
-  "paving": {"aliases": ["block paving", "relay block paving", "sunken paving", "paved patio"]},
+  "paving": {"aliases": ["block paving", "relay block paving", "sunken paving", "paved patio", "loose paving slab steps", "relay step slabs", "repair slab steps"]},
+  "bricklayer": {"aliases": ["brick step repair", "rebuild brick steps", "masonry step repair", "repair concrete steps", "repair concrete slabs"]},
+  "builder": {"aliases": ["repair front steps", "replace front steps", "rebuild concrete entrance steps"]},
   "wall-tiling": {"aliases": ["tile bathroom walls", "bathroom wall tiles", "retile bathroom walls", "kitchen wall tiles"]},
   "floor-tiling": {"aliases": ["tile kitchen floor", "tile bathroom floor", "floor tiles", "porcelain floor tiles"]},
   "external-tiling": {"aliases": ["exterior tiles", "external tiles", "tile a patio", "outdoor tiling", "frost resistant tiles"]},

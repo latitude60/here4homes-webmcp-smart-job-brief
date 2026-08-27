@@ -1,4 +1,4 @@
-import { calculateReadiness, permissionVersion } from "./core.js?v=20260827i";
+import { calculateReadiness, permissionVersion } from "./core.js?v=20260827j";
 
 const objectSchema = (properties, required = []) => ({
   type: "object",
