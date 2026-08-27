@@ -7,7 +7,12 @@ import {
 } from "../public/core.js";
 
 const catalog = JSON.parse(await readFile(new URL("../public/data/services.json", import.meta.url), "utf8"));
-const source = await readFile(new URL("../test/expanded-real-world-prompts.jsonl", import.meta.url), "utf8");
+const fileArgument = process.argv.find((argument) => argument.startsWith("--file="));
+const corpusFile = fileArgument?.slice("--file=".length) || "test/expanded-real-world-prompts.jsonl";
+if (!/^test\/[a-z0-9._-]+\.jsonl$/i.test(corpusFile)) {
+  throw new Error(`Corpus must be a JSONL file directly inside test/: ${corpusFile}`);
+}
+const source = await readFile(new URL(`../${corpusFile}`, import.meta.url), "utf8");
 const cases = source
   .split(/\r?\n/)
   .map((line) => line.trim())
@@ -16,7 +21,7 @@ const cases = source
     try {
       return JSON.parse(line);
     } catch (error) {
-      throw new Error(`Invalid JSON on expanded prompt line ${index + 1}: ${error.message}`);
+      throw new Error(`Invalid JSON on ${corpusFile} line ${index + 1}: ${error.message}`);
     }
   });
 
@@ -73,7 +78,7 @@ const report = {
 if (process.argv.includes("--json")) {
   console.log(JSON.stringify({ ...report, results }, null, 2));
 } else {
-  console.log(`Expanded corpus: ${report.total} scenarios across ${report.categories} categories`);
+  console.log(`${corpusFile}: ${report.total} scenarios across ${report.categories} categories`);
   console.log(`Accepted first route: ${report.topAccepted}/${report.total}`);
   console.log(`Confident progressive route: ${report.confident}/${report.total}`);
   console.log(`Description gate: ${report.descriptionReady}/${report.total}`);

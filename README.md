@@ -49,23 +49,35 @@ Tools update the same visible state as the normal interface. Registration is
 refreshed by lifecycle stage using `AbortController`, so a finalisation tool is
 not discoverable before it is safe to use.
 
-## Real-world routing regression suite
+## Real-world routing and blind evaluation
 
-The regression corpus now contains 200 independently written homeowner
-scenarios inspired by public DIYnot topic themes. The original 50-case set is
-joined by a 150-case expansion across 15 categories, including appliances,
-security, home networking, carpentry, building, decorating, electrics,
+The development regression corpus now contains 400 independently written
+homeowner scenarios inspired by public DIYnot topic themes. The original
+50-case set is joined by expansions of 150 and 200 cases. Together they cover
+17 source sections and route against all 222 published Here4Homes services.
+They include easily confused jobs across appliances, security, audio visual,
+planning, home networking, carpentry, building, decorating, electrics,
 flooring, gardens, plastering, plumbing, roofing, tiling, windows and broader
-renovation jobs. Each case keeps its source URL and one or more human-reviewed
-acceptable Here4Homes routes.
+renovation work. Each case keeps its source URL and one or more human-reviewed
+acceptable routes.
 
-Run `npm run audit:expanded` for the category-by-category routing summary. The
-normal `npm test` command treats every one of the 200 scenarios as a permanent
-regression, including route confidence, canonical URLs, description readiness
-and optional-question behaviour.
+A separate, frozen 50-case blind set was not used for routing improvements.
+Its one pre-tuning run scored 28/50 overall: 17/25 unseen clean routes, 1/10
+messy routes, 2/5 ambiguous requests, 4/5 multi-job requests and 4/5
+out-of-scope requests. That result is intentionally retained as honest evidence
+of current generalisation limits rather than folded into the passing
+development suite.
+
+Run `npm run audit:expanded` and `npm run audit:second` for the two development
+expansions. `npm run audit:blind` reproduces the separately reported blind
+measurement. The normal `npm test` command treats all 400 development scenarios
+as permanent regressions and checks the frozen blind file's integrity without
+tuning against its outcome.
 
 See [`docs/REAL_WORLD_PROMPT_TESTING.md`](docs/REAL_WORLD_PROMPT_TESTING.md)
-for the methodology, baseline and browser verification results.
+for the methodology, baselines and browser verification, and
+[`docs/BLIND_EVALUATION_2026-08-27.md`](docs/BLIND_EVALUATION_2026-08-27.md)
+for the immutable first blind result and failure analysis.
 
 ## Optional MyJobQuote test connection
 

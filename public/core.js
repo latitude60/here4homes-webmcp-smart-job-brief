@@ -182,7 +182,9 @@ function scoreService(query, service) {
       aliasScore = 150;
       aliasReason = `exactly matches “${alias}”`;
     } else if (alias.length >= 5 && normalQuery.includes(alias)) {
-      aliasScore = 112 + Math.min(alias.length, 30);
+      // A longer, specific phrase should narrowly beat a short generic trade
+      // signal, while still allowing only one alias to contribute.
+      aliasScore = 112 + Math.min(alias.length, 40);
       aliasReason = `mentions “${alias}”`;
     } else {
       const aliasStems = meaningfulTokens(alias).map(stem);

@@ -12,27 +12,27 @@ const sourcePath = resolve(
 );
 const overridesPath = resolve(projectRoot, "public", "data", "service-overrides.json");
 const expandedOverridesPath = resolve(projectRoot, "public", "data", "service-overrides-expanded.json");
+const secondOverridesPath = resolve(projectRoot, "public", "data", "service-overrides-second.json");
 const outputPath = resolve(projectRoot, "public", "data", "services.json");
 
-const [sourceText, overridesText, expandedOverridesText] = await Promise.all([
+const [sourceText, ...overrideTexts] = await Promise.all([
   readFile(sourcePath, "utf8"),
   readFile(overridesPath, "utf8"),
   readFile(expandedOverridesPath, "utf8"),
+  readFile(secondOverridesPath, "utf8"),
 ]);
 
 const source = JSON.parse(sourceText);
-const baseOverrides = JSON.parse(overridesText);
-const expandedOverrides = JSON.parse(expandedOverridesText);
+const overrideLayers = overrideTexts.map((text) => JSON.parse(text));
 const overrides = Object.fromEntries(
-  [...new Set([...Object.keys(baseOverrides), ...Object.keys(expandedOverrides)])].map((id) => {
-    const base = baseOverrides[id] || {};
-    const expanded = expandedOverrides[id] || {};
-    return [id, {
-      ...base,
-      ...expanded,
-      aliases: [...new Set([...(base.aliases || []), ...(expanded.aliases || [])])],
-      questions: expanded.questions || base.questions || [],
-    }];
+  [...new Set(overrideLayers.flatMap((layer) => Object.keys(layer)))].map((id) => {
+    const entries = overrideLayers.map((layer) => layer[id] || {});
+    return [id, entries.reduce((merged, entry) => ({
+      ...merged,
+      ...entry,
+      aliases: [...new Set([...(merged.aliases || []), ...(entry.aliases || [])])],
+      questions: entry.questions || merged.questions || [],
+    }), {})];
   }),
 );
 

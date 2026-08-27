@@ -6,88 +6,126 @@ Verification date: 27 August 2026
 
 The first prototype could route a few polished examples, but a broad taxonomy
 fallback produced irrelevant follow-up questions. A fencing request, for
-example, was sent to the correct Fencing Companies page and then asked about
-generic garden work, garden size and garden condition.
+example, reached the right Fencing Companies page and then asked about generic
+garden work, garden size and garden condition.
 
-This test programme checks the two parts together:
+This programme tests the two parts together:
 
-1. Does an ordinary homeowner description reach the right published page?
-2. Does the page reuse facts already present and reveal only helpful optional
+1. Does an ordinary homeowner description reach an acceptable published page?
+2. Does the page reuse facts already supplied and reveal only helpful optional
    prompts?
+
+It now deliberately separates a development regression corpus from an
+untouched blind evaluation. That distinction matters: once a failure informs a
+matcher change, the case is valuable regression evidence but is no longer an
+unbiased measure of generalisation.
 
 ## Source and copyright approach
 
-The scenarios use public topic themes from DIYnot rather than invented trade
-keywords. The expanded source set covers Security, Appliances, Building,
-Decorating, Electrics, Floors/Stairs/Lofts, Garden, Home Automation,
-Plastering and Rendering, Plumbing and Central Heating, Roofing and Guttering,
-Tiling, Windows and Doors, Woodwork and Carpentry, and General DIY. The
-side-gate example also retains the supplied thread URL.
+The scenarios use public topic titles and themes from DIYnot rather than
+invented trade-keyword lists. Across the two expansions, the source material
+covers Security and communications, Appliances, Audio visual, Building
+regulations and planning, Building, Decorating, Electrics, Floors/Stairs/Lofts,
+Garden, General DIY, Home automation, Plastering and rendering, Plumbing and
+heating, Roofing and guttering, Tiling, Windows and doors, and Woodwork.
 
-Every stored prompt is newly written and deliberately paraphrased. Full forum
-posts, member names, images and personal details are not copied. Every case
-retains a source URL for traceability.
+Every stored prompt is newly written, quote-style and deliberately paraphrased.
+Full forum posts, member names, images and personal details are not copied. Each
+non-synthetic case keeps the canonical topic URL for traceability. A bounded
+collector reads only public forum-index links, waits between requests and
+stores no account or member data.
 
-## Corpus
+## Development corpus: 400 cases
 
-The permanent corpus contains 200 scenarios. The original
-`test/real-world-prompts.json` contains 50 cases across 12 broad groups:
-
-- garden and fencing;
-- plastering and rendering;
-- plumbing and heating;
-- roofing and guttering;
-- windows and doors;
-- building;
-- tiling;
-- electrics;
-- decorating;
-- floors, stairs and lofts;
-- bathrooms and kitchens;
-- home security.
+`test/real-world-prompts.json` contains the original 50 cases across garden and
+fencing, plastering, plumbing, roofing, windows, building, tiling, electrics,
+decorating, floors and lofts, bathrooms and kitchens, and security.
 
 `test/expanded-real-world-prompts.jsonl` adds 150 cases, ten from each of 15
-source categories. They deliberately include less polished language and more
-easily confused jobs: appliance faults versus plumbing, room names versus the
-actual trade, loft boarding versus conversion, alarm repair, home networking,
-locks, carpentry, roof junctions, floor preparation and coordinated
-renovation.
+source categories. They include less polished and easily confused jobs:
+appliance faults versus plumbing, room names versus the actual trade, loft
+boarding versus conversion, alarm repair, home networking, locks, carpentry,
+roof junctions, floor preparation and coordinated renovation.
 
-Each case specifies one or more acceptable Here4Homes service IDs. The test
-requires the first route to be acceptable, the description to be sufficient to
-start a brief, the route to be confident enough for progressive disclosure and
-all follow-up prompts to remain optional.
+`test/second-expansion-prompts.jsonl` adds 200 fresh cases from 17 sections. It
+contains 12 cases in each of the first 13 sections and 11 in each of Roofing
+and guttering, Tiling, Windows and doors, and Woodwork. All 200 source URLs are
+unique and none overlaps the earlier development corpus.
 
-## Results
+Every development case specifies one or more human-reviewed acceptable
+Here4Homes service IDs. The test requires the first route to be acceptable, the
+description to be sufficient to start a brief, the route to be confident enough
+for progressive disclosure, all candidate URLs to be canonical and all
+follow-up prompts to remain optional.
 
-Before the routing expansion, 21 of 50 cases reached an acceptable first route.
-After the data-driven aliases and matcher corrections, 50 of 50 pass.
+## Development baselines and results
 
-The frozen 150-case expansion initially reached 79 acceptable first routes.
-Its failures exposed two general ranking problems: a broad route could receive
+The frozen baselines were recorded before corrections informed by each set:
+
+| Set | Before improvement | Current regression result |
+| --- | ---: | ---: |
+| Original 50 | 21/50 acceptable first routes | 50/50 |
+| First expansion | 79/150 acceptable first routes | 150/150 |
+| Second expansion | 98/200 acceptable first routes; 138/200 confident | 200/200 acceptable and confident |
+
+The first expansion exposed two ranking problems: a broad route could receive
 duplicate credit from identical ID and label text, and several synonymous
 aliases could stack their scores. The matcher now counts broad text once and
-uses the single strongest alias. Reusable natural-language signals and
-trade-specific optional questions were then added. The unchanged expansion now
-reaches 150 of 150 acceptable first routes, and all 150 are confident enough
-for progressive disclosure.
+uses the single strongest alias.
 
-Follow-up prompts were also reviewed by unique route/question combination.
-Trade-specific optional sets now cover alarms, CCTV, appliances, home
-networks, decorating, flooring, heating, roofing, tiling, windows, carpentry,
-handyman work, locksmiths, loft conversions, drainage and kitchens. Every
-description is checked for facts that already answer a prompt before it is
-shown, no more than three unresolved prompts are exposed, and none of the 150
-expanded scenarios falls back to the original generic size/condition/access
-question trio.
+The second expansion broadened reusable natural-language signals for audio and
+visual work, architecture and planning, roof construction and repair,
+structural carpentry and floor joists, smart-home and networking work,
+electrical work, painting, plastering and specialist service routes. Longer
+specific phrases can now narrowly beat short generic signals without allowing
+multiple aliases to stack. The changes are data-driven service overrides,
+rather than 200 prompt-specific exceptions.
 
-A separate live-browser matrix exercised one representative journey from each
-of the 15 source categories through the actual single-field interface. These
-included appliance repair, structural building work, cupboard painting,
-electric-cooker installation, loft conversion, rainwater harvesting, a wired
-home network, lime rendering, heating controls, vertical roof tiling, exterior
-porcelain tiling, lock fitting, alcove shelving and whole-floor refurbishment.
-All 15:
+Trade-specific optional questions now cover alarms, CCTV, appliances, audio
+visual, planning, home networks, decorating, flooring, heating, roofing,
+tiling, windows, carpentry, handyman work, locksmiths, loft conversions,
+drainage, kitchens and other specialist routes. Every description is checked
+for facts that already answer a prompt before it is shown, no more than three
+unresolved prompts are exposed, and none of the 350 expansion cases falls back
+to the original generic size/condition/access trio.
+
+## Frozen blind evaluation: 50 cases
+
+Only after development tuning finished, a separate 50-case set was created:
+
+- 25 detailed jobs based on unused themes;
+- 10 detailed but misspelled or colloquial jobs;
+- 5 descriptions that should remain ambiguous;
+- 5 synthetic two-trade requests;
+- 5 advice-only or otherwise out-of-scope requests.
+
+The set was frozen at SHA-256
+`cda82808b54766c515fa63a1a30ca434049b46265348bb547392f08cc42bc5cd`
+and run once before any blind-informed tuning. The first result was 28/50:
+
+| Cohort | Passed | Total |
+| --- | ---: | ---: |
+| Unseen route | 17 | 25 |
+| Messy route | 1 | 10 |
+| Ambiguous | 2 | 5 |
+| Multi-job | 4 | 5 |
+| Out of scope | 4 | 5 |
+
+No routing or confidence rules were changed after seeing that score in this
+cycle. The result shows that clean unseen jobs, multi-job requests and obvious
+out-of-scope requests are substantially stronger than colloquial wording and
+uncertainty calibration. The exact cohort definition and all 22 failures are
+recorded in `docs/BLIND_EVALUATION_2026-08-27.md`.
+
+## Browser and WebMCP verification
+
+A live-browser matrix exercised one representative journey from each of the
+first expansion's 15 source categories through the actual single-field
+interface. These included appliance repair, structural building work, cupboard
+painting, electric-cooker installation, loft conversion, rainwater harvesting,
+a wired home network, lime rendering, heating controls, vertical roof tiling,
+exterior porcelain tiling, lock fitting, alcove shelving and whole-floor
+refurbishment. All 15:
 
 - revealed the expected route after the description check;
 - kept exactly one canonical description field;
@@ -95,41 +133,42 @@ All 15:
 - omitted questions whose facts were already covered;
 - kept remaining prompts optional.
 
-That browser review found three conversations whose route was right but whose
-remaining prompt was still too generic. Electric-cooker work now asks about an
-old appliance needing disconnection, rainwater harvesting asks where the water
-should be collected from, and a broad internal refurbishment asks whether the
-property will be occupied. In each example the other trade-specific facts were
-already present in the description and were therefore not asked again.
+That review found three conversations whose route was right but whose remaining
+prompt was too generic. Electric-cooker work now asks about an old appliance
+needing disconnection, rainwater harvesting asks where water should be
+collected from, and broad internal refurbishment asks whether the property will
+be occupied.
 
-The compatible browser also exposed one WebMCP tool on the empty first stage
-and five tools after a route was selected, matching the intended progressive
-discovery model.
+After the second expansion, six further live journeys sampled newly broadened
+families: television installation, a party-wall assessment, kitchen-floor
+preparation, a central smart-home system, slipped natural slates and a loose
+wall-mounted table. They resolved respectively to Sound & Audio Visual,
+Surveyor, Flooring, Digital Home Network, Slate & Tiled Roofers and Handymen.
+Each showed its canonical Here4Homes URL, five stage-appropriate tools and no
+generic size/condition/access prompt.
 
 The detailed gate example now routes to `fencing-and-gates`, recognises removal
 or relocation and the nearby wall, and asks only for missing dimensions and
-material/style when those facts are absent. Generic lawn and garden-maintenance
-questions no longer appear.
+material/style. Generic lawn and garden-maintenance questions no longer appear.
+The outdoor-steps example routes to `step-installation`, with Builders,
+Bricklayers and Brick & Block Paving as plausible alternatives. A separate
+regression ensures that steps mentioned only as access to an artificial-lawn
+job do not take over the route.
 
-A subsequent live homeowner example about loose concrete slabs and failing
-mortar on dangerous front steps exposed another useful edge case. It now routes
-directly to the published `step-installation` page. If the homeowner opens the
-alternatives, the other three choices are Builders, Bricklayers and Brick &
-Block Paving rather than unrelated bathroom, roofing or lawn services. A
-separate regression ensures that steps mentioned only as access to an
-artificial-lawn job do not take over the route.
+The compatible browser exposes one WebMCP tool on the empty first stage and
+five after a route is selected, matching the progressive discovery model. A
+fresh empty-page check after the second expansion reconfirmed that the Shape
+panel is absent and only `find_home_service` is discoverable initially.
 
-The automated suite also verifies invalid and valid UK postcode handling,
-server reconstruction of canonical routes, provider test-only boundaries,
-permission sequencing and staged WebMCP discovery. The full suite currently
-contains 224 passing tests.
+## Automated scope and limits
 
-## Limits and next expansion
+The suite also verifies invalid and valid UK postcode handling, server
+reconstruction of canonical routes, provider test-only boundaries, permission
+sequencing and staged WebMCP discovery. It currently contains 426 passing tests:
+all 400 development cases are behavioural regressions, while one integrity-only
+test freezes the blind set without requiring its failures to pass.
 
-This is a deliberately finite regression corpus, not a claim that every way of
-describing 222 services is solved. Passing cases are partly the result of
-improvements informed by this frozen dataset, so separate unseen and adversarial
-sets remain important. The corpus should grow with new anonymised examples,
-especially misspellings, very short descriptions, advice-only questions,
-multi-job requests and terms that can mean different trades. A failing
-real-world example should be recorded before its routing rule is changed.
+This is not a claim that every way of describing 222 services is solved. The
+blind result explicitly shows remaining limits. In a future development cycle,
+these 22 blind failures can become versioned regressions, but a new untouched
+blind set must then be created before measuring again.

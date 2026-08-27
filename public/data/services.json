@@ -27,7 +27,11 @@
       "title": "Aerial & Satellite Installers Quotes",
       "url": "https://here4homes.uk/trades/aerial-network/aerial-and-satellite-dish/",
       "summary": "Compare quotes for aerial & satellite installers and read practical tips on what to check before choosing a provider for installation, signal, cabling and setup work.",
-      "aliases": [],
+      "aliases": [
+        "television signal disappears",
+        "random loss television signal",
+        "test roof aerial amplifier"
+      ],
       "questions": []
     },
     {
@@ -41,7 +45,9 @@
         "network cable installation",
         "fibre network point",
         "ethernet wall sockets",
-        "home data cabling"
+        "home data cabling",
+        "telephone broadband cable underground",
+        "broadband cable across garden"
       ],
       "questions": []
     },
@@ -55,7 +61,10 @@
       "aliases": [
         "air conditioning wifi module",
         "aircon app control",
-        "wifi control air conditioning"
+        "wifi control air conditioning",
+        "portable air conditioner dual hose",
+        "portable air conditioner vent route",
+        "air conditioner wall vent"
       ],
       "questions": []
     },
@@ -82,7 +91,10 @@
         "induction hob fault",
         "induction hob will no longer switch on",
         "replace appliance",
-        "washing machine door seal"
+        "washing machine door seal",
+        "fridge not cold enough",
+        "washing machine scraping noise",
+        "washing machine knocking noise"
       ],
       "questions": [
         {
@@ -124,8 +136,49 @@
       "title": "Architects Quotes",
       "url": "https://here4homes.uk/trades/architects/architect/",
       "summary": "Compare quotes for architects and read practical tips on what to check before choosing a provider for plans, drawings, design advice and planning support.",
-      "aliases": [],
-      "questions": []
+      "aliases": [
+        "prepare planning application",
+        "submit planning application",
+        "architectural drawings",
+        "update architectural drawings",
+        "listed building consent",
+        "permitted development review",
+        "planning approval strategy",
+        "self build home plans",
+        "construction strategy plans"
+      ],
+      "questions": [
+        {
+          "id": "project",
+          "label": "What alteration or new space are you planning?",
+          "placeholder": "Describe the extension, conversion, new building or internal changes",
+          "minimum": 8,
+          "optional": true,
+          "evidence": [
+            "\\b(?:extension|conversion|new build|self build|alteration|reconfiguration|listed cottage|shipping container)\\w*\\b"
+          ]
+        },
+        {
+          "id": "stage",
+          "label": "What plans or approvals already exist?",
+          "placeholder": "Mention sketches, measured drawings, planning permission or building control",
+          "minimum": 5,
+          "optional": true,
+          "evidence": [
+            "\\b(?:drawing|plan|planning|approval|building control|permitted development|consent|architect)\\w*\\b"
+          ]
+        },
+        {
+          "id": "constraints",
+          "label": "Are there known site or heritage constraints?",
+          "placeholder": "For example, a listed building, boundary, conservation area or sloping site",
+          "minimum": 5,
+          "optional": true,
+          "evidence": [
+            "\\b(?:listed|heritage|conservation|boundary|neighbour|slope|restricted|party wall)\\w*\\b"
+          ]
+        }
+      ]
     },
     {
       "id": "artificial-grass",
@@ -219,7 +272,10 @@
         "fit a bathroom",
         "bathroom refit",
         "replace bathroom suite",
-        "bathroom renovation"
+        "bathroom renovation",
+        "install waterproof shower panels",
+        "waterproof decorative wall panels",
+        "replace shower wall finish panels"
       ],
       "questions": []
     },
@@ -246,7 +302,10 @@
       "title": "Bathroom Repair Quotes",
       "url": "https://here4homes.uk/trades/bathroom/bathroom-repair/",
       "summary": "Compare quotes for bathroom repair and read practical tips on what to check before choosing a provider for bathroom repairs, fitting, plumbing, tiling and design.",
-      "aliases": [],
+      "aliases": [
+        "shower valve cover seal",
+        "water behind shower trim"
+      ],
       "questions": []
     },
     {
@@ -269,7 +328,10 @@
         "replace toilet fill valve",
         "fit basin bottle trap",
         "washing machine water valve",
-        "concealed waste pipe"
+        "concealed waste pipe",
+        "shower waste pipe through wall",
+        "kitchen tap tails fittings",
+        "washing machine waste connection"
       ],
       "questions": []
     },
@@ -280,7 +342,10 @@
       "title": "Bespoke Furniture Designers & Builders Quotes",
       "url": "https://here4homes.uk/trades/carpenters-and-joiners/bespoke-furniture-design-and-build/",
       "summary": "Compare quotes for bespoke furniture designers & builders and read practical tips on what to check before choosing a provider for woodwork, fitting, repairs and bespoke joinery.",
-      "aliases": [],
+      "aliases": [
+        "refinish oak dining table",
+        "repair solid oak table"
+      ],
       "questions": []
     },
     {
@@ -290,7 +355,10 @@
       "title": "Bespoke Kitchen Furniture Quotes",
       "url": "https://here4homes.uk/trades/kitchen/bespoke-kitchen-furniture/",
       "summary": "Compare quotes for bespoke kitchen furniture and read practical tips on what to check before choosing a provider for kitchen fitting, repairs, worktops and related trades.",
-      "aliases": [],
+      "aliases": [
+        "repair kitchen cabinet hinges",
+        "damaged cabinet hinge mounting"
+      ],
       "questions": []
     },
     {
@@ -300,7 +368,10 @@
       "title": "Blinds Quotes",
       "url": "https://here4homes.uk/trades/handymen/blind-installation/",
       "summary": "Compare quotes for blinds and read practical tips on what to check before choosing a provider for small repairs, odd jobs, fixtures and general maintenance.",
-      "aliases": [],
+      "aliases": [
+        "zebra day night blind",
+        "made to measure window blind"
+      ],
       "questions": []
     },
     {
@@ -357,7 +428,9 @@
         "blockwork pier",
         "reshape blockwork",
         "make good brick opening",
-        "repair external brickwork"
+        "repair external brickwork",
+        "exterior brick wall cable holes",
+        "make good brick cable holes"
       ],
       "questions": []
     },
@@ -377,7 +450,13 @@
         "widen wall opening",
         "alter masonry opening",
         "garage door lintel",
-        "external threshold repair"
+        "external threshold repair",
+        "block specification extension",
+        "reopen bricked up window",
+        "structural spacer investigation",
+        "plastic spacer outer wall",
+        "cracking beneath plaster",
+        "unknown wall construction issue"
       ],
       "questions": []
     },
@@ -412,7 +491,12 @@
         "alarm keypad fault",
         "alarm fuse blowing",
         "service burglar alarm",
-        "replace alarm system"
+        "replace alarm system",
+        "omnicron alarm touch pad",
+        "pyronix deltabell sounder",
+        "pyronix alarm programming",
+        "second texecom keypad",
+        "recommission euro 46 alarm"
       ],
       "questions": [
         {
@@ -460,7 +544,13 @@
         "hardwood plug repair",
         "repair stair stringer",
         "join newel post",
-        "general carpentry"
+        "general carpentry",
+        "repair floor joist",
+        "strengthen floor joist",
+        "install floor joists",
+        "engineered timber floor joists",
+        "notched floor joist repair",
+        "oak dining table refinish"
       ],
       "questions": []
     },
@@ -486,7 +576,9 @@
         "new carpet and underlay",
         "carpet fitter",
         "lay carpet",
-        "carpet stairs and landing"
+        "carpet stairs and landing",
+        "bedroom carpet finishes short",
+        "refit short carpet"
       ],
       "questions": []
     },
@@ -549,7 +641,10 @@
       "title": "Cellar & Basement Quotes",
       "url": "https://here4homes.uk/trades/builders/cellar-and-basement-conversion/",
       "summary": "Compare quotes for cellar & basement and read practical tips on what to check before choosing a provider for building, renovation, repair and improvement work.",
-      "aliases": [],
+      "aliases": [
+        "basement parking water entry",
+        "basement car park waterproofing"
+      ],
       "questions": []
     },
     {
@@ -661,7 +756,9 @@
       "aliases": [
         "build mdf shelves",
         "fit alcove shelves",
-        "install shelving"
+        "install shelving",
+        "curtain pole steel lintel",
+        "heavy curtain pole lintel"
       ],
       "questions": []
     },
@@ -750,7 +847,11 @@
         "outdoor wifi access point",
         "improve wifi coverage",
         "smart home device network",
-        "home automation network"
+        "home automation network",
+        "central smart home control",
+        "central smart home control system",
+        "hub based smart home network",
+        "smart home hub system"
       ],
       "questions": [
         {
@@ -890,7 +991,10 @@
       "title": "Electric Boiler Quotes",
       "url": "https://here4homes.uk/trades/heating-engineers/electric-boiler/",
       "summary": "Compare quotes for electric boiler and read practical tips on what to check before choosing a provider for heating, boilers, radiators and hot water systems.",
-      "aliases": [],
+      "aliases": [
+        "strom electric boiler no hot water",
+        "electric boiler heats radiators no hot water"
+      ],
       "questions": []
     },
     {
@@ -989,7 +1093,10 @@
       "title": "Electrical Inspecters & Testers Quotes",
       "url": "https://here4homes.uk/trades/electricians/electrical-inspecting-and-testing/",
       "summary": "Compare quotes for electrical inspecters & testers and read practical tips on what to check before choosing a provider for electrical installation, testing, repair and safety work.",
-      "aliases": [],
+      "aliases": [
+        "full electrical inspection older house",
+        "obsolete wiring inspection"
+      ],
       "questions": []
     },
     {
@@ -1008,7 +1115,13 @@
         "rewire",
         "electric towel rail",
         "electrical fault diagnosis",
-        "test electrical supply"
+        "test electrical supply",
+        "electrical junction box",
+        "damaged cable socket",
+        "power and data cables",
+        "domestic sauna electrical supply",
+        "sonoff smart relays",
+        "outdoor electrical enclosure"
       ],
       "questions": []
     },
@@ -1048,7 +1161,9 @@
         "paint tyrolean render",
         "repaint rendered elevation",
         "paint outside render",
-        "external rendered wall painting"
+        "external rendered wall painting",
+        "repaint roughcast",
+        "paint roughcast house front"
       ],
       "questions": []
     },
@@ -1070,7 +1185,9 @@
         "lime render cracks",
         "external insulation render repair",
         "render beneath overhang",
-        "repair cracked exterior render"
+        "repair cracked exterior render",
+        "rendered window sills repair",
+        "external render window sill"
       ],
       "questions": [
         {
@@ -1163,7 +1280,11 @@
       "title": "Fascias, Soffits & Cladding Quotes",
       "url": "https://here4homes.uk/trades/carpenters-and-joiners/fascias-and-soffits-and-cladding/",
       "summary": "Compare quotes for fascias, soffits & cladding and read practical tips on what to check before choosing a provider for woodwork, fitting, repairs and bespoke joinery.",
-      "aliases": [],
+      "aliases": [
+        "exposed timber rafter ends",
+        "timber bargeboard",
+        "timber fascia component"
+      ],
       "questions": []
     },
     {
@@ -1199,7 +1320,9 @@
         "fence posts",
         "garden fence",
         "boundary fence",
-        "fencing"
+        "fencing",
+        "treat feather edge fence",
+        "protect long timber fence"
       ],
       "questions": [
         {
@@ -1251,7 +1374,10 @@
       "title": "Fire Alarm System Quotes",
       "url": "https://here4homes.uk/trades/security/fire-alarm-system/",
       "summary": "Compare quotes for fire alarm system and read practical tips on what to check before choosing a provider for alarms, CCTV, gates, locks and access control.",
-      "aliases": [],
+      "aliases": [
+        "interlinked fire detection alarm",
+        "fire alarm building control certification"
+      ],
       "questions": []
     },
     {
@@ -1345,7 +1471,9 @@
         "sand and refinish floor",
         "refinish floorboards",
         "sand wooden floor",
-        "restore wood floor"
+        "restore wood floor",
+        "final protective coat sanded wood floor",
+        "bona finish wood floor"
       ],
       "questions": []
     },
@@ -1363,7 +1491,9 @@
         "porcelain floor tiles",
         "wet room floor tiling",
         "porcelain kitchen floor",
-        "prepare bathroom subfloor tiles"
+        "prepare bathroom subfloor tiles",
+        "irregular natural stone bathroom floor",
+        "lay natural stone bathroom tiles"
       ],
       "questions": []
     },
@@ -1379,7 +1509,11 @@
         "replace kitchen floor",
         "damaged kitchen floor covering",
         "repair bouncy floor",
-        "general flooring work"
+        "general flooring work",
+        "remove old ceramic floor tiles",
+        "concrete threshold flexible joint",
+        "tile carpet transition",
+        "wide flooring transition"
       ],
       "questions": []
     },
@@ -1408,7 +1542,9 @@
         "garage construction",
         "brick storage building",
         "garden storage building",
-        "build brick store"
+        "build brick store",
+        "detached garden workshop footings",
+        "block wall garden workshop"
       ],
       "questions": []
     },
@@ -1462,7 +1598,9 @@
       "aliases": [
         "convert front garden to driveway",
         "patio drainage falls",
-        "retaining work driveway"
+        "retaining work driveway",
+        "concrete base on soil beside shed",
+        "storage unit concrete base"
       ],
       "questions": []
     },
@@ -1496,7 +1634,9 @@
         "build a shed",
         "shed base",
         "shed installation",
-        "playhouse"
+        "playhouse",
+        "garden room concrete slab foundation",
+        "concrete base for garden room"
       ],
       "questions": []
     },
@@ -1507,7 +1647,10 @@
       "title": "Garden Wall Builders Quotes",
       "url": "https://here4homes.uk/trades/gardeners/garden-wall/",
       "summary": "Compare quotes for garden wall builders and read practical tips on what to check before choosing a provider for garden maintenance, planting, landscaping and outdoor jobs.",
-      "aliases": [],
+      "aliases": [
+        "garden brick wall coping",
+        "repair top garden wall"
+      ],
       "questions": []
     },
     {
@@ -1527,7 +1670,10 @@
       "title": "Gas Boiler Quotes",
       "url": "https://here4homes.uk/trades/heating-engineers/gas-boiler/",
       "summary": "Compare quotes for gas boiler and read practical tips on what to check before choosing a provider for heating, boilers, radiators and hot water systems.",
-      "aliases": [],
+      "aliases": [
+        "boiler condensate pipe lockout",
+        "condensate pipe boiler leak"
+      ],
       "questions": []
     },
     {
@@ -1651,7 +1797,13 @@
       "aliases": [
         "pipe boxing",
         "small household repair",
-        "utility room boxing"
+        "utility room boxing",
+        "fix wall mounted folding table",
+        "refit storage bed gas struts",
+        "secure sliding rugs",
+        "hallway rugs",
+        "rugs that slide",
+        "install microchip cat flap"
       ],
       "questions": []
     },
@@ -1667,7 +1819,12 @@
         "heating programmer fault",
         "hive receiver wiring",
         "gas stove flue noise",
-        "central heating controls"
+        "central heating controls",
+        "replace wired room thermostat",
+        "install smart thermostat boiler",
+        "power flush central heating",
+        "power flush central heating system",
+        "heating system power flush"
       ],
       "questions": []
     },
@@ -1688,7 +1845,10 @@
       "title": "Hire an EPC Assessor Quotes",
       "url": "https://here4homes.uk/trades/removals/epc-assessor/",
       "summary": "Compare quotes for hire an epc assessor and read practical tips on what to check before choosing a provider for moving, surveying, packing and property services.",
-      "aliases": [],
+      "aliases": [
+        "energy performance certificate assessment",
+        "new epc assessment"
+      ],
       "questions": []
     },
     {
@@ -1742,7 +1902,12 @@
         "repaint kitchen cupboard doors",
         "strip old paint",
         "paint staircase woodwork",
-        "repaint room walls"
+        "repaint room walls",
+        "repaint wall panels",
+        "redecorate rental flat",
+        "paint hallway woodwork",
+        "lining wallpaper",
+        "strip flaking hallway paint"
       ],
       "questions": []
     },
@@ -1762,7 +1927,13 @@
         "internal brick wall",
         "insulate and dry line wall",
         "thin plasterboard wall",
-        "repair internal plaster cracks"
+        "repair internal plaster cracks",
+        "make good blocked fireplace",
+        "paint lifting from new plaster",
+        "paint lifts from newly plastered walls",
+        "repair exposed angle bead",
+        "insulated plasterboard window reveals",
+        "fill electrical chases plaster"
       ],
       "questions": []
     },
@@ -1912,7 +2083,9 @@
         "seed a lawn",
         "restore damaged lawn",
         "reseed dry lawn",
-        "returf damaged lawn"
+        "returf damaged lawn",
+        "turf small back yard",
+        "prepare and turf back yard"
       ],
       "questions": []
     },
@@ -1951,7 +2124,9 @@
         "fire rated downlights",
         "smart pir sensor",
         "driveway lights",
-        "garden pir light"
+        "garden pir light",
+        "cloakroom light extractor fan",
+        "extractor fan overrun controls"
       ],
       "questions": []
     },
@@ -1981,7 +2156,9 @@
         "fit smart lock",
         "split spindle lock",
         "thumb turn lock",
-        "replacement door lock"
+        "replacement door lock",
+        "composite door offset pad handle",
+        "replace offset pad handle"
       ],
       "questions": []
     },
@@ -1995,7 +2172,9 @@
       "aliases": [
         "multipoint lock repair",
         "door lock conversion",
-        "repair door lock"
+        "repair door lock",
+        "bathroom privacy lock repair",
+        "internal privacy lock component"
       ],
       "questions": []
     },
@@ -2112,7 +2291,10 @@
       "title": "Pebble Dashing Quotes",
       "url": "https://here4homes.uk/trades/plasterers-and-renderers/pebble-dashing/",
       "summary": "Compare quotes for pebble dashing and read practical tips on what to check before choosing a provider for plastering, skimming, rendering and finishing.",
-      "aliases": [],
+      "aliases": [
+        "repair coat pebbledash",
+        "pebbledash breathable coating"
+      ],
       "questions": []
     },
     {
@@ -2326,7 +2508,10 @@
       "title": "Power Showers and Pump Quotes",
       "url": "https://here4homes.uk/trades/plumbers/power-showers-and-pump/",
       "summary": "Compare quotes for power showers and pump and read practical tips on what to check before choosing a provider for plumbing repairs, installations and maintenance.",
-      "aliases": [],
+      "aliases": [
+        "mira agile cartridge",
+        "concealed shower cartridge replacement"
+      ],
       "questions": []
     },
     {
@@ -2469,7 +2654,15 @@
         "roof insulation repair",
         "chimney roof junction",
         "repair hanging tiles",
-        "general pitched roof repair"
+        "general pitched roof repair",
+        "construct timber roof",
+        "extension roof building control",
+        "homebuyer survey roof defects",
+        "design weatherproof roof",
+        "garage roof structure",
+        "gable parapet roof",
+        "roof structure repair",
+        "cut timber roof"
       ],
       "questions": []
     },
@@ -2495,7 +2688,9 @@
         "sand cement screed",
         "floor screed",
         "smooth concrete floor",
-        "level mixed subfloor"
+        "level mixed subfloor",
+        "bumpy damp concrete slab",
+        "level concrete base for flooring"
       ],
       "questions": []
     },
@@ -2589,7 +2784,13 @@
         "worn concrete roof tiles",
         "replace dry verge",
         "vertical hanging tiles",
-        "damaged hanging tiles"
+        "damaged hanging tiles",
+        "tiled extension roof",
+        "loose interlocking roof tiles",
+        "renew tiled roof covering",
+        "renew worn tiled covering",
+        "repair roof tiles with hooks",
+        "slipped natural slates"
       ],
       "questions": []
     },
@@ -2619,7 +2820,11 @@
         "external sockets",
         "weatherproof sockets",
         "replace cracked sockets",
-        "double sockets outside"
+        "double sockets outside",
+        "blanking plate double socket",
+        "inline smart switch",
+        "smart wall switch",
+        "smart wall switch fault"
       ],
       "questions": []
     },
@@ -2705,9 +2910,55 @@
       "aliases": [
         "conceal speaker cables",
         "surround sound wiring",
-        "speaker cable installation"
+        "speaker cable installation",
+        "wall mount television",
+        "set up new television",
+        "television setup",
+        "amplifier and speakers",
+        "wired speakers",
+        "soundbar fault",
+        "install soundbar",
+        "ceiling speakers",
+        "speaker cabling",
+        "audio calibration",
+        "television picture calibration",
+        "television appears unusually dark",
+        "multi room bluetooth speakers",
+        "connect older recorder",
+        "scart converter"
       ],
-      "questions": []
+      "questions": [
+        {
+          "id": "equipment",
+          "label": "Which television, speakers or audio equipment are involved?",
+          "placeholder": "Include makes and models if known, or describe the equipment",
+          "minimum": 5,
+          "optional": true,
+          "evidence": [
+            "\\b(?:television|tv|soundbar|speaker|amplifier|amp|subwoofer|recorder|streaming box|hisense|sony)\\w*\\b"
+          ]
+        },
+        {
+          "id": "setup",
+          "label": "Which rooms and result should the system provide?",
+          "placeholder": "For example, one wall-mounted TV or speakers across two rooms",
+          "minimum": 5,
+          "optional": true,
+          "evidence": [
+            "\\b(?:lounge|living room|kitchen|dining room|bedroom|room|multi-room|wall[- ]mount|surround)\\w*\\b"
+          ]
+        },
+        {
+          "id": "cabling",
+          "label": "What cabling or mounting is already in place?",
+          "placeholder": "Mention wall brackets, speaker cable, aerial points, power or anything to conceal",
+          "minimum": 5,
+          "optional": true,
+          "evidence": [
+            "\\b(?:cable|lead|wire|bracket|wall[- ]mount|ceiling|aerial|socket|conceal)\\w*\\b"
+          ]
+        }
+      ]
     },
     {
       "id": "sound-proofing",
@@ -2799,7 +3050,9 @@
         "repair brick steps",
         "loose step slabs",
         "mortar between steps",
-        "dangerous front steps"
+        "dangerous front steps",
+        "handrails beside exterior steps",
+        "garden step handrails"
       ],
       "questions": [
         {
@@ -2912,7 +3165,10 @@
       "title": "Stud Walls Quotes",
       "url": "https://here4homes.uk/trades/handymen/stud-walls/",
       "summary": "Compare quotes for stud walls and read practical tips on what to check before choosing a provider for small repairs, odd jobs, fixtures and general maintenance.",
-      "aliases": [],
+      "aliases": [
+        "strengthen plasterboard partition",
+        "radiator support partition wall"
+      ],
       "questions": []
     },
     {
@@ -2922,7 +3178,13 @@
       "title": "Surveyor Quotes",
       "url": "https://here4homes.uk/trades/removals/surveyor/",
       "summary": "Compare quotes for surveyor and read practical tips on what to check before choosing a provider for moving, surveying, packing and property services.",
-      "aliases": [],
+      "aliases": [
+        "shared garage wall assessment",
+        "shared wall neighbour garage",
+        "party wall fire insulation",
+        "diagonal internal wall cracks",
+        "homebuyer survey roof defects"
+      ],
       "questions": []
     },
     {
@@ -2996,7 +3258,9 @@
         "suspended floor insulation",
         "insulate ground floor",
         "external wall insulation repair",
-        "insulate between joists"
+        "insulate between joists",
+        "external insulation garden room",
+        "retrofit external insulation"
       ],
       "questions": []
     },
@@ -3036,7 +3300,10 @@
       "title": "Timber Preservation, Woodworm & Rot Quotes",
       "url": "https://here4homes.uk/trades/specialist-tradesmen/timber-preservation-woodworm-and-rot/",
       "summary": "Compare quotes for timber preservation, woodworm & rot and read practical tips on what to check before choosing a provider for specialist property work and less common trades.",
-      "aliases": [],
+      "aliases": [
+        "wet rot suspended timber floor",
+        "replace rotten floor joists"
+      ],
       "questions": []
     },
     {
@@ -3190,7 +3457,10 @@
         "waterproof shower boards",
         "patterned kitchen splashback",
         "replace cracked shower tiles",
-        "retile shower enclosure"
+        "retile shower enclosure",
+        "loose large format wall tiles",
+        "complete walk in shower tiling",
+        "xps backer board joints"
       ],
       "questions": []
     },
@@ -3201,7 +3471,10 @@
       "title": "Waste Removal Quotes",
       "url": "https://here4homes.uk/trades/specialist-tradesmen/waste-removal/",
       "summary": "Compare quotes for waste removal and read practical tips on what to check before choosing a provider for specialist property work and less common trades.",
-      "aliases": [],
+      "aliases": [
+        "renovation waste down steps",
+        "remove renovation waste"
+      ],
       "questions": []
     },
     {
@@ -3271,7 +3544,10 @@
       "title": "Windows & Conservatories Quotes",
       "url": "https://here4homes.uk/trades/windows-and-conservatories/windows-conservatories/",
       "summary": "Compare quotes for windows & conservatories and read practical tips on what to check before choosing a provider for windows, doors, glazing and conservatory work.",
-      "aliases": [],
+      "aliases": [
+        "replacement window installation defects",
+        "new windows uneven gaps"
+      ],
       "questions": []
     },
     {
@@ -3344,7 +3620,10 @@
         "fit internal doors",
         "solid timber door",
         "certified timber fire door",
-        "fit timber fire door"
+        "fit timber fire door",
+        "heavy external timber door hinges",
+        "timber outbuilding door",
+        "hang internal solid core doors"
       ],
       "questions": []
     },
