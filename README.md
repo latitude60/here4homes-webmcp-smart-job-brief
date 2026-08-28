@@ -16,6 +16,13 @@ This repository is the WebMCP Challenge edition. It is deliberately test-only:
 - it uses server-controlled synthetic contact details only when the optional
   local MyJobQuote test adapter is deliberately enabled.
 
+## Live challenge demo
+
+Open the public, credential-free build at
+[here4homes-smart-job-brief.manyhands.chatgpt.site](https://here4homes-smart-job-brief.manyhands.chatgpt.site/).
+It works as an ordinary human interface and exposes page-owned tools in a
+compatible WebMCP browser.
+
 ## Run locally
 
 Node.js 22 or newer is the only requirement.
@@ -58,6 +65,26 @@ build metadata; they contain no secrets.
 
 The page progressively exposes narrow tools through
 `document.modelContext.registerTool(...)`:
+
+```javascript
+if (typeof document.modelContext?.registerTool === "function") {
+  await document.modelContext.registerTool({
+    name: "find_home_service",
+    description: "Match a homeowner's plain-language request to published Here4Homes service pages.",
+    inputSchema: {
+      type: "object",
+      properties: { request: { type: "string", minLength: 3, maxLength: 1200 } },
+      required: ["request"],
+      additionalProperties: false,
+    },
+    execute: async ({ request }) => controller.findServices(request, "provided"),
+  });
+}
+```
+
+The runnable implementation in [`public/webmcp.js`](public/webmcp.js) uses an
+injectable `documentRef` for testing; in the browser it defaults to `document`
+and registers the definitions above with a lifecycle `AbortSignal`.
 
 1. `find_home_service` checks the homeowner's unchanged words against all
    published Here4Homes service routes and returns structured ambiguity and
@@ -134,6 +161,12 @@ predate this challenge. The WebMCP tool layer, natural-language service
 routing, progressive job questions, provenance view, readiness gates and
 test-only challenge server in this directory are the challenge work. See
 [`docs/PREEXISTING_BASELINE.md`](docs/PREEXISTING_BASELINE.md).
+
+Submission materials are kept with the source:
+
+- [`docs/DEVPOST_SUBMISSION_READY.md`](docs/DEVPOST_SUBMISSION_READY.md)
+- [`docs/DEMO_VIDEO_SCRIPT.md`](docs/DEMO_VIDEO_SCRIPT.md)
+- [`docs/SUBMISSION_CHECKLIST.md`](docs/SUBMISSION_CHECKLIST.md)
 
 ## Licence
 
