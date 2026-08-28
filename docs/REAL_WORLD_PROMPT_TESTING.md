@@ -155,7 +155,7 @@ unit-level state.
 
 ## Automated scope and limits
 
-`npm test` currently runs 710 passing tests. These cover the 635 routing
+`npm test` currently runs 716 passing tests. These cover the 635 routing
 regressions, the 20 semantic-recovery searches, all five blind-file integrity
 seals, postcode and permission rules, server reconstruction and test-only
 boundaries, and progressive WebMCP tool behaviour.

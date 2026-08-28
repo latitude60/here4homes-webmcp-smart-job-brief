@@ -205,8 +205,10 @@ Add both links:
 
 ### Video demo link
 
-Pending the public YouTube upload. Use the finished script in
-`docs/DEMO_VIDEO_SCRIPT.md` and paste the public YouTube URL here.
+`https://youtu.be/Au5-R8CnwVM`
+
+The finished video is 2 minutes 57 seconds long, includes audio and has English
+subtitles.
 
 ## Additional info: exact answers
 
