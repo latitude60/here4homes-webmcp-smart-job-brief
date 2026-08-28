@@ -42,8 +42,8 @@ Semantic service query:
 
 ### Multiple-job guard brief
 
-> Repair the washing machine because it is leaking and, separately, cut back the
-> overgrown front hedge.
+> Repair the washing machine because it will not spin with clothes inside; also
+> reduce and reshape the overgrown boundary hedge and remove the cuttings.
 
 ## Timed script and screen actions
 

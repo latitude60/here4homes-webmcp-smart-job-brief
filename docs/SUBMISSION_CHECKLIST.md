@@ -31,7 +31,8 @@ submission remain untouched.
   `docs/PREEXISTING_BASELINE.md` and the dated commit history.
 - [x] Public deployment is credential-free and test-only.
 - [x] Automated suite: 716 passing tests.
-- [ ] Record a clear demo with audio below three minutes.
+- [x] Record a clear demo with audio below three minutes. The verified local
+  export is 2:44 at 1080p with H.264 video and AAC narration.
 - [ ] Upload the final video to YouTube as **Public**.
 - [ ] Test the YouTube link while signed out.
 
