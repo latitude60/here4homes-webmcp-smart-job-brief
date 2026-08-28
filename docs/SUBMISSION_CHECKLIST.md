@@ -2,6 +2,9 @@
 
 Status checked on 28 August 2026.
 
+Devpost draft status: **3/5 steps done**. The video, terms checkbox and final
+submission remain untouched.
+
 ## Timing
 
 - Official deadline: **3 September 2026 at 1:00 pm PDT**
@@ -39,7 +42,7 @@ Status checked on 28 August 2026.
   `docs/DEVPOST_SUBMISSION_READY.md`.
 - [x] Built-with tags prepared.
 - [x] Live-app and repository Try it out links prepared.
-- [ ] Paste and save the project story, tags and both Try it out links.
+- [x] Paste and save the project story, tags and both Try it out links.
 - [ ] Add the public YouTube demo URL.
 - [ ] Add a 3:2 project thumbnail; recommended image is the top of the app with
   the ordinary-language brief and matched route visible.
@@ -55,7 +58,7 @@ Status checked on 28 August 2026.
   extension explanation.
 - [x] Exact live URL, repository URL, testing instructions and AI/tool answers
   prepared in `docs/DEVPOST_SUBMISSION_READY.md`.
-- [ ] Paste, review and save the additional-info answers.
+- [x] Paste, review and save the additional-info answers.
 
 ## Final browser checks
 
