@@ -5,6 +5,9 @@
   "description": "A test-only WebMCP experience that turns a homeowner's words into a clear, correctly routed job brief.",
   "type": "module",
   "scripts": {
+    "build": "vinext build",
+    "dev:hosted": "vinext dev",
+    "start:hosted": "vinext start",
     "build:catalog": "node tools/build-service-catalog.mjs",
     "audit:expanded": "node tools/audit-expanded-prompts.mjs --summary",
     "audit:second": "node tools/audit-expanded-prompts.mjs --file=test/second-expansion-prompts.jsonl --summary",
@@ -19,10 +22,29 @@
     "audit:hardening:round4": "node tools/evaluate-blind-set.mjs --file=test/round-4-hardening-prompts.jsonl",
     "start": "node server/index.mjs",
     "test": "node --test",
-    "check": "node --check server/index.mjs && node --check public/app.js && node --check public/webmcp.js"
+    "check": "node --check server/index.mjs && node --check server/sites-runtime.mjs && node --check public/app.js && node --check public/webmcp.js && node --check proxy.js"
   },
   "engines": {
     "node": ">=22"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "1.54.1",
+    "@cloudflare/workers-types": "5.20260828.1",
+    "@openai/sites-vite-plugin": "0.2.0",
+    "@types/node": "22.19.19",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "6.0.2",
+    "@vitejs/plugin-rsc": "0.5.34",
+    "typescript": "5.9.3",
+    "vite": "8.2.2",
+    "wrangler": "4.127.0"
+  },
+  "dependencies": {
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "react-server-dom-webpack": "19.2.8",
+    "vinext": "1.0.0-beta.8"
+  }
 }

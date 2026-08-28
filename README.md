@@ -13,8 +13,8 @@ This repository is the WebMCP Challenge edition. It is deliberately test-only:
 - it displays its mode on every screen;
 - it requires one job per brief, a full UK postcode, sufficiently detailed
   instructions, timing, budget and explicit permission before test submission;
-- it uses server-controlled synthetic contact details when the optional real
-  MyJobQuote test endpoint is enabled.
+- it uses server-controlled synthetic contact details only when the optional
+  local MyJobQuote test adapter is deliberately enabled.
 
 ## Run locally
 
@@ -29,6 +29,28 @@ npm start
 Open `http://localhost:4173`. Localhost is treated as a secure context by
 modern browsers. WebMCP tools are available in a compatible browser and the
 same journey remains fully usable by a person without an agent.
+
+## Run the hosted competition build
+
+The public challenge deployment uses a separate Cloudflare Worker-compatible
+Vinext adapter. It serves the same browser application and reuses the same
+server validation, but is permanently credential-free: it has no MyJobQuote
+key, no contact identity, no production mode and no tracking client.
+
+```bash
+npm install
+npm run check
+npm test
+npm run build
+npm run start:hosted
+```
+
+The hosted APIs use same-origin and CSRF checks, a short-lived postcode proof
+tied to the page session, canonical server-side service reconstruction and a
+final-session cookie that blocks an accidental repeat after a receipt. The
+static page and API responses carry the same restrictive security headers.
+`.openai/hosting.json`, `vite.config.ts` and `wrangler.jsonc` contain the Sites
+build metadata; they contain no secrets.
 
 ## WebMCP tools
 
@@ -60,7 +82,7 @@ The repository contains 400 independently written main development scenarios
 inspired by public DIYnot themes, followed by four versioned hardening sets of
 64, 71, 60 and 40 cases. All 635 current routing regressions pass. A separate
 20-case suite verifies that an agent's concise service-intent searches recover
-the routes exposed by the last evaluation. `npm test` currently runs 710
+the routes exposed by the last evaluation. `npm test` currently runs 715
 passing behavioural, integrity, server and WebMCP checks.
 
 Five 50-case blind rounds were independently sourced, checked for fresh URLs,
@@ -92,9 +114,10 @@ for the complete methodology and the five `BLIND_EVALUATION*` reports in
 ## Optional MyJobQuote test connection
 
 The default is a self-contained demonstration that performs server-side
-validation and returns a local test receipt. A deployment owner can connect
-MyJobQuote's real test endpoint using private environment variables shown in
-`.env.example`.
+validation and returns a local test receipt. The public hosted build always
+uses that credential-free mode. A local deployment owner can separately
+connect MyJobQuote's real test endpoint using private environment variables
+shown in `.env.example`.
 
 The integration has a fixed API origin and a fixed `is_test=1` value. Browser
 input cannot provide provider flags, provider credentials, contact identity,

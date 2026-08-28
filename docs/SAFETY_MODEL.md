@@ -25,8 +25,9 @@ quietly crossing a consequential boundary.
 ## Competition deployment
 
 The page carries a permanent test banner and each receipt states whether it was
-validated locally or acknowledged by MyJobQuote's test endpoint. No
-tradespeople are contacted in either case.
+validated locally or acknowledged by MyJobQuote's test endpoint. The public
+competition deployment is deliberately credential-free and can return only a
+local hosted-demo receipt. No tradespeople are contacted in either case.
 
 Turning this into a production experience is intentionally a later project. It
 would require separate consent text, authenticated contact ownership, privacy

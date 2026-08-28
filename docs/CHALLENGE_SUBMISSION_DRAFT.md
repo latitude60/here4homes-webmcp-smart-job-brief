@@ -70,6 +70,12 @@ written, traceable real-world themes and adversarial variants across 17 public
 DIYnot sections. A separate 20-case suite shows that concise agent service
 searches recover the final evaluation's revealed misses and job clauses.
 
+Five additional hosted-boundary tests prove that the public adapter has no
+provider or tracking mode, rejects missing and cross-origin sessions, validates
+UK postcode input, accepts only a fully gated brief, blocks a repeated final
+action, and rejects tampered or cross-session postcode proofs. The complete
+suite currently contains 715 passing tests.
+
 We also preserve five genuinely sealed 50-case evaluations, including their
 hashes and every first-run failure. The untouched overall scores were 28, 37,
 37, 36 and 34 out of 50. The fifth round reached 22/25 on clear unseen jobs and
@@ -108,9 +114,10 @@ contact identity and an immutable `is_test=1` flag.
 ## Safety and test mode
 
 This competition edition cannot create a live lead. There is no live setting
-and no tracking database code. The default public demo runs all gates locally;
-the deployed competition version can optionally use MyJobQuote’s test endpoint.
-Neither mode contacts tradespeople.
+and no tracking database code. The public deployment is permanently
+credential-free and runs all gates in the hosted adapter without calling
+MyJobQuote. The separate local server can optionally use MyJobQuote’s explicit
+test endpoint. Neither mode contacts tradespeople.
 
 The final tool takes no quote fields. It submits only the visible, reviewed
 state and the server validates it again. Ambiguous provider outcomes are locked
