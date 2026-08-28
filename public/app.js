@@ -8,15 +8,15 @@ import {
   questionsFor,
   requestGuardFor,
   suggestedQuestionsFor,
-} from "./core.js?v=20260827x";
-import { installWebMCP } from "./webmcp.js?v=20260827x";
+} from "./core.js?v=20260828a";
+import { installWebMCP } from "./webmcp.js?v=20260828a";
 
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
 const escapeHtml = (value = "") => String(value).replace(/[&<>'"]/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" }[char]));
 
 const [catalogResponse, bootstrapResponse] = await Promise.all([
-  fetch("/data/services.json?v=20260827x"),
+  fetch("/data/services.json?v=20260828a"),
   fetch("/api/bootstrap", { credentials: "same-origin" }),
 ]);
 if (!catalogResponse.ok || !bootstrapResponse.ok) {
