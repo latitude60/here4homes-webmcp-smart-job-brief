@@ -121,10 +121,12 @@ async function verifyPostcodeProof(session, proof, postcode) {
     if (typeof proof !== "string") return { ok: false };
     const [data, signature, extra] = proof.split(".");
     if (!data || !signature || extra) return { ok: false };
+    const signatureBytes = base64urlToBytes(signature);
+    if (bytesToBase64url(signatureBytes) !== signature) return { ok: false };
     const validSignature = await crypto.subtle.verify(
       "HMAC",
       await hmacKey(session),
-      base64urlToBytes(signature),
+      signatureBytes,
       encoder.encode(data),
     );
     if (!validSignature) return { ok: false };

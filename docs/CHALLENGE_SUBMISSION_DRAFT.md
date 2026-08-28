@@ -74,7 +74,7 @@ Five additional hosted-boundary tests prove that the public adapter has no
 provider or tracking mode, rejects missing and cross-origin sessions, validates
 UK postcode input, accepts only a fully gated brief, blocks a repeated final
 action, and rejects tampered or cross-session postcode proofs. The complete
-suite currently contains 715 passing tests.
+suite currently contains 716 passing tests.
 
 We also preserve five genuinely sealed 50-case evaluations, including their
 hashes and every first-run failure. The untouched overall scores were 28, 37,

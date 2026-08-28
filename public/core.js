@@ -381,7 +381,7 @@ function scoreService(query, service) {
 function independentWorkStructure(query) {
   const text = String(query);
   let separator = "explicit";
-  let parts = text.split(/(?:\s+(?:and also|also|plus|as well as)\s+|[;\n]+)/i);
+  let parts = text.split(/(?:\s+(?:and also|and separately|also|plus|as well as)\s+|[;\n]+)/i);
   if (parts.length < 2) {
     separator = "plain_and";
     // A bare "and" is only treated as a possible job boundary when the next

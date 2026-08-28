@@ -82,7 +82,7 @@ The repository contains 400 independently written main development scenarios
 inspired by public DIYnot themes, followed by four versioned hardening sets of
 64, 71, 60 and 40 cases. All 635 current routing regressions pass. A separate
 20-case suite verifies that an agent's concise service-intent searches recover
-the routes exposed by the last evaluation. `npm test` currently runs 715
+the routes exposed by the last evaluation. `npm test` currently runs 716
 passing behavioural, integrity, server and WebMCP checks.
 
 Five 50-case blind rounds were independently sourced, checked for fresh URLs,

@@ -117,6 +117,15 @@ test("two unrelated fault clauses joined by a plain and fail the one-job gate", 
   assert.equal(readiness.ready, false);
 });
 
+test("an explicit and separately separator exposes two independent jobs", () => {
+  const description = "Repair our washing machine because it will not drain and separately cut back the overgrown front hedge.";
+  const match = findServices(description, services);
+  assert.equal(match.multipleJobs, true);
+  assert.equal(match.clarificationReason, "multiple_jobs");
+  assert.ok(match.multiJobMatches.some(({ id }) => id === "appliance-installation"));
+  assert.ok(match.multiJobMatches.some(({ id }) => ["garden-maintenance", "gardener", "garden-clearance"].includes(id)));
+});
+
 test("related roof repairs joined by a plain and remain one job", () => {
   const result = findServices("Our roof is leaking and the lead flashing around the same chimney needs replacing.", services);
   assert.equal(result.multipleJobs, false);
