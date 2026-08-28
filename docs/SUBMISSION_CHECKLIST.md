@@ -36,7 +36,7 @@ submission remain untouched.
 - [x] Record and upload a clear 2:57 demo with audio and English subtitles:
   `https://youtu.be/Au5-R8CnwVM`
 - [x] Test the YouTube link without the uploader session.
-- [ ] Change the YouTube visibility from **Unlisted** to **Public**.
+- [x] YouTube demo visibility is **Public**.
 
 ## Devpost project details
 
