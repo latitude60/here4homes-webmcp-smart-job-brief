@@ -48,7 +48,9 @@ npm run start:hosted
 The hosted APIs use same-origin and CSRF checks, a short-lived postcode proof
 tied to the page session, canonical server-side service reconstruction and a
 final-session cookie that blocks an accidental repeat after a receipt. The
-static page and API responses carry the same restrictive security headers.
+document carries an early restrictive CSP policy; API responses additionally
+carry no-store, framing, content-type and permissions security headers. Sites
+controls the outer HTML response headers on its public edge.
 `.openai/hosting.json`, `vite.config.ts` and `wrangler.jsonc` contain the Sites
 build metadata; they contain no secrets.
 
