@@ -22,7 +22,7 @@
     "audit:hardening:round4": "node tools/evaluate-blind-set.mjs --file=test/round-4-hardening-prompts.jsonl",
     "start": "node server/index.mjs",
     "test": "node --test",
-    "check": "node --check server/index.mjs && node --check server/sites-runtime.mjs && node --check public/app.js && node --check public/webmcp.js && node --check proxy.js"
+    "check": "node --check server/index.mjs && node --check server/security-headers.mjs && node --check server/sites-runtime.mjs && node --check app/route.js && node --check public/app.js && node --check public/webmcp.js && node --check proxy.js"
   },
   "engines": {
     "node": ">=22"
